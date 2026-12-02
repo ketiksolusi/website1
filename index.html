@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ketik Solusi - Jasa Joki Terpercaya & Profesional</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="image/logo.png">
+    <!-- Open Graph / Preview WhatsApp & Media Sosial -->
+    <meta name="description" content="Solusi cepat untuk tugas menumpuk! Jasa laporan PKL, makalah, koding IT, presentasi PPT, percetakan, hingga merchandise custom. Cepat, rapi, dan garansi revisi.">
+    <meta property="og:title" content="Ketik Solusi - Jasa Joki Tugas & Percetakan Terpercaya">
+    <meta property="og:description" content="Bantu selesaikan laporan PKL, makalah, koding, PPT, dan cetak dokumen. Kualitas premium, tepat waktu, dan garansi revisi.">
+    <meta property="og:image" content="https://ketiksolusi.github.io/website1/image/logo.png">
+    <meta property="og:type" content="website">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -29,10 +38,10 @@
         body { background-color: #f8fafc; overflow-x: hidden; font-family: 'Poppins', sans-serif; }
         
         .glass-card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 32px -10px rgba(30, 58, 95, 0.12);
         }
         
         .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
@@ -61,11 +70,11 @@
 <body class="antialiased text-gray-800">
 
     <!-- Floating Action Buttons -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
-        <a href="https://instagram.com/ketik_solusi" target="_blank" class="w-12 h-12 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition duration-300">
+    <div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-center gap-2.5 md:gap-3">
+        <a href="https://instagram.com/ketik_solusi" target="_blank" class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white rounded-full flex items-center justify-center text-lg md:text-2xl shadow-lg hover:scale-110 transition duration-300" title="Instagram Ketik Solusi">
             <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://wa.me/6285143967392" target="_blank" class="relative pulse-btn w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 hover:bg-green-600 transition duration-300">
+        <a href="https://wa.me/6285143967392" target="_blank" class="relative pulse-btn w-12 h-12 md:w-14 md:h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-xl hover:scale-110 hover:bg-green-600 transition duration-300" title="Chat WhatsApp Admin">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
@@ -94,6 +103,7 @@
                 <a href="#beranda" class="hover:text-teal transition border-b-2 border-transparent hover:border-teal">Beranda</a>
                 <a href="#paket-pkl" class="hover:text-teal transition">Laporan PKL</a>
                 <a href="#daftar-layanan" class="hover:text-teal transition">Layanan Lain</a>
+                <a href="#testimoni" class="hover:text-teal transition">Testimoni</a>
                 <a href="merchandise.html" class="hover:text-teal transition">Merchandise & Top Up</a>
             </div>
             
@@ -116,6 +126,7 @@
                 <a href="#beranda" class="hover:text-teal">Beranda</a>
                 <a href="#paket-pkl" class="hover:text-teal">Paket Laporan PKL</a>
                 <a href="#daftar-layanan" class="hover:text-teal">Daftar Layanan</a>
+                <a href="#testimoni" class="hover:text-teal">Testimoni</a>
                 <a href="merchandise.html" class="hover:text-teal">Merchandise & Top Up</a>
                 <a href="order.html" class="bg-orange text-white text-center py-2 rounded-lg">Order Sekarang</a>
                 <a href="admin.html" class="bg-navy text-white text-center py-2 rounded-lg flex items-center justify-center gap-2">
@@ -152,7 +163,7 @@
     <section id="cek-status" class="relative -mt-16 z-20 px-4 mb-10">
         <div class="max-w-3xl mx-auto glass-card p-6 md:p-8 rounded-3xl text-center border-t-4 border-teal">
             <h2 class="text-2xl font-extrabold text-navy mb-2"><i class="fa-solid fa-magnifying-glass-location text-teal mr-2"></i> Lacak Progres Pesananmu</h2>
-            <p class="text-sm text-gray-500 mb-6">Masukkan ID Pesanan (Contoh: TRX-001) untuk mengecek status pengerjaan secara live dari database.</p>
+            <p class="text-sm text-gray-500 mb-6">Masukkan ID Pesanan (Contoh: KS-001) untuk mengecek status pengerjaan secara live dari database.</p>
             
             <form id="trackForm" class="flex flex-col md:flex-row gap-4 justify-center">
                 <input type="text" id="trackId" placeholder="Masukkan ID Pesanan..." class="w-full md:w-2/3 px-5 py-3 rounded-xl border-2 border-gray-200 focus:border-teal outline-none font-bold text-navy uppercase bg-white" required>
@@ -195,7 +206,7 @@
         </div>
     </section>
 
-    <!-- Paket Spesial Laporan PKL -->
+    <!-- Paket Spesial Laporan PKL (Auto-Select ke order.html) -->
     <section id="paket-pkl" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-16">
@@ -215,7 +226,7 @@
                         <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
                         <li class="flex items-start text-orange font-medium"><i class="fa-solid fa-triangle-exclamation mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Revisi terbatas</span></li>
                     </ul>
-                    <a href="order.html" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-3 rounded-xl hover:bg-teal hover:text-white transition shadow-sm">Pilih Paket</a>
+                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Hemat%20-%20Rp%2040k)" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-3 rounded-xl hover:bg-teal hover:text-white transition shadow-sm">Pilih Paket</a>
                 </div>
 
                 <div class="bg-navy border-2 border-navy rounded-3xl p-8 shadow-2xl relative transform md:scale-105 flex flex-col h-full z-10">
@@ -230,7 +241,7 @@
                         <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Perapian dan pengecekan laporan</span></li>
                         <li class="flex items-start text-white font-bold bg-white/10 p-2 rounded-lg -ml-2"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Revisi sampai tuntas</span></li>
                     </ul>
-                    <a href="order.html" class="mt-auto block w-full text-center bg-teal text-white font-bold py-3 rounded-xl hover:bg-teal-600 transition shadow-lg hover:shadow-teal/50">Pilih Paket</a>
+                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Pro%20-%20Rp%2050k)" class="mt-auto block w-full text-center bg-teal text-white font-bold py-3 rounded-xl hover:bg-teal-600 transition shadow-lg hover:shadow-teal/50">Pilih Paket</a>
                 </div>
 
                 <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 hover-lift shadow-sm relative flex flex-col h-full">
@@ -245,13 +256,13 @@
                         <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Print dan jilid laporan</span></li>
                         <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Pengecekan akhir sebelum dicetak</span></li>
                     </ul>
-                    <a href="order.html" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-3 rounded-xl hover:bg-teal hover:text-white transition shadow-sm">Pilih Paket</a>
+                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Full%20Service%20-%20Rp%2080k)" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-3 rounded-xl hover:bg-teal hover:text-white transition shadow-sm">Pilih Paket</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- DAFTAR TUGAS & LAYANAN PERCETAKAN -->
+    <!-- DAFTAR TUGAS & LAYANAN PERCETAKAN (Auto-Select ke order.html) -->
     <section id="daftar-layanan" class="py-16 bg-gray-50 border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12">
@@ -265,51 +276,49 @@
                     <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-file-lines"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Makalah & Esai</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Pembuatan makalah lengkap, esai opini, dan resume buku sesuai kaidah penulisan.</p>
-                    <a href="order.html" class="text-teal text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Makalah%20%26%20Esai" class="text-teal text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-laptop-code"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Tugas IT & Koding</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Koding Java, Python, pembuatan aplikasi mobile (Flutter), website, hingga proyek IoT ESP32.</p>
-                    <a href="order.html" class="text-orange text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Tugas%20IT%20%26%20Koding" class="text-orange text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-navy/10 text-navy rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-chart-pie"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Presentasi PPT</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Desain slide PowerPoint interaktif, profesional, dan materi yang sudah dirangkum rapi.</p>
-                    <a href="order.html" class="text-navy text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Presentasi%20PPT" class="text-navy text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-pen-nib"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Parafrase & Anti-Plagiasi</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Menurunkan skor plagiasi Turnitin dan merapikan struktur kalimat pada laporan/skripsi.</p>
-                    <a href="order.html" class="text-teal text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Parafrase%20%26%20Anti-Plagiasi" class="text-teal text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
-                <!-- Tambahan Card Jasa Print & Fotokopi -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-print"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Print, Fotokopi & Scan</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Layanan cetak dokumen hitam/warna, fotokopi kilat, scan berkas, hingga laminating panas & dingin.</p>
-                    <a href="order.html" class="text-teal text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Print%2C%20Fotokopi%20%26%20Scan" class="text-teal text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
-                <!-- Tambahan Card Cetak Sertifikat & Foto -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-award"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Cetak Sertifikat & Foto</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Cetak sertifikat resmi dengan kertas tebal serta cetak pas foto berkualitas tinggi.</p>
-                    <a href="order.html" class="text-orange text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Cetak%20Sertifikat%20%26%20Foto" class="text-orange text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-video"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Video Editing Tugas</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Editing tugas video presentasi, vlog kampus, atau dokumentasi kegiatan sekolah.</p>
-                    <a href="order.html" class="text-orange text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Video%20Editing%20Tugas" class="text-orange text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full">
                     <div class="w-12 h-12 bg-navy/10 text-navy rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-calculator"></i></div>
                     <h3 class="font-bold text-lg text-navy mb-2">Olah Data Statistik</h3>
                     <p class="text-sm text-gray-500 mb-4 flex-grow">Pengolahan data kuesioner menggunakan SPSS, Excel, atau metode kuantitatif lainnya.</p>
-                    <a href="order.html" class="text-navy text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
+                    <a href="order.html?layanan=Olah%20Data%20Statistik" class="text-navy text-sm font-bold hover:underline mt-auto">Tanya Harga &rarr;</a>
                 </div>
                 <div class="bg-white p-6 rounded-2xl shadow-sm hover-lift border border-gray-100 flex flex-col h-full md:col-span-2 bg-gradient-to-r from-white to-gray-50">
                     <div class="flex items-center gap-4 mb-2">
@@ -349,6 +358,68 @@
                 <h3 class="text-2xl font-bold text-teal mb-3">Estimasi Biaya: Rp <span id="calcValue"></span></h3>
                 <div class="inline-block bg-orange/10 border border-orange/30 text-orange px-4 py-2 rounded-lg text-xs md:text-sm font-medium">
                     <i class="fa-solid fa-circle-info mr-1"></i> <b>Catatan:</b> Harga di atas hanya estimasi dan dapat meleset (lebih murah atau disesuaikan) tergantung tingkat kesulitan tugas.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI KLIEN (DINAMIS DARI GOOGLE SHEETS) -->
+    <section id="testimoni" class="py-16 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-navy">Apa Kata Mereka?</h2>
+                <p class="text-gray-500 mt-2 text-sm">Pengalaman nyata dari mahasiswa dan pelajar yang sudah terbantu oleh Ketik Solusi.</p>
+                <div class="w-16 h-1.5 bg-orange mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div id="testimoniContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Testimoni Default (Otomatis terganti jika tab TESTIMONI di Spreadsheet sudah diisi) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover-lift">
+                    <div>
+                        <div class="text-yellow-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 italic mb-5">"Laporan PKL saya selesai lebih cepat dari deadline! Formatnya rapi banget sesuai pedoman sekolah, pas ada revisi dari pembimbing juga langsung dibantu sampai ACC."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-teal/15 text-teal font-extrabold flex items-center justify-center text-sm">IL</div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Ilaa</h4>
+                            <p class="text-xs text-gray-400">Paket Pro Laporan PKL</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover-lift">
+                    <div>
+                        <div class="text-yellow-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 italic mb-5">"Adminnya fast respon dan ramah. Tugas praktikum & makalah dikerjakan rapi, harganya juga sangat ramah di kantong mahasiswa. Bakal langganan terus!"</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-orange/15 text-orange font-extrabold flex items-center justify-center text-sm">RA</div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Rara</h4>
+                            <p class="text-xs text-gray-400">Laporan Praktikum</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover-lift">
+                    <div>
+                        <div class="text-yellow-400 text-sm mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-600 italic mb-5">"Sempat panik tugas koding error terus padahal besok dikumpul. Untung ketemu Ketik Solusi, programnya jalan mulus dan dijelasin juga cara kerjanya."</p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                        <div class="w-10 h-10 rounded-full bg-navy/15 text-navy font-extrabold flex items-center justify-center text-sm">AN</div>
+                        <div>
+                            <h4 class="font-bold text-navy text-sm">Andi</h4>
+                            <p class="text-xs text-gray-400">Tugas IT & Koding</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -397,10 +468,11 @@
     <footer class="bg-navy text-gray-300 py-12 border-t-4 border-orange">
         <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="md:col-span-2">
-                <div class="flex items-center gap-2 mb-4">
-                    <a href="index.html"><img src="image/logo.png" alt="Logo Ketik Solusi" class="h-12 object-contain bg-white p-1 rounded"></a>
-                </div>
-                <p class="text-sm text-gray-400 mb-6 w-3/4">Platform penyedia jasa penyelesaian tugas akademik, IT, desain, percetakan, dan custom merchandise terpercaya di Indonesia. Cepat, Rapi, dan Aman.</p>
+                <a href="index.html" class="inline-flex items-center gap-3 bg-white/95 px-4 py-2 rounded-2xl shadow-md mb-4">
+                    <img src="image/logo.png" alt="Logo Ketik Solusi" class="h-9 object-contain">
+                    <span class="text-lg font-extrabold text-navy tracking-tight">Ketik<span class="text-teal">Solusi</span></span>
+                </a>
+                <p class="text-sm text-gray-400 mb-6 md:w-3/4">Platform penyedia jasa penyelesaian tugas akademik, IT, desain, percetakan, dan custom merchandise terpercaya di Indonesia. Cepat, Rapi, dan Aman.</p>
             </div>
             <div>
                 <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
@@ -408,6 +480,7 @@
                     <li><a href="#beranda" class="hover:text-teal transition">Beranda</a></li>
                     <li><a href="#paket-pkl" class="hover:text-teal transition">Paket Laporan PKL</a></li>
                     <li><a href="#daftar-layanan" class="hover:text-teal transition">Daftar Layanan</a></li>
+                    <li><a href="#testimoni" class="hover:text-teal transition">Testimoni</a></li>
                     <li><a href="merchandise.html" class="hover:text-teal transition">Merchandise & Top Up</a></li>
                     <li><a href="#faq" class="hover:text-teal transition">Pertanyaan (FAQ)</a></li>
                 </ul>
@@ -427,6 +500,8 @@
 
     <!-- JAVASCRIPT -->
     <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyTtHtmxb-ZoogjkjkItRw0vKiz4LmoE2D7ZsLyL16XAtf2GzMncBTyzK2vLUttxvZM/exec";
+
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
         mobileMenuBtn.addEventListener('click', () => {
@@ -473,16 +548,15 @@
             document.getElementById('calcResultContainer').classList.remove('hidden');
         }
 
-        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyTtHtmxb-ZoogjkjkItRw0vKiz4LmoE2D7ZsLyL16XAtf2GzMncBTyzK2vLUttxvZM/exec";
-
         function getBadgeColor(statusText) {
             const text = statusText.toLowerCase();
-            if (text.includes('tunggu') || text.includes('bayar') || text.includes('antre')) return 'bg-gray-500 text-white'; 
-            if (text.includes('proses') || text.includes('koding') || text.includes('revisi') || text.includes('sedang') || text.includes('kerja') || text.includes('50%')) return 'bg-orange text-white'; 
+            if (text.includes('tunggu') || text.includes('belum') || text.includes('antre')) return 'bg-gray-500 text-white'; 
+            if (text.includes('proses') || text.includes('koding') || text.includes('revisi') || text.includes('sedang') || text.includes('dp') || text.includes('50%')) return 'bg-orange text-white'; 
             if (text.includes('selesai') || text.includes('dikirim') || text.includes('lunas') || text.includes('sukses')) return 'bg-green-500 text-white'; 
             return 'bg-teal text-white'; 
         }
 
+        // Lacak Progres Pesanan
         const trackForm = document.getElementById('trackForm');
         if(trackForm) {
             trackForm.addEventListener('submit', async function(e) {
@@ -501,13 +575,23 @@
                         let foundData = null;
                         for (let i = 0; i < data.length; i++) {
                             if (data[i].id_trx && data[i].id_trx.toUpperCase() === inputId) {
-                                const statusPesanan = data[i].status ? data[i].status.trim() : "Diproses";
+                                const statusRaw = data[i].status ? data[i].status.trim() : "Diproses";
+                                let badgesHtml = "";
+                                if (statusRaw.includes("|")) {
+                                    const parts = statusRaw.split("|").map(s => s.trim());
+                                    badgesHtml = `
+                                        <span class="${getBadgeColor(parts[0])} px-3 py-1 rounded-full text-xs font-bold">${parts[0]}</span>
+                                        <span class="${getBadgeColor(parts[1])} px-3 py-1 rounded-full text-xs font-bold"><i class="fa-solid fa-wallet mr-1 text-[10px]"></i>${parts[1]}</span>
+                                    `;
+                                } else {
+                                    badgesHtml = `<span class="${getBadgeColor(statusRaw)} px-3 py-1 rounded-full text-xs font-bold">${statusRaw}</span>`;
+                                }
+
                                 foundData = {
                                     layanan: data[i].layanan ? data[i].layanan.trim() : "",
-                                    status: statusPesanan,
+                                    badgesHtml: badgesHtml,
                                     tanggal: data[i].tanggal ? data[i].tanggal.trim() : "Terbaru",
-                                    keterangan: data[i].keterangan ? data[i].keterangan.trim() : "Proses pengerjaan tugas sedang berlangsung.",
-                                    warnaBadge: getBadgeColor(statusPesanan) 
+                                    keterangan: data[i].keterangan ? data[i].keterangan.trim() : "Proses pengerjaan tugas sedang berlangsung."
                                 };
                                 break; 
                             }
@@ -515,13 +599,13 @@
 
                         if (foundData) {
                             trackResult.innerHTML = `
-                                <div class="flex items-center justify-between mb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                                     <h4 class="font-bold text-navy">Pesanan: <span class="text-orange">${inputId}</span></h4>
-                                    <span class="${foundData.warnaBadge} px-3 py-1 rounded-full text-xs font-bold">${foundData.status}</span>
+                                    <div class="flex flex-wrap items-center gap-1.5">${foundData.badgesHtml}</div>
                                 </div>
                                 <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-inner">
                                     <p class="text-sm font-bold text-navy mb-1"><i class="fa-solid fa-box-open text-gray-400 mr-2"></i> ${foundData.layanan}</p>
-                                    <p class="text-xs text-gray-500 mb-3"><i class="fa-regular fa-clock text-gray-400 mr-2"></i> Update terakhir: ${foundData.tanggal}</p>
+                                    <p class="text-xs text-gray-500 mb-3"><i class="fa-regular fa-clock text-gray-400 mr-2"></i> Deadline / Update: ${foundData.tanggal}</p>
                                     <p class="text-sm text-gray-700 italic border-l-2 border-orange pl-3">" ${foundData.keterangan} "</p>
                                 </div>
                             `;
@@ -541,9 +625,52 @@
             });
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const btnClaim = document.getElementById('btnClaimCoupon');
+        // Muat Testimoni Dinamis dari Google Sheets
+        async function loadTestimoni() {
+            const container = document.getElementById('testimoniContainer');
+            if (!container) return;
+            try {
+                const res = await fetch(WEB_APP_URL + "?type=testimoni");
+                const data = await res.json();
+                if (!data || data.length === 0) return;
 
+                let html = "";
+                const colors = [
+                    "bg-teal/15 text-teal",
+                    "bg-orange/15 text-orange",
+                    "bg-navy/15 text-navy"
+                ];
+
+                data.reverse().forEach((t, idx) => {
+                    const inisial = String(t.nama || "KS").substring(0, 2).toUpperCase();
+                    const stars = '<i class="fa-solid fa-star"></i>'.repeat(Math.min(5, Math.max(1, Number(t.rating || 5))));
+                    const avatarColor = colors[idx % colors.length];
+                    html += `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover-lift">
+                        <div>
+                            <div class="text-yellow-400 text-sm mb-3">${stars}</div>
+                            <p class="text-sm text-gray-600 italic mb-5">"${t.pesan}"</p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                            <div class="w-10 h-10 rounded-full ${avatarColor} font-extrabold flex items-center justify-center text-sm">${inisial}</div>
+                            <div>
+                                <h4 class="font-bold text-navy text-sm">${t.nama}</h4>
+                                <p class="text-xs text-gray-400">${t.layanan}</p>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                console.error("Gagal memuat testimoni dinamis");
+            }
+        }
+
+        // Klaim Kupon & Inisialisasi Halaman
+        document.addEventListener("DOMContentLoaded", () => {
+            loadTestimoni();
+
+            const btnClaim = document.getElementById('btnClaimCoupon');
             if (btnClaim) {
                 btnClaim.addEventListener('click', async function() {
                     const nameVal = document.getElementById('claimName').value.trim();
@@ -616,6 +743,5 @@
             }
         });
     </script>
-    <script src="app.js"></script>
 </body>
 </html>
