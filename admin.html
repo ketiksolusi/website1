@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel - Ketik Solusi</title>
+    <link rel="icon" type="image/png" href="image/logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,20 +28,94 @@
         .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
 
         @media print {
-            body * { visibility: hidden !important; }
-            #invoicePrintArea, #invoicePrintArea * { visibility: visible !important; }
-            #invoicePrintArea {
-                position: fixed !important;
-                left: 0 !important;
-                top: 0 !important;
+            @page {
+                size: A5 portrait;
+                margin: 12mm;
+            }
+            html, body {
                 width: 100% !important;
-                margin: 0 !important;
-                padding: 24px !important;
-                box-shadow: none !important;
-                border: none !important;
+                height: auto !important;
+                overflow: visible !important;
                 background: #ffffff !important;
             }
-            .no-print { display: none !important; }
+            body > :not(#modalInvoice) {
+                display: none !important;
+            }
+            #modalInvoice {
+                position: static !important;
+                display: block !important;
+                inset: auto !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                backdrop-filter: none !important;
+                overflow: visible !important;
+            }
+            #modalInvoice > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            #invoicePrintArea {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: #ffffff !important;
+                color: #1e293b !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        .stamp-ketik-solusi {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+            height: 96px;
+            border: 2px solid rgba(30, 58, 95, 0.72);
+            border-radius: 9999px;
+            color: rgba(30, 58, 95, 0.82);
+            transform: rotate(-10deg);
+            text-align: center;
+            padding: 8px;
+            box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.25);
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+        .stamp-ketik-solusi .stamp-top {
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: rgba(30, 58, 95, 0.65);
+            line-height: 1.2;
+        }
+        .stamp-ketik-solusi .stamp-main {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: rgba(30, 58, 95, 0.9);
+            border-top: 1px solid rgba(30, 58, 95, 0.35);
+            border-bottom: 1px solid rgba(30, 58, 95, 0.35);
+            padding: 2.5px 0;
+            margin: 3px 0;
+            width: 100%;
+            line-height: 1.15;
+        }
+        .stamp-ketik-solusi .stamp-bottom {
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(30, 58, 95, 0.68);
+            line-height: 1.2;
         }
     </style>
 </head>
@@ -52,7 +127,7 @@
         <span id="toastText">Berhasil!</span>
     </div>
 
-    <!-- MODAL LOGIN ADMIN -->
+    <!-- MODAL LOGIN ADMIN (Validasi Aman via Google Sheets) -->
     <div id="loginModal" class="fixed inset-0 bg-navy/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative animate-fadeIn text-center border border-slate-100">
             <a href="index.html" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy hover:bg-slate-200 flex items-center justify-center transition" title="Kembali ke Beranda">
@@ -62,7 +137,7 @@
                 <i class="fa-solid fa-user-shield -rotate-3"></i>
             </div>
             <h2 class="text-2xl font-extrabold text-navy mb-1">Login Admin Panel</h2>
-            <p class="text-xs text-slate-500 mb-6">Masukkan kredensial untuk mengelola Ketik Solusi</p>
+            <p class="text-xs text-slate-500 mb-6">Masukkan akun tim Ketik Solusi yang terdaftar</p>
             <form id="formLoginAdmin" class="space-y-4 text-left">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
@@ -78,7 +153,7 @@
                         <input type="password" id="loginPass" placeholder="••••••••••••" class="w-full border border-slate-200 pl-10 pr-4 py-3 rounded-xl text-sm outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 bg-slate-50 font-medium transition" autocomplete="new-password" required>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-navy/20 text-sm mt-2">
+                <button type="submit" id="btnLoginSubmit" class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-navy/20 text-sm mt-2">
                     Masuk ke Admin Panel
                 </button>
             </form>
@@ -113,6 +188,9 @@
             <button onclick="switchTab('kupon')" id="navKupon" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
                 <i class="fa-solid fa-ticket w-5 text-center"></i> Buat Kupon
             </button>
+            <button onclick="switchTab('testimoni')" id="navTestimoni" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
+                <i class="fa-solid fa-star w-5 text-center"></i> Kelola Testimoni
+            </button>
             
             <div class="pt-4 mt-4 border-t border-white/10">
                 <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sistem</p>
@@ -139,9 +217,9 @@
             <div class="flex items-center gap-3 bg-slate-50 py-1.5 px-3 rounded-full border border-slate-200/70">
                 <div class="text-right hidden sm:block">
                     <span id="displayAdminNama" class="block text-xs font-bold text-navy leading-tight">Admin</span>
-                    <span id="displayAdminIdentitas" class="block text-[10px] text-slate-500 leading-tight">Informatika</span>
+                    <span id="displayAdminIdentitas" class="block text-[10px] text-slate-500 leading-tight">Tim Ketik Solusi</span>
                 </div>
-                <img id="displayAdminFoto" src="https://ui-avatars.com/api/?name=Iqra&background=1e3a5f&color=fff&bold=true" alt="Admin" class="w-9 h-9 rounded-full object-cover border-2 border-orange shadow-sm">
+                <img id="displayAdminFoto" src="https://ui-avatars.com/api/?name=Admin&background=1e3a5f&color=fff&bold=true" alt="Admin" class="w-9 h-9 rounded-full object-cover border-2 border-orange shadow-sm">
             </div>
         </header>
 
@@ -192,7 +270,7 @@
                 </div>
             </div>
 
-            <!-- VIEW 5: RINGKASAN & LOG AKTIVITAS -->
+            <!-- VIEW 1: RINGKASAN & LOG AKTIVITAS -->
             <div id="viewRingkasan" class="space-y-6">
                 <div id="sectionNotifDeadline" class="bg-white rounded-2xl shadow-sm overflow-hidden border border-red-200/80">
                     <div class="bg-red-50/80 px-5 py-3.5 border-b border-red-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
@@ -340,7 +418,7 @@
                 </div>
             </div>
 
-            <!-- VIEW 1: KELOLA KODE KUPON -->
+            <!-- VIEW 4: KELOLA KODE KUPON -->
             <div id="viewKupon" class="space-y-6 hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/70 overflow-hidden">
                     <div class="p-5 md:p-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-100">
@@ -377,16 +455,47 @@
                 </div>
             </div>
 
-            <!-- VIEW 4: PENGATURAN PROFIL ADMIN -->
+            <!-- VIEW 5: KELOLA TESTIMONI -->
+            <div id="viewTestimoni" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/70 overflow-hidden">
+                    <div class="p-5 md:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100">
+                        <div>
+                            <h2 class="font-extrabold text-base md:text-lg text-navy">Kelola Testimoni Pelanggan</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Testimoni yang ditambahkan di sini otomatis tampil di halaman utama website.</p>
+                        </div>
+                        <button onclick="openModal('modalTestimoni')" class="w-full sm:w-auto bg-teal hover:bg-teal-600 text-white font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-teal/20 text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Tambah Testimoni
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left min-w-[650px]">
+                            <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-100">
+                                <tr>
+                                    <th class="px-5 py-3.5">Nama Klien</th>
+                                    <th class="px-5 py-3.5">Layanan</th>
+                                    <th class="px-5 py-3.5">Rating</th>
+                                    <th class="px-5 py-3.5">Pesan Testimoni</th>
+                                    <th class="px-5 py-3.5 text-center">Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableTestimoniBody" class="text-xs md:text-sm text-slate-700 divide-y divide-slate-100">
+                                <tr><td colspan="5" class="p-6 text-center text-slate-400">Memuat data testimoni...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 6: PENGATURAN PROFIL ADMIN -->
             <div id="viewPengaturan" class="space-y-6 hidden">
                 <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200/70 max-w-2xl">
                     <h2 class="font-extrabold text-lg text-navy mb-1 flex items-center gap-2">
                         <i class="fa-solid fa-user-gear text-orange"></i> Pengaturan Identitas & Profil Admin
                     </h2>
-                    <p class="text-xs text-slate-500 mb-6 pb-4 border-b border-slate-100">Ubah nama, identitas, dan unggah foto profil langsung dari perangkatmu.</p>
+                    <p class="text-xs text-slate-500 mb-6 pb-4 border-b border-slate-100">Ubah tampilan nama, identitas, dan unggah foto profil langsung dari perangkatmu.</p>
                     <form id="formAdminProfile" class="space-y-5">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                            <img id="previewFoto" src="https://ui-avatars.com/api/?name=Iqra&background=1e3a5f&color=fff&bold=true" alt="Foto Admin" class="w-20 h-20 rounded-full object-cover border-2 border-orange shadow-md shrink-0">
+                            <img id="previewFoto" src="https://ui-avatars.com/api/?name=Admin&background=1e3a5f&color=fff&bold=true" alt="Foto Admin" class="w-20 h-20 rounded-full object-cover border-2 border-orange shadow-md shrink-0">
                             <div class="flex-1 space-y-2.5">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Unggah Foto Profil (Gambar)</label>
@@ -415,6 +524,40 @@
 
         </div>
     </main>
+
+    <!-- MODAL TAMBAH TESTIMONI -->
+    <div id="modalTestimoni" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-t-4 border-teal relative animate-fadeIn">
+            <button onclick="closeModal('modalTestimoni')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-extrabold text-navy mb-4">Tambah Testimoni Baru</h3>
+            <form id="formTestimoni" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pelanggan</label>
+                    <input type="text" id="tNama" placeholder="Cth: Rara" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 outline-none focus:border-teal" required>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Layanan</label>
+                        <input type="text" id="tLayanan" placeholder="Cth: Laporan PKL" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 outline-none focus:border-teal" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Rating (Bintang)</label>
+                        <select id="tRating" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold outline-none focus:border-teal">
+                            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                            <option value="4">⭐⭐⭐⭐ (4)</option>
+                            <option value="3">⭐⭐⭐ (3)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pesan Testimoni</label>
+                    <textarea id="tPesan" rows="3" placeholder="Tulis ulasan pelanggan..." class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 outline-none focus:border-teal" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-teal hover:bg-teal-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-md">Simpan Testimoni</button>
+            </form>
+            <p id="msgTestimoni" class="text-xs font-semibold mt-3 text-center"></p>
+        </div>
+    </div>
 
     <!-- MODAL DETAIL KLAIM KUPON -->
     <div id="modalDetailKlaim" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
@@ -625,7 +768,7 @@
         </div>
     </div>
 
-    <!-- MODAL EDIT LENGKAP & UPLOAD BUKTI PEMBAYARAN -->
+    <!-- MODAL EDIT LENGKAP & UPLOAD BUKTI PEMBAYARAN KE GOOGLE DRIVE -->
     <div id="modalUpdate" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-t-4 border-navy relative my-8 animate-fadeIn">
             <button onclick="closeModal('modalUpdate')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
@@ -680,11 +823,11 @@
                     <input type="text" id="upNote" placeholder="Cth: Bab 1-3 sudah selesai..." class="w-full border border-slate-200 p-2.5 rounded-xl text-sm bg-slate-50 outline-none focus:border-navy">
                 </div>
                 <div class="p-3 bg-emerald-50/70 border border-emerald-200 rounded-2xl">
-                    <label class="block text-xs font-bold text-emerald-800 mb-1.5"><i class="fa-solid fa-receipt mr-1"></i> Upload Bukti Pembayaran (Opsional)</label>
+                    <label class="block text-xs font-bold text-emerald-800 mb-1.5"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Bukti Pembayaran (Tersimpan ke Google Drive)</label>
                     <input type="file" id="upBuktiFile" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer">
                     <div id="upBuktiPreviewWrap" class="hidden mt-2.5 flex items-center gap-3">
                         <img id="upBuktiPreview" src="" alt="Preview Bukti" class="w-14 h-14 rounded-lg object-cover border border-emerald-300 shadow-xs">
-                        <span class="text-[11px] font-semibold text-emerald-700">Bukti pembayaran siap disimpan</span>
+                        <span class="text-[11px] font-semibold text-emerald-700">Bukti pembayaran siap/sudah tersimpan</span>
                     </div>
                 </div>
                 <button type="submit" id="btnUpdateOrder" class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm mt-2 transition shadow-md">Simpan Perubahan</button>
@@ -693,7 +836,7 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI HAPUS (Pesanan / Kupon) -->
+    <!-- MODAL KONFIRMASI HAPUS (Pesanan / Kupon / Testimoni) -->
     <div id="modalConfirmDelete" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-[60] hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative animate-fadeIn text-center border-t-4 border-red-500">
             <div class="w-14 h-14 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
@@ -772,28 +915,37 @@
                     </div>
                 </div>
 
-                <div class="text-center text-[10px] text-slate-400 space-y-1 border-t border-slate-100 pt-4">
-                    <p class="font-semibold text-navy">Terima kasih telah menggunakan jasa Ketik Solusi!</p>
-                    <p>WA Admin: 0851-4396-7392 • IG: @ketik_solusi</p>
-                    <p>Cek status: ketiksolusi.github.io/website1</p>
+                <div class="flex items-end justify-between gap-4 border-t border-slate-100 pt-4">
+                    <div class="text-[10px] text-slate-400 space-y-1">
+                        <p class="font-semibold text-navy">Terima kasih telah menggunakan jasa Ketik Solusi!</p>
+                        <p>WA Admin: 0851-4396-7392 • IG: @ketik_solusi</p>
+                        <p>Cek status: ketiksolusi.github.io/website1</p>
+                    </div>
+                   <div class="stamp-ketik-solusi shrink-0" aria-label="Stempel Ketik Solusi">
+                        <span class="stamp-top">NOTA RESMI</span>
+                        <span class="stamp-main">KETIK SOLUSI</span>
+                        <span id="invStampStatus" class="stamp-bottom">TERVERIFIKASI</span>
+                    </div>
                 </div>
             </div>
 
             <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex gap-2.5">
-                <button onclick="window.print()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
-                </button>
-                <button onclick="closeModal('modalInvoice')" class="px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">
-                    Tutup
-                </button>
-            </div>
+    <a id="btnKirimWaInvoice" href="https://wa.me/" target="_blank" rel="noopener noreferrer"
+        class="px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+        <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA
+    </a>
+    <button onclick="window.print()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+    </button>
+    <button onclick="closeModal('modalInvoice')" class="px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">
+        Tutup
+    </button>
+</div>
         </div>
     </div>
 
     <!-- SCRIPT KONTROL ADMIN & LOGIN -->
     <script>
-        const CORRECT_USER = "ketiksolusi1404";
-        const CORRECT_PASS = "IqraInformatika2025*_";
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyTtHtmxb-ZoogjkjkItRw0vKiz4LmoE2D7ZsLyL16XAtf2GzMncBTyzK2vLUttxvZM/exec";
 
         let promoCache = [];
@@ -803,7 +955,6 @@
         let pendingDeleteTarget = { type: null, id: null };
         let toastTimer = null;
 
-        // Helper: Parsing Status Pengerjaan & Status Pembayaran (Kompatibel data lama & baru)
         function parseOrderStatus(rawStatus, rawBayar) {
             let kerja = "Masuk Antrean";
             let bayar = "Belum Bayar";
@@ -822,7 +973,6 @@
                 return { kerja, bayar };
             }
 
-            // Fallback untuk data lama yang belum dipisah
             const lower = str.toLowerCase();
             if (lower.includes("selesai") || lower.includes("dikirim") || lower.includes("sukses")) {
                 kerja = "Selesai & Dikirim";
@@ -871,7 +1021,6 @@
             return "bg-red-50 text-red-600 border border-red-200";
         }
 
-        // Helper: Ubah format tanggal apa pun menjadi YYYY-MM-DD untuk <input type="date">
         function toInputDateValue(dateStr) {
             if (!dateStr || dateStr === "undefined") return "";
             const d = new Date(dateStr);
@@ -933,13 +1082,13 @@
         }
 
         function buildWaKupon(nama, kode, token) {
-            return `Halo Kak *${nama}* 👋\n\nKlaim promo *Ketik Solusi* kamu berhasil! Berikut detailnya:\n🎟️ *Kode Promo:* ${kode}\n🔑 *ID Token:* \`${token}\`\n\nSimpan & tunjukkan *ID Token* di atas saat order untuk mendapatkan potongan harga ya. Terima kasih! 🙏`;
+            return `Halo Kak *${nama}* \n\nKlaim promo *Ketik Solusi* kamu berhasil! Berikut detailnya:\n *Kode Promo:* ${kode}\n *ID Token:* \`${token}\`\n\nSimpan & tunjukkan *ID Token* di atas saat order untuk mendapatkan potongan harga ya. Terima kasih! `;
         }
 
         function buildWaTugas(row) {
             const biayaFmt = Number(row.biaya || 0).toLocaleString('id-ID');
             const st = parseOrderStatus(row.status, row.status_pembayaran);
-            return `Halo Kak *${row.nama}* 👋\n\nBerikut update terbaru pesanan kamu di *Ketik Solusi*:\n🆔 *ID Pesanan:* \`${row.id_trx}\`\n📚 *Layanan:* ${row.layanan}\n📌 *Pengerjaan:* *${st.kerja}*\n💳 *Pembayaran:* *${st.bayar}*\n💰 *Biaya:* Rp ${biayaFmt}\n⏰ *Deadline:* ${formatTanggalPendek(row.tanggal)}\n\nCek progres pesananmu kapan saja di:\nhttps://ketiksolusi.github.io/website1/\n\nTerima kasih sudah mempercayakan tugasmu ke Ketik Solusi! 🙏`;
+            return `Halo Kak *${row.nama}* \n\nBerikut update terbaru pesanan kamu di *Ketik Solusi*:\n *ID Pesanan:* \`${row.id_trx}\`\n *Layanan:* ${row.layanan}\n *Pengerjaan:* *${st.kerja}*\n *Pembayaran:* *${st.bayar}*\n *Biaya:* Rp ${biayaFmt}\n *Deadline:* ${formatTanggalPendek(row.tanggal)}\n\nCek progres pesananmu kapan saja di:\nhttps://ketiksolusi.github.io/website1/\n\nTerima kasih sudah mempercayakan tugasmu ke Ketik Solusi! `;
         }
 
         function isIdExists(id) {
@@ -968,7 +1117,7 @@
                     canvas.height = height;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
-                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                    callback(canvas.toDataURL('image/jpeg', 0.6));
                 };
                 img.src = e.target.result;
             };
@@ -1140,9 +1289,12 @@
             showToast("File CSV berhasil diunduh!");
         }
 
+       let activeInvoiceTrxId = null;
+
         function openInvoiceModal(idTrx) {
             const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
             if (!item) return;
+            activeInvoiceTrxId = idTrx;
 
             const st = parseOrderStatus(item.status, item.status_pembayaran);
             document.getElementById('invId').innerText = item.id_trx || "-";
@@ -1160,13 +1312,76 @@
             bayarEl.innerText = st.bayar;
             bayarEl.className = `${getBayarBadgeClass(st.bayar)} px-2.5 py-0.5 rounded-full text-[11px] font-bold`;
 
+            const stampStatusEl = document.getElementById('invStampStatus');
+            if (stampStatusEl) {
+                const bayarCat = getBayarCategory(st.bayar);
+                if (bayarCat === "LUNAS") {
+                    stampStatusEl.innerText = "LUNAS • SAH";
+                } else if (bayarCat === "DP") {
+                    stampStatusEl.innerText = "DP DITERIMA";
+                } else {
+                    stampStatusEl.innerText = "TERCATAT";
+                }
+            }
+
+            updateInvoiceWhatsAppLink(item, st);
             openModal('modalInvoice');
         }
 
-        // Konfirmasi & Eksekusi Hapus (Pesanan / Kupon)
+        function formatWaNumber(rawWa) {
+            let digits = String(rawWa || "").replace(/\D/g, "");
+            if (!digits) return "";
+            if (digits.startsWith("62")) {
+                return digits;
+            }
+            if (digits.startsWith("0")) {
+                return "62" + digits.slice(1);
+            }
+            if (digits.startsWith("8")) {
+                return "62" + digits;
+            }
+            return digits;
+        }
+
+        function updateInvoiceWhatsAppLink(item, st) {
+            const waBtn = document.getElementById("btnKirimWaInvoice");
+            if (!waBtn || !item) return;
+
+            const rawPhone =
+                item.whatsapp ??
+                item.no_wa ??
+                item.wa ??
+                item.nomor_wa ??
+                item.telepon ??
+                item.hp ??
+                "";
+
+            const waPhone = formatWaNumber(rawPhone);
+            const nominal = "Rp " + Number(item.biaya || 0).toLocaleString("id-ID");
+
+            const pesan =
+                "*STRUK PESANAN - KETIK SOLUSI*\n" +
+                "ID: *" + (item.id_trx || "-") + "*\n" +
+                "Nama: " + (item.nama || "-") + "\n" +
+                "Layanan: " + (item.layanan || "-") + "\n" +
+                "Biaya: *" + nominal + "*\n" +
+                "Bayar: *" + (st.bayar || "-") + "*\n" +
+                "Status: " + (st.kerja || "-") + "\n\n" +
+                "Terima kasih telah menggunakan jasa *Ketik Solusi*.";
+
+            waBtn.href = waPhone
+                ? "https://wa.me/" + waPhone + "?text=" + encodeURIComponent(pesan)
+                : "https://wa.me/?text=" + encodeURIComponent(pesan);
+        }
+
+        // Konfirmasi & Eksekusi Hapus (Pesanan / Kupon / Testimoni)
         function askDelete(type, id) {
             pendingDeleteTarget = { type, id };
-            const label = type === 'pesanan' ? `pesanan dengan ID "${id}"` : `kupon promo "${id}"`;
+            let label = `data "${id}"`;
+            if (type === 'pesanan') label = `pesanan dengan ID "${id}"`;
+            else if (type === 'kupon') label = `kupon promo "${id}"`;
+            else if (type === 'testimoni') label = `testimoni ini`;
+
             document.getElementById('confirmDeleteText').innerText = `Yakin ingin menghapus ${label}? Data yang dihapus tidak dapat dikembalikan.`;
             openModal('modalConfirmDelete');
         }
@@ -1179,9 +1394,10 @@
             btn.innerText = "Menghapus...";
 
             try {
-                const payload = type === 'pesanan'
-                    ? { action: "hapus_pesanan", id_trx: id }
-                    : { action: "hapus_kode", kode: id };
+                let payload = {};
+                if (type === 'pesanan') payload = { action: "hapus_pesanan", id_trx: id };
+                else if (type === 'kupon') payload = { action: "hapus_kode", kode: id };
+                else if (type === 'testimoni') payload = { action: "hapus_testimoni", id: id };
 
                 const res = await fetch(WEB_APP_URL, { method: "POST", body: JSON.stringify(payload) });
                 const json = await res.json();
@@ -1189,13 +1405,14 @@
                 closeModal('modalConfirmDelete');
                 if (json.status === "success") {
                     if (type === 'pesanan') localStorage.removeItem("bukti_bayar_" + id);
-                    showToast(`Berhasil menghapus ${id}!`);
+                    showToast("Data berhasil dihapus!");
                     loadAllData();
                     loadPesananData();
                     loadProdukData();
                     loadKuponData();
+                    loadTestimoniData();
                 } else {
-                    showToast(json.message || "Gagal menghapus (cek Apps Script).");
+                    showToast(json.message || "Gagal menghapus data.");
                 }
             } catch (err) {
                 closeModal('modalConfirmDelete');
@@ -1206,7 +1423,6 @@
             }
         }
 
-        // Edit & Toggle Status Kupon
         function openEditKuponModal(kode) {
             const item = promoCache.find(p => String(p.kode).toUpperCase() === String(kode).toUpperCase());
             if (!item) return;
@@ -1239,7 +1455,7 @@
                     showToast(`Kupon ${kode} sekarang ${newStatus}!`);
                     loadKuponData();
                 } else {
-                    showToast("Gagal ubah status (cek Apps Script).");
+                    showToast("Gagal ubah status kupon.");
                 }
             } catch (e) {
                 showToast("Gagal terhubung ke server.");
@@ -1269,7 +1485,7 @@
             document.getElementById('upBuktiFile').addEventListener('change', function(e) {
                 const file = e.target.files[0];
                 if (file) {
-                    compressImage(file, 700, function(base64) {
+                    compressImage(file, 500, function(base64) {
                         pendingBuktiBase64 = base64;
                         document.getElementById('upBuktiPreview').src = base64;
                         document.getElementById('upBuktiPreviewWrap').classList.remove('hidden');
@@ -1278,19 +1494,40 @@
             });
         });
 
-        document.getElementById('formLoginAdmin').addEventListener('submit', function(e) {
+        // Login Aman via Google Sheets (Tab ADMIN)
+        document.getElementById('formLoginAdmin').addEventListener('submit', async function(e) {
             e.preventDefault();
             let uInput = document.getElementById('loginUser').value.trim();
             let pInput = document.getElementById('loginPass').value.trim();
             let errElem = document.getElementById('loginError');
+            let btn = document.getElementById('btnLoginSubmit');
 
-            if (uInput === CORRECT_USER && pInput === CORRECT_PASS) {
-                sessionStorage.setItem("ketik_solusi_auth", "true");
-                document.getElementById('loginModal').classList.add('hidden');
-                loadAllData();
-                muatProfilAdmin();
-            } else {
-                errElem.innerText = "Username atau Password salah!";
+            btn.disabled = true;
+            btn.innerText = "Memeriksa akun...";
+            errElem.innerText = "";
+
+            try {
+                let res = await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: "login_admin", username: uInput, password: pInput })
+                });
+                let json = await res.json();
+
+                if (json.status === "success") {
+                    sessionStorage.setItem("ketik_solusi_auth", "true");
+                    localStorage.setItem("admin_nama", json.nama || "Admin");
+                    localStorage.setItem("admin_identitas", json.identitas || "Tim Ketik Solusi");
+                    document.getElementById('loginModal').classList.add('hidden');
+                    loadAllData();
+                    muatProfilAdmin();
+                } else {
+                    errElem.innerText = json.message || "Username atau Password salah!";
+                }
+            } catch (err) {
+                errElem.innerText = "Gagal terhubung ke server. Cek koneksi internet.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Masuk ke Admin Panel";
             }
         });
 
@@ -1310,20 +1547,16 @@
         }
 
         function switchTab(tab) {
-            document.getElementById('viewRingkasan').classList.add('hidden');
-            document.getElementById('viewPesanan').classList.add('hidden');
-            document.getElementById('viewProduk').classList.add('hidden');
-            document.getElementById('viewKupon').classList.add('hidden');
-            document.getElementById('viewPengaturan').classList.add('hidden');
+            ['viewRingkasan', 'viewPesanan', 'viewProduk', 'viewKupon', 'viewTestimoni', 'viewPengaturan'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
 
             const inactiveClass = "w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium";
             const activeClass = "w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm";
 
-            document.getElementById('navRingkasan').className = inactiveClass;
-            document.getElementById('navPesanan').className = inactiveClass;
-            document.getElementById('navProduk').className = inactiveClass;
-            document.getElementById('navKupon').className = inactiveClass;
-            document.getElementById('navPengaturan').className = inactiveClass;
+            ['navRingkasan', 'navPesanan', 'navProduk', 'navKupon', 'navTestimoni', 'navPengaturan'].forEach(id => {
+                document.getElementById(id).className = inactiveClass;
+            });
 
             if (window.innerWidth < 768) toggleMobileSidebar();
 
@@ -1347,6 +1580,11 @@
                 document.getElementById('navKupon').className = activeClass;
                 document.getElementById('pageTitle').innerText = "Buat & Atur Kode Kupon";
                 loadKuponData();
+            } else if (tab === 'testimoni') {
+                document.getElementById('viewTestimoni').classList.remove('hidden');
+                document.getElementById('navTestimoni').className = activeClass;
+                document.getElementById('pageTitle').innerText = "Kelola Testimoni Pelanggan";
+                loadTestimoniData();
             } else if (tab === 'pengaturan') {
                 document.getElementById('viewPengaturan').classList.remove('hidden');
                 document.getElementById('navPengaturan').className = activeClass;
@@ -1356,8 +1594,8 @@
         }
 
         function muatProfilAdmin() {
-            let savedNama = localStorage.getItem("admin_nama") || "Iqra";
-            let savedIdentitas = localStorage.getItem("admin_identitas") || "D0225015 - Informatika";
+            let savedNama = localStorage.getItem("admin_nama") || "Admin";
+            let savedIdentitas = localStorage.getItem("admin_identitas") || "Tim Ketik Solusi";
             let defaultAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(savedNama)}&background=1e3a5f&color=fff&bold=true`;
             let savedFoto = localStorage.getItem("admin_foto");
             if (!savedFoto || savedFoto.includes("via.placeholder.com")) savedFoto = defaultAvatar;
@@ -1441,8 +1679,10 @@
             document.getElementById('oBiaya').value = hargaAkhir;
         }
 
+        // Lihat Bukti Pembayaran (Prioritas Google Drive, fallback localStorage)
         function lihatBuktiBayar(idTrx) {
-            const imgData = localStorage.getItem("bukti_bayar_" + idTrx);
+            const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
+            const imgData = (item && item.bukti_bayar) ? item.bukti_bayar : localStorage.getItem("bukti_bayar_" + idTrx);
             if (!imgData) return;
             document.getElementById('buktiTitleId').innerText = "ID Transaksi: " + idTrx;
             document.getElementById('imgBuktiFull').src = imgData;
@@ -1579,7 +1819,7 @@
                         let linkWa = `https://wa.me/62${waClean}?text=${encodeURIComponent(textWa)}`;
                         const safeId = String(row.id_trx || "").replace(/'/g, "\\'");
 
-                        const hasBukti = localStorage.getItem("bukti_bayar_" + row.id_trx);
+                        const hasBukti = row.bukti_bayar || localStorage.getItem("bukti_bayar_" + row.id_trx);
                         const buktiBtn = hasBukti
                             ? `<button onclick="lihatBuktiBayar('${safeId}')" title="Lihat Bukti Pembayaran" class="bg-emerald-100 hover:bg-emerald-600 hover:text-white text-emerald-700 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-receipt text-xs"></i></button>`
                             : ``;
@@ -1636,7 +1876,7 @@
                     produkList.forEach(row => {
                         const st = parseOrderStatus(row.status, row.status_pembayaran);
                         const safeId = String(row.id_trx || "").replace(/'/g, "\\'");
-                        const hasBukti = localStorage.getItem("bukti_bayar_" + row.id_trx);
+                        const hasBukti = row.bukti_bayar || localStorage.getItem("bukti_bayar_" + row.id_trx);
                         const buktiBtn = hasBukti
                             ? `<button onclick="lihatBuktiBayar('${safeId}')" title="Lihat Bukti Pembayaran" class="bg-emerald-100 hover:bg-emerald-600 hover:text-white text-emerald-700 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-receipt text-xs"></i></button>`
                             : ``;
@@ -1709,6 +1949,35 @@
             } catch (err) { console.error("Gagal kupon"); }
         }
 
+        async function loadTestimoniData() {
+            const tbody = document.getElementById('tableTestimoniBody');
+            try {
+                const res = await fetch(WEB_APP_URL + "?type=testimoni");
+                const data = await res.json();
+                let html = "";
+                if (!data || data.length === 0) {
+                    html = `<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada testimoni. Klik "Tambah Testimoni" untuk memulai.</td></tr>`;
+                } else {
+                    data.reverse().forEach(t => {
+                        const safeId = String(t.id || "").replace(/'/g, "\\'");
+                        const stars = '<i class="fa-solid fa-star text-yellow-400"></i>'.repeat(Math.min(5, Math.max(1, Number(t.rating || 5))));
+                        html += `<tr class="hover:bg-slate-50/80 transition">
+                            <td class="px-5 py-4 font-bold text-navy whitespace-nowrap">${t.nama}</td>
+                            <td class="px-5 py-4 text-xs text-slate-500 whitespace-nowrap">${t.layanan}</td>
+                            <td class="px-5 py-4 text-xs whitespace-nowrap">${stars}</td>
+                            <td class="px-5 py-4 text-xs text-slate-600 max-w-md">"${t.pesan}"</td>
+                            <td class="px-5 py-4 text-center">
+                                <button onclick="askDelete('testimoni', '${safeId}')" title="Hapus Testimoni" class="bg-red-50 hover:bg-red-600 hover:text-white text-red-500 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                            </td>
+                        </tr>`;
+                    });
+                }
+                tbody.innerHTML = html;
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat testimoni.</td></tr>`;
+            }
+        }
+
         async function showDetailKlaim(kodePromo) {
             document.getElementById('detailKodeTitle').innerText = kodePromo;
             const tbody = document.getElementById('tableDetailKlaimBody');
@@ -1760,7 +2029,7 @@
 
             pendingBuktiBase64 = null;
             document.getElementById('upBuktiFile').value = "";
-            const existingBukti = localStorage.getItem("bukti_bayar_" + idTrx);
+            const existingBukti = (item && item.bukti_bayar) ? item.bukti_bayar : localStorage.getItem("bukti_bayar_" + idTrx);
             if (existingBukti) {
                 document.getElementById('upBuktiPreview').src = existingBukti;
                 document.getElementById('upBuktiPreviewWrap').classList.remove('hidden');
@@ -1770,6 +2039,30 @@
 
             openModal('modalUpdate');
         }
+
+        document.getElementById('formTestimoni').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('msgTestimoni');
+            msg.className = "text-xs font-semibold text-slate-500 mt-3 text-center";
+            msg.innerText = "Menyimpan...";
+            let res = await fetch(WEB_APP_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "tambah_testimoni",
+                    nama: document.getElementById('tNama').value.trim(),
+                    layanan: document.getElementById('tLayanan').value.trim(),
+                    rating: document.getElementById('tRating').value,
+                    pesan: document.getElementById('tPesan').value.trim()
+                })
+            });
+            let json = await res.json();
+            msg.className = json.status === "success" ? "text-xs font-bold text-emerald-600 mt-3 text-center" : "text-xs font-bold text-red-500 mt-3 text-center";
+            msg.innerText = json.status === "success" ? "✔ Testimoni ditambahkan!" : "✖ Gagal menyimpan";
+            if(json.status === "success") {
+                document.getElementById('formTestimoni').reset();
+                setTimeout(() => { closeModal('modalTestimoni'); msg.innerText = ""; loadTestimoniData(); }, 1000);
+            }
+        });
 
         document.getElementById('formPromo').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -1808,7 +2101,7 @@
             });
             let json = await res.json();
             msg.className = json.status === "success" ? "text-xs font-bold text-emerald-600 mt-3 text-center" : "text-xs font-bold text-red-500 mt-3 text-center";
-            msg.innerText = json.status === "success" ? "✔ Kupon diperbarui!" : "✖ Gagal (cek Apps Script)";
+            msg.innerText = json.status === "success" ? "✔ Kupon diperbarui!" : "✖ Gagal memperbarui";
             if(json.status === "success") { setTimeout(() => { closeModal('modalEditKupon'); loadKuponData(); }, 1000); }
         });
 
@@ -1895,15 +2188,7 @@
             const msg = document.getElementById('msgUpdate');
             const idTrx = document.getElementById('upIdTrx').value;
             msg.className = "text-xs font-semibold text-slate-500 mt-3 text-center";
-            msg.innerText = "Memperbarui...";
-
-            if (pendingBuktiBase64) {
-                try {
-                    localStorage.setItem("bukti_bayar_" + idTrx, pendingBuktiBase64);
-                } catch (err) {
-                    console.warn("Penyimpanan lokal penuh untuk gambar bukti.");
-                }
-            }
+            msg.innerText = pendingBuktiBase64 ? "Mengunggah bukti & memperbarui..." : "Memperbarui...";
 
             const sKerja = document.getElementById('upStatusKerja').value;
             const sBayar = document.getElementById('upStatusBayar').value;
@@ -1922,13 +2207,15 @@
                     status_pembayaran: sBayar,
                     biaya_baru: document.getElementById('upBiaya').value,
                     tanggal_baru: document.getElementById('upTanggal').value,
-                    keterangan: document.getElementById('upNote').value || "Update"
+                    keterangan: document.getElementById('upNote').value || "Update",
+                    bukti_base64: pendingBuktiBase64 || ""
                 })
             });
             let json = await res.json();
             msg.className = json.status === "success" ? "text-xs font-bold text-emerald-600 mt-3 text-center" : "text-xs font-bold text-red-500 mt-3 text-center";
             msg.innerText = json.status === "success" ? "✔ Diupdate!" : "✖ Gagal";
             if(json.status === "success") {
+                pendingBuktiBase64 = null;
                 setTimeout(() => {
                     closeModal('modalUpdate');
                     loadPesananData();
