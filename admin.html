@@ -191,7 +191,10 @@
             <button onclick="switchTab('testimoni')" id="navTestimoni" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
                 <i class="fa-solid fa-star w-5 text-center"></i> Kelola Testimoni
             </button>
-            
+            <button onclick="switchTab('templateChat')" id="navTemplateChat" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
+                <i class="fa-brands fa-whatsapp w-5 text-center"></i> Template Chat WA
+            </button>
+
             <div class="pt-4 mt-4 border-t border-white/10">
                 <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sistem</p>
                 <button onclick="switchTab('pengaturan')" id="navPengaturan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
@@ -224,7 +227,7 @@
         </header>
 
         <div class="p-4 md:p-6 space-y-6 max-w-7xl mx-auto w-full">
-            
+
             <!-- 4 KARTU STATISTIK UTAMA (Tampil di Semua Tab) -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                 <div class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-slate-200/70 flex items-center justify-between hover:shadow-md transition">
@@ -522,6 +525,106 @@
                 </div>
             </div>
 
+            <!-- VIEW 7: TEMPLATE CHAT & KIRIM WA -->
+            <div id="viewTemplateChat" class="space-y-6 hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/70 p-5 md:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+                        <div>
+                            <h2 class="font-extrabold text-base md:text-lg text-navy">Template Chat &amp; Kirim WA</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Pilih ID pesanan dan template siap pakai; nomor WA otomatis terisi.</p>
+                        </div>
+                        <a href="https://ketiksolusi.github.io/website1/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-teal hover:underline">
+                            ketiksolusi.github.io/website1/
+                        </a>
+                    </div>
+
+                    <!-- Pilih ID Pesanan & Nomor WA Otomatis -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="tcOrderSelect" class="block text-xs font-bold text-slate-700 mb-1.5">Pilih ID Pesanan</label>
+                            <select id="tcOrderSelect" onchange="onSelectOrderChat(this.value)" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-bold text-navy outline-none focus:border-teal">
+                                <option value="">-- Pilih ID Pesanan --</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="tcWaAuto" class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WA (Otomatis Terisi)</label>
+                            <input type="text" id="tcWaAuto" readonly placeholder="Otomatis terisi saat ID dipilih" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-100 font-mono font-bold text-slate-700 outline-none cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Template Siap Pakai -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Template Chat</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-tpl="setengah_jalan" onclick="selectChatTemplate('setengah_jalan')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-navy text-white border-navy">
+                                Setengah Jalan / Proses Pengerjaan
+                            </button>
+                            <button type="button" data-tpl="tagihan_qris" onclick="selectChatTemplate('tagihan_qris')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                Tagihan Bayar di Akhir + QRIS
+                            </button>
+                            <button type="button" data-tpl="cek_progres" onclick="selectChatTemplate('cek_progres')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                Cek Progres Rutin di Website
+                            </button>
+                            <button type="button" data-tpl="konfirmasi_promo" onclick="selectChatTemplate('konfirmasi_promo')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                Konfirmasi Pesanan &amp; Kode Promo
+                            </button>
+                            <button type="button" data-tpl="hasil_invoice" onclick="selectChatTemplate('hasil_invoice')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                Pengiriman Hasil Akhir &amp; Invoice
+                            </button>
+                            <button type="button" data-tpl="followup_revisi" onclick="selectChatTemplate('followup_revisi')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50">
+                                Follow-Up / Revisi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Input Khusus Sesuai Template yang Dipilih -->
+                    <div id="tcFieldPengerjaan">
+                        <label for="tcInputPengerjaan" class="block text-xs font-bold text-slate-700 mb-1.5">Pengerjaan yang Sedang Diproses</label>
+                        <input type="text" id="tcInputPengerjaan" oninput="renderChatPreview()" placeholder="Contoh: Bab 1 dan Bab 2 sudah selesai, lanjut Bab 3" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 outline-none focus:border-teal focus:bg-white">
+                    </div>
+
+                    <div id="tcFieldBatasBayar" class="hidden space-y-3">
+                        <div>
+                            <label for="tcInputBatasBayar" class="block text-xs font-bold text-slate-700 mb-1.5">Batas Waktu Pembayaran</label>
+                            <input type="text" id="tcInputBatasBayar" oninput="renderChatPreview()" value="Hari ini pukul 21.00 WITA" placeholder="Contoh: Hari ini pukul 21.00 WITA" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 outline-none focus:border-teal focus:bg-white">
+                        </div>
+
+                        <!-- Preview QRIS Otomatis (image/qris.jpeg) -->
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row items-center gap-4">
+                            <img id="tcQrisImg" src="image/qris.jpeg" alt="QRIS Ketik Solusi" class="w-36 h-36 object-contain rounded-xl border border-slate-200 bg-white p-1.5 shrink-0 shadow-xs">
+                            <div class="flex-1 text-center sm:text-left space-y-2">
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-teal bg-teal/10 px-2.5 py-0.5 rounded-full">QRIS Otomatis Terlampir</span>
+                                <p class="text-xs font-bold text-navy">QRIS Pembayaran Ketik Solusi</p>
+                                <p class="text-[11px] text-slate-500">Link QRIS sudah otomatis masuk ke pesan WA. Klik <b>Salin Gambar QRIS</b> jika ingin menempelkan gambar langsung (Ctrl+V) di chat WhatsApp.</p>
+                                <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+                                    <button type="button" onclick="copyQrisImage()" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-slate-800 text-white font-bold text-xs transition inline-flex items-center gap-1.5">
+                                        <i class="fa-regular fa-image"></i> Salin Gambar QRIS
+                                    </button>
+                                    <button type="button" onclick="shareQrisImage()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-share-nodes"></i> Bagikan QRIS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview & Tombol Salin / Kirim WA -->
+                    <div>
+                        <label for="tcPreviewText" class="block text-xs font-bold text-slate-700 mb-1.5">Preview Pesan</label>
+                        <textarea id="tcPreviewText" rows="8" oninput="updateChatWaHref()" class="w-full border border-slate-200 p-3.5 rounded-2xl text-xs leading-relaxed bg-slate-50 text-slate-700 outline-none focus:border-teal focus:bg-white"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap justify-end gap-2.5">
+                        <button type="button" onclick="copyChatPreview()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Salin Teks
+                        </button>
+                        <a id="tcSendWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA
+                        </a>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </main>
 
@@ -638,7 +741,7 @@
         <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border-t-4 border-teal relative my-8 animate-fadeIn">
             <button onclick="closeModal('modalPesanan')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
             <h3 class="text-lg font-extrabold text-navy mb-3">Tambah Pesanan Tugas Baru</h3>
-            
+
             <div id="promoApplyBox" class="hidden mb-4 p-3.5 bg-orange/10 border border-orange/30 rounded-2xl space-y-2">
                 <div class="flex items-center justify-between text-xs">
                     <span class="font-bold text-navy"><i class="fa-solid fa-ticket text-orange mr-1"></i> Promo Aktif: <span id="promoAppliedCode" class="text-orange"></span></span>
@@ -867,7 +970,7 @@
     <div id="modalInvoice" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl relative animate-fadeIn overflow-hidden my-6">
             <button onclick="closeModal('modalInvoice')" class="no-print absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 text-slate-500 hover:text-navy flex items-center justify-center transition shadow-xs z-10"><i class="fa-solid fa-xmark"></i></button>
-            
+
             <div id="invoicePrintArea" class="p-6 md:p-7 bg-white">
                 <div class="flex items-center justify-between border-b-2 border-dashed border-slate-200 pb-4 mb-5">
                     <div class="flex items-center gap-2.5">
@@ -921,7 +1024,7 @@
                         <p>WA Admin: 0851-4396-7392 • IG: @ketik_solusi</p>
                         <p>Cek status: ketiksolusi.github.io/website1</p>
                     </div>
-                   <div class="stamp-ketik-solusi shrink-0" aria-label="Stempel Ketik Solusi">
+                    <div class="stamp-ketik-solusi shrink-0" aria-label="Stempel Ketik Solusi">
                         <span class="stamp-top">NOTA RESMI</span>
                         <span class="stamp-main">KETIK SOLUSI</span>
                         <span id="invStampStatus" class="stamp-bottom">TERVERIFIKASI</span>
@@ -930,17 +1033,17 @@
             </div>
 
             <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex gap-2.5">
-    <a id="btnKirimWaInvoice" href="https://wa.me/" target="_blank" rel="noopener noreferrer"
-        class="px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
-        <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA
-    </a>
-    <button onclick="window.print()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
-        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
-    </button>
-    <button onclick="closeModal('modalInvoice')" class="px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">
-        Tutup
-    </button>
-</div>
+                <a id="btnKirimWaInvoice" href="https://wa.me/" target="_blank" rel="noopener noreferrer"
+                    class="px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA
+                </a>
+                <button onclick="window.print()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                </button>
+                <button onclick="closeModal('modalInvoice')" class="px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">
+                    Tutup
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1289,7 +1392,7 @@
             showToast("File CSV berhasil diunduh!");
         }
 
-       let activeInvoiceTrxId = null;
+        let activeInvoiceTrxId = null;
 
         function openInvoiceModal(idTrx) {
             const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
@@ -1547,14 +1650,14 @@
         }
 
         function switchTab(tab) {
-            ['viewRingkasan', 'viewPesanan', 'viewProduk', 'viewKupon', 'viewTestimoni', 'viewPengaturan'].forEach(id => {
+            ['viewRingkasan', 'viewPesanan', 'viewProduk', 'viewKupon', 'viewTestimoni', 'viewPengaturan', 'viewTemplateChat'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
 
             const inactiveClass = "w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium";
             const activeClass = "w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm";
 
-            ['navRingkasan', 'navPesanan', 'navProduk', 'navKupon', 'navTestimoni', 'navPengaturan'].forEach(id => {
+            ['navRingkasan', 'navPesanan', 'navProduk', 'navKupon', 'navTestimoni', 'navPengaturan', 'navTemplateChat'].forEach(id => {
                 document.getElementById(id).className = inactiveClass;
             });
 
@@ -1590,6 +1693,11 @@
                 document.getElementById('navPengaturan').className = activeClass;
                 document.getElementById('pageTitle').innerText = "Pengaturan Profil Admin";
                 muatProfilAdmin();
+            } else if (tab === 'templateChat') {
+                document.getElementById('viewTemplateChat').classList.remove('hidden');
+                document.getElementById('navTemplateChat').className = activeClass;
+                document.getElementById('pageTitle').innerText = "Template Chat & Kirim WA";
+                populateChatOrders();
             }
         }
 
@@ -1743,6 +1851,7 @@
                 const resPesanan = await fetch(WEB_APP_URL + "?type=pesanan");
                 const dataPesanan = await resPesanan.json();
                 pesananCache = dataPesanan;
+                if (typeof populateChatOrders === "function") populateChatOrders();
                 document.getElementById('statPesanan').innerText = dataPesanan.length;
 
                 let belumSelesaiCount = 0;
@@ -1802,6 +1911,7 @@
                 const res = await fetch(WEB_APP_URL + "?type=pesanan");
                 const data = await res.json();
                 pesananCache = data;
+                if (typeof populateChatOrders === "function") populateChatOrders();
                 document.getElementById('statPesanan').innerText = data.length;
                 let belumSelesaiCount = 0, html = "";
 
@@ -1865,6 +1975,7 @@
                 const res = await fetch(WEB_APP_URL + "?type=pesanan");
                 const data = await res.json();
                 pesananCache = data;
+                if (typeof populateChatOrders === "function") populateChatOrders();
                 const produkList = data.filter(row => {
                     const l = (row.layanan || "").toLowerCase();
                     return l.includes('stiker') || l.includes('foto') || l.includes('buku') || l.includes('gantungan') || l.includes('tumbler') || l.includes('top up') || l.includes('diamond');
@@ -2224,6 +2335,228 @@
                 }, 1000);
             }
         });
+
+        let tcSelectedId = "";
+        let tcSelectedTpl = "setengah_jalan";
+
+        function tcFormat62(raw) {
+            let d = String(raw || "").replace(/\D/g, "");
+            if (!d) return "";
+            if (d.startsWith("62")) return d;
+            if (d.startsWith("0")) return "62" + d.slice(1);
+            if (d.startsWith("8")) return "62" + d;
+            return d;
+        }
+
+        function tcFindOrder(id) {
+            return (pesananCache || []).find(p => String(p.id_trx) === String(id)) || null;
+        }
+
+        function populateChatOrders() {
+            const sel = document.getElementById("tcOrderSelect");
+            if (!sel) return;
+
+            const list = Array.isArray(pesananCache) ? pesananCache : [];
+            const prev = tcSelectedId || sel.value;
+
+            let opts = `<option value="">-- Pilih ID Pesanan --</option>`;
+            list.forEach(item => {
+                if (!item || !item.id_trx) return;
+                const idEsc = String(item.id_trx).replace(/"/g, "&quot;");
+                opts += `<option value="${idEsc}">${item.id_trx} - ${item.nama || "-"} (${item.layanan || "-"})</option>`;
+            });
+            sel.innerHTML = opts;
+
+            if (prev && tcFindOrder(prev)) {
+                sel.value = prev;
+                tcSelectedId = prev;
+            } else if (list.length > 0 && list[0].id_trx) {
+                sel.value = list[0].id_trx;
+                tcSelectedId = list[0].id_trx;
+            } else {
+                tcSelectedId = "";
+            }
+
+            syncChatWaField();
+            renderChatPreview();
+        }
+
+        function onSelectOrderChat(id) {
+            tcSelectedId = id || "";
+            syncChatWaField();
+            renderChatPreview();
+        }
+
+        function syncChatWaField() {
+            const waInput = document.getElementById("tcWaAuto");
+            if (!waInput) return;
+            const item = tcFindOrder(tcSelectedId);
+            const rawWa = item ? (item.whatsapp || item.no_wa || item.wa || "") : "";
+            waInput.value = tcFormat62(rawWa);
+        }
+
+        function selectChatTemplate(tplKey) {
+            tcSelectedTpl = tplKey;
+
+            document.querySelectorAll(".tc-tpl-btn").forEach(btn => {
+                const active = btn.getAttribute("data-tpl") === tplKey;
+                btn.className = active
+                    ? "tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-navy text-white border-navy"
+                    : "tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+            });
+
+            document.getElementById("tcFieldPengerjaan").classList.toggle("hidden", tplKey !== "setengah_jalan");
+            document.getElementById("tcFieldBatasBayar").classList.toggle("hidden", tplKey !== "tagihan_qris");
+
+            renderChatPreview();
+        }
+
+        function renderChatPreview() {
+            const ta = document.getElementById("tcPreviewText");
+            if (!ta) return;
+
+            const item = tcFindOrder(tcSelectedId) || {};
+            const nama = item.nama || "Kak";
+            const idTrx = item.id_trx || "-";
+            const layanan = item.layanan || "-";
+            const biayaFmt = "Rp " + Number(item.biaya || 0).toLocaleString("id-ID");
+            const st = parseOrderStatus(item.status, item.status_pembayaran);
+            const pengerjaan = (document.getElementById("tcInputPengerjaan")?.value || "").trim() || st.kerja;
+            const batasBayar = (document.getElementById("tcInputBatasBayar")?.value || "").trim() || "Sesuai kesepakatan";
+
+            let msg = "";
+            if (tcSelectedTpl === "setengah_jalan") {
+                msg =
+                    `Halo Kak *${nama}*,\n\n` +
+                    `Pesanan *${layanan}* (ID: *${idTrx}*) di *Ketik Solusi* sedang berjalan (setengah jalan).\n` +
+                    `• *Pengerjaan:* ${pengerjaan}\n\n` +
+                    `Cek progres rutin kapan saja di:\nhttps://ketiksolusi.github.io/website1/`;
+            } else if (tcSelectedTpl === "tagihan_qris") {
+                msg =
+                    `Halo Kak *${nama}*,\n\n` +
+                    `Tagihan pembayaran akhir untuk pesanan *${layanan}* (ID: *${idTrx}*) di *Ketik Solusi*:\n` +
+                    `• *Total Tagihan:* *${biayaFmt}*\n` +
+                    `• *Pembayaran:* QRIS Ketik Solusi\n` +
+                    `• *Lihat / Scan QRIS:* https://ketiksolusi.github.io/website1/image/qris.jpeg\n` +
+                    `• *Batas Waktu Pembayaran:* *${batasBayar}*\n\n` +
+                    `Silakan kirim bukti pembayaran QRIS di chat ini ya Kak. Terima kasih!`;
+            } else if (tcSelectedTpl === "cek_progres") {
+                msg =
+                    `Halo Kak *${nama}*,\n\n` +
+                    `Kakak bisa memantau progres pesanan *${layanan}* (ID: *${idTrx}*) secara rutin di website resmi *Ketik Solusi*:\n` +
+                    `https://ketiksolusi.github.io/website1/\n\n` +
+                    `• *Status Saat Ini:* ${st.kerja}`;
+            } else if (tcSelectedTpl === "konfirmasi_promo") {
+                msg =
+                    `Halo Kak *${nama}*,\n\n` +
+                    `Pesanan Kakak di *Ketik Solusi* sudah tercatat:\n` +
+                    `• *ID Pesanan:* *${idTrx}*\n` +
+                    `• *Layanan:* ${layanan}\n` +
+                    `• *Biaya:* *${biayaFmt}*\n\n` +
+                    `Pantau progresnya di: https://ketiksolusi.github.io/website1/`;
+            } else if (tcSelectedTpl === "hasil_invoice") {
+                msg =
+                    `Halo Kak *${nama}*,\n\n` +
+                    `Pesanan *${layanan}* (ID: *${idTrx}*) di *Ketik Solusi* sudah selesai.\n` +
+                    `• *Total Biaya:* *${biayaFmt}*\n` +
+                    `• *Status Pembayaran:* ${st.bayar}\n\n` +
+                    `Terima kasih sudah mempercayakan kebutuhannya ke *Ketik Solusi*!`;
+            } else {
+                msg =
+                    `Halo Kak *${nama}*,\n\n` +
+                    `Follow-up pesanan *${layanan}* (ID: *${idTrx}*) di *Ketik Solusi*.\n` +
+                    `Apakah ada bagian yang perlu direvisi atau info tambahan dari Kakak?`;
+            }
+
+            ta.value = msg;
+            updateChatWaHref();
+        }
+
+        function updateChatWaHref() {
+            const linkEl = document.getElementById("tcSendWaLink");
+            const ta = document.getElementById("tcPreviewText");
+            const waInput = document.getElementById("tcWaAuto");
+            if (!linkEl) return;
+
+            let wa = tcFormat62(waInput ? waInput.value : "");
+            if (!wa && typeof tcFindOrder === "function" && typeof tcSelectedId !== "undefined" && tcSelectedId) {
+                const item = tcFindOrder(tcSelectedId);
+                const rawWa = item ? (item.whatsapp || item.no_wa || item.wa || "") : "";
+                wa = tcFormat62(rawWa);
+                if (waInput && wa) waInput.value = wa;
+            }
+
+            const encoded = encodeURIComponent(ta ? ta.value : "");
+            linkEl.href = wa ? `https://wa.me/${wa}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+        }
+
+        async function getQrisPngBlob() {
+            const img = document.getElementById("tcQrisImg");
+            if (!img) throw new Error("Gambar QRIS tidak ditemukan");
+
+            if (!img.complete) {
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = () => reject(new Error("Gambar image/qris.jpeg gagal dimuat"));
+                });
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || 500;
+            canvas.height = img.naturalHeight || 500;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => {
+                    if (blob) resolve(blob);
+                    else reject(new Error("Gagal memproses gambar QRIS"));
+                }, "image/png");
+            });
+        }
+
+        async function copyQrisImage() {
+            try {
+                const blob = await getQrisPngBlob();
+                await navigator.clipboard.write([
+                    new ClipboardItem({ "image/png": blob })
+                ]);
+                showToast("Gambar QRIS disalin! Tinggal Ctrl+V di chat WhatsApp.");
+            } catch (err) {
+                showToast("Gagal salin gambar QRIS langsung; gunakan tombol Bagikan QRIS.");
+            }
+        }
+
+        async function shareQrisImage() {
+            try {
+                const blob = await getQrisPngBlob();
+                const file = new File([blob], "QRIS-KetikSolusi.png", { type: "image/png" });
+                const text = document.getElementById("tcPreviewText")?.value || "";
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        files: [file],
+                        text: text
+                    });
+                } else {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "QRIS-KetikSolusi.png";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast("Gambar QRIS diunduh.");
+                }
+            } catch (err) {
+                if (err.name !== "AbortError") showToast("Gagal membagikan gambar QRIS.");
+            }
+        }
+
+        function copyChatPreview() {
+            const ta = document.getElementById("tcPreviewText");
+            if (!ta) return;
+            copyText(ta.value, "Pesan template");
+        }
     </script>
 </body>
 </html>
