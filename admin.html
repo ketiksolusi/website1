@@ -2364,7 +2364,7 @@
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Update pesanan *${o.layanan}* (ID: *${o.id}*):
 ${extra.pengerjaan || "Proses pengerjaan sedang berjalan dan terus kami kebut agar hasilnya rapi."}
 
@@ -2379,7 +2379,7 @@ Cek progres kapan saja di: https://ketiksolusi.github.io/website1/`
                 showKekuranganData: false,
                 showBatasBayar: true,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Pesanan *${o.layanan}* (ID: *${o.id}*) sudah selesai dan siap diproses pelunasannya 🎉
 
 • *Total Tagihan:* *${o.biaya}*
@@ -2388,7 +2388,7 @@ Pesanan *${o.layanan}* (ID: *${o.id}*) sudah selesai dan siap diproses pelunasan
 Silakan scan QRIS Ketik Solusi (gambar terlampir) atau lihat di:
 https://ketiksolusi.github.io/website1/image/qris.jpeg
 
-Kirim bukti pembayarannya di sini ya Kak agar hasil final langsung dikirim 🙏`
+Kirim bukti pembayarannya di sini ya Kak agar hasil final langsung dikirim  `
             },
             {
                 id: "cek_progres",
@@ -2398,12 +2398,12 @@ Kirim bukti pembayarannya di sini ya Kak agar hasil final langsung dikirim 🙏`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Untuk memantau progres pesanan *${o.layanan}* secara berkala, Kakak bisa buka halaman pelacakan kami:
 https://ketiksolusi.github.io/website1/
 
 Masukkan *ID Pesanan:* *${o.id}*
-Terima kasih sudah mempercayakan tugasnya ke *Ketik Solusi* 🙏`
+Terima kasih sudah mempercayakan tugasnya ke *Ketik Solusi*  `
             },
             {
                 id: "konfirmasi_promo",
@@ -2413,7 +2413,7 @@ Terima kasih sudah mempercayakan tugasnya ke *Ketik Solusi* 🙏`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Pesanan *${o.layanan}* (ID: *${o.id}*) telah terkonfirmasi dan tercatat di sistem kami.
 • *Biaya:* *${o.biaya}*
 • *Deadline:* *${o.deadline}*
@@ -2429,7 +2429,7 @@ https://ketiksolusi.github.io/website1/`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Berikut kami kirimkan hasil akhir untuk pesanan *${o.layanan}* (ID: *${o.id}*).
 
 *Ringkasan Invoice:*
@@ -2438,7 +2438,7 @@ Berikut kami kirimkan hasil akhir untuk pesanan *${o.layanan}* (ID: *${o.id}*).
 • *Total Biaya:* ${o.biaya}
 • *Status:* Tuntas / Terkirim
 
-Mohon dicek kembali ya Kak. Jika ada revisi sesuai paket atau ingin memberi ulasan, kabari kami saja. Terima kasih 🙏`
+Mohon dicek kembali ya Kak. Jika ada revisi sesuai paket atau ingin memberi ulasan, kabari kami saja. Terima kasih  `
             },
             {
                 id: "followup_revisi",
@@ -2448,11 +2448,11 @@ Mohon dicek kembali ya Kak. Jika ada revisi sesuai paket atau ingin memberi ulas
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Follow-up untuk pesanan *${o.layanan}* (ID: *${o.id}*).
 ${extra.pengerjaan || "Silakan kirimkan poin revisi secara berurutan agar segera kami perbaiki sesuai ketentuan paket."}
 
-Kabari admin jika ada catatan tambahan ya Kak 🙏`
+Kabari admin jika ada catatan tambahan ya Kak  `
             },
 
             // --- 10 TEMPLATE BARU ---
@@ -2464,7 +2464,7 @@ Kabari admin jika ada catatan tambahan ya Kak 🙏`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Pesanan Kakak di *Ketik Solusi* sudah resmi kami terima dan masuk antrean pengerjaan:
 
 • *ID Pesanan:* *${o.id}*
@@ -2483,11 +2483,11 @@ https://ketiksolusi.github.io/website1/`
                 showKekuranganData: true,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*) 👋
+`Halo Kak *${o.nama}* (ID: *${o.id}*)  
 Agar pengerjaan *${o.layanan}* berjalan lancar tanpa hambatan, kami membutuhkan kelengkapan berikut:
 • *Data / File / Format:* ${extra.kekuranganData || "[Tuliskan file, pedoman format, atau materi pendukung]"}
 
-Mohon kirimkan melalui chat ini ya Kak agar bisa langsung kami proses sebelum *${o.deadline}*. Terima kasih 🙏`
+Mohon kirimkan melalui chat ini ya Kak agar bisa langsung kami proses sebelum *${o.deadline}*. Terima kasih  `
             },
             {
                 id: "cek_progres_slow_respon",
@@ -2497,8 +2497,8 @@ Mohon kirimkan melalui chat ini ya Kak agar bisa langsung kami proses sebelum *$
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* 👋
-Mohon maaf jika balasan admin sedang slow respon karena sedang menyelesaikan antrean tugas 🙏
+`Halo Kak *${o.nama}*  
+Mohon maaf jika balasan admin sedang slow respon karena sedang menyelesaikan antrean tugas  
 
 Kakak tetap bisa memantau progres *${o.layanan}* secara berkala melalui website kami:
 https://ketiksolusi.github.io/website1/
@@ -2513,12 +2513,12 @@ Gunakan *ID Pesanan:* *${o.id}* pada kolom pelacakan pesanan ya Kak.`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*) 👋
+`Halo Kak *${o.nama}* (ID: *${o.id}*)  
 Kami menginformasikan bahwa pengerjaan *${o.layanan}* mengalami penyesuaian estimasi waktu.
 
 *Keterangan / Estimasi Terbaru:* ${extra.pengerjaan || "[Isi alasan penyesuaian & estimasi waktu selesai terbaru]"}
 
-Kami tetap mengutamakan kualitas dan kerapian hasil. Terima kasih atas pengertiannya ya Kak 🙏`
+Kami tetap mengutamakan kualitas dan kerapian hasil. Terima kasih atas pengertiannya ya Kak  `
             },
             {
                 id: "tagihan_akhir_qris_batas",
@@ -2528,14 +2528,14 @@ Kami tetap mengutamakan kualitas dan kerapian hasil. Terima kasih atas pengertia
                 showKekuranganData: false,
                 showBatasBayar: true,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Pengerjaan *${o.layanan}* (ID: *${o.id}*) sudah rampung 🎉
 
 Sesuai sistem *Bayar di Akhir*, berikut rincian tagihannya:
 • *Total Tagihan Akhir:* *${o.biaya}*
 • *Batas Waktu Pembayaran:* *${extra.batasBayar || o.deadline}*
 
-Silakan bayar via *QRIS Ketik Solusi* (gambar terlampir / https://ketiksolusi.github.io/website1/image/qris.jpeg) lalu kirim bukti pembayarannya di sini. Terima kasih 🙏`
+Silakan bayar via *QRIS Ketik Solusi* (gambar terlampir / https://ketiksolusi.github.io/website1/image/qris.jpeg) lalu kirim bukti pembayarannya di sini. Terima kasih  `
             },
             {
                 id: "pengingat_jatuh_tempo",
@@ -2545,10 +2545,10 @@ Silakan bayar via *QRIS Ketik Solusi* (gambar terlampir / https://ketiksolusi.gi
                 showKekuranganData: false,
                 showBatasBayar: true,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*) 👋
+`Halo Kak *${o.nama}* (ID: *${o.id}*)  
 Sekadar mengingatkan bahwa batas waktu pelunasan *${o.layanan}* sebesar *${o.biaya}* jatuh pada *${extra.batasBayar || o.deadline}*.
 
-Apabila Kakak sudah melakukan pembayaran via QRIS/transfer, mohon kirimkan bukti pembayarannya di chat ini ya Kak. Terima kasih banyak 🙏`
+Apabila Kakak sudah melakukan pembayaran via QRIS/transfer, mohon kirimkan bukti pembayarannya di chat ini ya Kak. Terima kasih banyak  `
             },
             {
                 id: "konfirmasi_bayar_kirim_hasil",
@@ -2558,10 +2558,10 @@ Apabila Kakak sudah melakukan pembayaran via QRIS/transfer, mohon kirimkan bukti
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* 👋
+`Halo Kak *${o.nama}*  
 Pembayaran sebesar *${o.biaya}* untuk pesanan *${o.id}* (*${o.layanan}*) sudah kami terima dengan baik ✅
 
-Berikut kami kirimkan hasil akhirnya [atau informasi pengambilan/pengiriman hasil cetak & jilid]. Silakan diperiksa kembali ya Kak. Terima kasih 🙏`
+Berikut kami kirimkan hasil akhirnya [atau informasi pengambilan/pengiriman hasil cetak & jilid]. Silakan diperiksa kembali ya Kak. Terima kasih  `
             },
             {
                 id: "konfirmasi_revisi",
@@ -2571,11 +2571,11 @@ Berikut kami kirimkan hasil akhirnya [atau informasi pengambilan/pengiriman hasi
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*) 👋
+`Halo Kak *${o.nama}* (ID: *${o.id}*)  
 Permintaan revisi untuk *${o.layanan}* sudah kami catat. Silakan kirimkan daftar poin revisi secara berurutan agar segera kami kerjakan.
 
 *Estimasi Pengerjaan Revisi:* ${extra.pengerjaan || "[Isi estimasi waktu sesuai paket]"}
-Terima kasih ya Kak 🙏`
+Terima kasih ya Kak  `
             },
             {
                 id: "permintaan_testimoni",
@@ -2585,13 +2585,13 @@ Terima kasih ya Kak 🙏`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*) 👋
+`Halo Kak *${o.nama}* (ID: *${o.id}*)  
 Terima kasih sudah menggunakan layanan *${o.layanan}* di *Ketik Solusi*! Jika berkenan, silakan isi ulasan singkat melalui form berikut:
 
 https://forms.gle/aQMwk23n1vJfgx3m6
 *(Isi Nama, Rating Bintang, Pesan Testimoni, dan Saran — nama Kakak otomatis disensor di website utama)*
 
-Masukan Kakak sangat berarti bagi kami. Terima kasih banyak 🙏`
+Masukan Kakak sangat berarti bagi kami. Terima kasih banyak  `
             },
             {
                 id: "terima_kasih_promo_berikutnya",
