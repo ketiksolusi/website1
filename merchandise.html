@@ -4,200 +4,384 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Produk & Jasa Cetak - Ketik Solusi</title>
+    <link rel="icon" type="image/png" href="image/logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script>tailwind.config = { theme: { extend: { colors: { navy: '#1e3a5f', teal: '#2bb4ab', orange: '#ff8c00' } } } }</script>
-</head>
-<body class="bg-gray-50 font-sans text-gray-800">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: { navy: '#1e3a5f', teal: '#2bb4ab', orange: '#ff8c00' }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #f4f7fb;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(43, 180, 171, 0.11) 0%, transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(255, 140, 0, 0.10) 0%, transparent 36%);
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+        }
 
-    <nav class="bg-white shadow-md sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
-            <a href="index.html" class="font-extrabold text-2xl text-navy"><i class="fa-solid fa-arrow-left mr-2"></i> Kembali</a>
-            <div class="font-bold text-xl text-teal">Katalog Produk & Jasa Percetakan</div>
+        .card-surface {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 14px 32px -16px rgba(15, 23, 42, 0.12);
+        }
+
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 36px -14px rgba(30, 58, 95, 0.16);
+            border-color: rgba(43, 180, 171, 0.5);
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #eef2f6; }
+        ::-webkit-scrollbar-thumb { background: #2bb4ab; border-radius: 9999px; }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0">
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 flex flex-col items-center gap-2.5">
+        <button type="button" id="btnScrollTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden w-10 h-10 bg-white text-navy border border-slate-200 rounded-full flex items-center justify-center text-sm shadow-lg hover:bg-navy hover:text-white transition" title="Kembali ke Atas">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/6285143967392" target="_blank" rel="noopener noreferrer" class="w-12 h-12 md:w-14 md:h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-xl hover:scale-105 transition" title="Chat WhatsApp Admin">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Bottom Bar Cepat Khusus HP -->
+    <div class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-6px_20px_-10px_rgba(15,23,42,0.15)]">
+        <a href="#katalog-utama" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-100 text-navy font-bold text-[11px] flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-box-open text-teal"></i> <span>Produk</span>
+        </a>
+        <a href="#topup-diamond" class="flex-1 py-2 px-2.5 rounded-xl bg-navy text-white font-bold text-[11px] flex items-center justify-center gap-1.5">
+            <i class="fa-regular fa-gem text-orange"></i> <span>Top Up</span>
+        </a>
+        <a href="order.html" class="flex-1 py-2 px-2.5 rounded-xl bg-orange text-white font-bold text-[11px] flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i> <span>Order</span>
+        </a>
+    </div>
+
+    <!-- Top Strip -->
+    <div class="bg-[#12263f] text-slate-200 text-[11px] py-2 px-4 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span><i class="fa-regular fa-clock text-orange mr-1.5"></i> Buka Tiap Hari: 09.00 - 23.30 WITA</span>
+                <span><i class="fa-solid fa-shield-halved text-teal mr-1.5"></i> Katalog Resmi Ketik Solusi</span>
+            </div>
+            <a href="https://instagram.com/ketik_solusi" target="_blank" rel="noopener noreferrer" class="hover:text-orange transition font-medium">
+                @ketik_solusi
+            </a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white/90 backdrop-blur-lg border-b border-slate-200/80 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-3">
+            <a href="index.html" class="font-bold text-sm text-navy hover:text-teal transition inline-flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-arrow-left"></i> <span>Beranda</span>
+            </a>
+
+            <a href="index.html" class="flex items-center gap-2 shrink-0">
+                <img src="image/logo.png" alt="Logo Ketik Solusi" class="h-11 sm:h-12 object-contain">
+                <span class="text-base sm:text-lg font-extrabold tracking-tight text-navy hidden sm:inline">Ketik<span class="text-teal">Solusi</span></span>
+            </a>
+
+            <a href="order.html" class="bg-orange hover:bg-orange-600 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl transition shadow-md shadow-orange/20 inline-flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-paper-plane text-xs"></i> <span>Order Sekarang</span>
+            </a>
         </div>
     </nav>
 
-    <!-- Custom Merchandise & Jasa Cetak Section -->
-    <section class="py-16 max-w-7xl mx-auto px-4">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-extrabold text-navy">Katalog Produk, Merchandise & Percetakan</h2>
-            <p class="text-gray-500">Lengkap! Mulai dari custom merchandise, cetak dokumen, foto, hingga laminating.</p>
+    <!-- Header Banner -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-[#132944] via-navy to-[#1b7f79] text-white pt-12 pb-24 px-4 text-center">
+        <div class="absolute -top-12 -left-12 w-72 h-72 rounded-full bg-teal/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 right-0 w-80 h-80 rounded-full bg-orange/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold mb-4">
+                <span class="w-2 h-2 rounded-full bg-orange"></span>
+                <span>Merchandise Custom • Percetakan • Top Up</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                Katalog Produk &amp; <span class="text-orange">Jasa Percetakan</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm md:text-base text-slate-200 max-w-xl mx-auto mb-7">
+                Pilih merchandise, jasa cetak dokumen, atau paket top up untuk langsung dibawa ke formulir order.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-2.5 text-xs font-bold">
+                <a href="#katalog-utama" class="bg-white text-navy hover:bg-slate-100 px-5 py-2.5 rounded-xl shadow-sm transition">
+                    Merchandise &amp; Cetak
+                </a>
+                <a href="#topup-diamond" class="bg-orange hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl shadow-sm transition">
+                    Top Up Diamond
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Katalog Merchandise & Jasa Cetak -->
+    <section id="katalog-utama" class="relative -mt-12 z-20 py-8 px-4 max-w-7xl mx-auto">
+        <div class="card-surface rounded-3xl p-4 sm:p-5 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-xs"></i>
+                <input type="text" id="catalogSearch" oninput="filterCatalog()" placeholder="Cari photo strip, polaroid, tumbler, print, sertifikat..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none text-xs sm:text-sm text-navy transition">
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="catalogFilterGroup">
+                <button type="button" data-cat="all" onclick="setCatalogCat('all')" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white transition">Semua</button>
+                <button type="button" data-cat="merch" onclick="setCatalogCat('merch')" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-navy hover:bg-teal/15 transition">Merchandise</button>
+                <button type="button" data-cat="cetak" onclick="setCatalogCat('cetak')" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-navy hover:bg-teal/15 transition">Jasa Cetak</button>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Photo Strip -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-teal flex flex-col justify-between">
+            <div data-cat="merch" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-teal flex flex-col justify-between">
                 <div>
-                    <img src="image/Photo Strip.png" alt="Photo Strip" class="w-full h-56 object-cover rounded-2xl mb-4 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-xl text-navy">Photo Strip</h3>
-                    <p class="text-xs text-gray-500 mb-4">Estetik & Penuh Kenangan</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Rp 5.000 <span class="text-xs font-normal text-gray-500">/paketan</span></p>
+                    <img src="image/Photo Strip.png" alt="Photo Strip" class="w-full h-48 sm:h-52 object-cover rounded-2xl mb-4 border border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-teal bg-teal/10 px-2.5 py-0.5 rounded-full">Merchandise</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Photo Strip</h3>
+                    <p class="text-xs text-slate-500 mb-3">Desain estetik sesuai pilihan</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Rp 5.000 <span class="text-xs font-normal text-slate-500">/paket</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Custom</a>
+                <a href="order.html?layanan=Photo%20Strip" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Photo Strip
+                </a>
             </div>
 
             <!-- Polaroid -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-orange flex flex-col justify-between">
+            <div data-cat="merch" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-orange flex flex-col justify-between">
                 <div>
-                    <img src="image/Polaroid.png" alt="Cetak Polaroid" class="w-full h-56 object-cover rounded-2xl mb-4 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-xl text-navy">Cetak Polaroid</h3>
-                    <p class="text-xs text-gray-500 mb-4">Bebas Tambah Foto & Nama</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Rp 5.000 <span class="text-xs font-normal text-gray-500">/9 foto</span></p>
+                    <img src="image/Polaroid.png" alt="Cetak Polaroid" class="w-full h-48 sm:h-52 object-cover rounded-2xl mb-4 border border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-2.5 py-0.5 rounded-full">Merchandise</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Cetak Polaroid</h3>
+                    <p class="text-xs text-slate-500 mb-3">Bebas pilih foto &amp; teks kustom</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Rp 5.000 <span class="text-xs font-normal text-slate-500">/9 foto</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Custom</a>
+                <a href="order.html?layanan=Cetak%20Polaroid%20(9%20Foto)" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Polaroid
+                </a>
             </div>
 
             <!-- Buku Kustom -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-teal flex flex-col justify-between">
+            <div data-cat="merch" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-teal flex flex-col justify-between">
                 <div>
-                    <img src="image/Buku Kustom.png" alt="Buku Kustom" class="w-full h-56 object-cover rounded-2xl mb-4 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-xl text-navy">Buku Custom / Jilid</h3>
-                    <p class="text-xs text-gray-500 mb-4">Desain Sesuai Keinginanmu</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Rp 10.000 <span class="text-xs font-normal text-gray-500">/bebas pilih</span></p>
+                    <img src="image/Buku Kustom.png" alt="Buku Kustom" class="w-full h-48 sm:h-52 object-cover rounded-2xl mb-4 border border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-teal bg-teal/10 px-2.5 py-0.5 rounded-full">Merchandise</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Buku Custom / Jilid</h3>
+                    <p class="text-xs text-slate-500 mb-3">Sampul &amp; format sesuai kebutuhan</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Rp 10.000 <span class="text-xs font-normal text-slate-500">/mulai</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Custom</a>
+                <a href="order.html?layanan=Buku%20Custom%20%2F%20Jilid" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Buku Custom
+                </a>
             </div>
 
             <!-- Gantungan Kunci -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-orange flex flex-col justify-between">
+            <div data-cat="merch" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-orange flex flex-col justify-between">
                 <div>
-                    <img src="image/Gantungan Kunci.png" alt="Gantungan Kunci" class="w-full h-56 object-cover rounded-2xl mb-4 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-xl text-navy">Ganci Akrilik Custom</h3>
-                    <p class="text-xs text-gray-500 mb-4">Bahan Akrilik Premium & Ergonomis</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Rp 5.000 <span class="text-xs font-normal text-gray-500">/bebas pilih</span></p>
+                    <img src="image/Gantungan Kunci.png" alt="Gantungan Kunci" class="w-full h-48 sm:h-52 object-cover rounded-2xl mb-4 border border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-2.5 py-0.5 rounded-full">Merchandise</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Ganci Akrilik Custom</h3>
+                    <p class="text-xs text-slate-500 mb-3">Desain foto, karakter, atau logo</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Rp 5.000 <span class="text-xs font-normal text-slate-500">/mulai</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Custom</a>
+                <a href="order.html?layanan=Gantungan%20Kunci%20Akrilik" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Ganci Akrilik
+                </a>
             </div>
 
             <!-- Stiker Label Buku -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-teal flex flex-col justify-between">
+            <div data-cat="merch" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-teal flex flex-col justify-between">
                 <div>
-                    <img src="image/Stiker Kustom.png" alt="Stiker Kustom" class="w-full h-56 object-cover rounded-2xl mb-4 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-xl text-navy">Stiker Label Buku</h3>
-                    <p class="text-xs text-gray-500 mb-4">Label Buku Custom Keren</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Rp 7.000 <span class="text-xs font-normal text-gray-500">/bebas pilih</span></p>
+                    <img src="image/Stiker Kustom.png" alt="Stiker Kustom" class="w-full h-48 sm:h-52 object-cover rounded-2xl mb-4 border border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-teal bg-teal/10 px-2.5 py-0.5 rounded-full">Merchandise</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Stiker Label Buku</h3>
+                    <p class="text-xs text-slate-500 mb-3">Label nama &amp; mata pelajaran/kuliah</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Rp 7.000 <span class="text-xs font-normal text-slate-500">/paket</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Custom</a>
+                <a href="order.html?layanan=Stiker%20Label%20Buku" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Stiker Label
+                </a>
             </div>
 
             <!-- Tumbler Custom -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-orange flex flex-col justify-between">
+            <div data-cat="merch" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-orange flex flex-col justify-between">
                 <div>
-                    <img src="image/Tumbler Kustom.png" alt="Tumbler Kustom" class="w-full h-56 object-cover rounded-2xl mb-4 shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-xl text-navy">Tumbler Custom</h3>
-                    <p class="text-xs text-gray-500 mb-4">Material Premium, Minuman Selalu Fresh</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Rp 70.000 <span class="text-xs font-normal text-gray-500">/desain bebas</span></p>
+                    <img src="image/Tumbler Kustom.png" alt="Tumbler Kustom" class="w-full h-48 sm:h-52 object-cover rounded-2xl mb-4 border border-slate-100">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-2.5 py-0.5 rounded-full">Merchandise</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Tumbler Custom</h3>
+                    <p class="text-xs text-slate-500 mb-3">Desain kustom untuk kado atau harian</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Rp 70.000 <span class="text-xs font-normal text-slate-500">/pcs</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Custom</a>
+                <a href="order.html?layanan=Tumbler%20Custom" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Tumbler
+                </a>
             </div>
 
-            <!-- BARU: Cetak Sertifikat -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-teal flex flex-col justify-between">
+            <!-- Cetak Sertifikat & Foto -->
+            <div data-cat="cetak" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-teal flex flex-col justify-between">
                 <div>
-                    <div class="w-full h-56 bg-teal/10 text-teal rounded-2xl flex items-center justify-center mb-4 text-6xl shadow-inner border border-teal/20">
+                    <div class="w-full h-48 sm:h-52 bg-teal/10 text-teal rounded-2xl flex items-center justify-center mb-4 text-5xl sm:text-6xl border border-teal/20">
                         <i class="fa-solid fa-award"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-navy">Cetak Sertifikat</h3>
-                    <p class="text-xs text-gray-500 mb-4">Kertas Tebal & Hasil Cetak Tajam</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Mulai Rp 3.000 <span class="text-xs font-normal text-gray-500">/lbr</span></p>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-teal bg-teal/10 px-2.5 py-0.5 rounded-full">Jasa Cetak</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Cetak Sertifikat &amp; Foto</h3>
+                    <p class="text-xs text-slate-500 mb-3">Kertas tebal &amp; pas foto</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Mulai Rp 3.000 <span class="text-xs font-normal text-slate-500">/lbr</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Cetak</a>
+                <a href="order.html?layanan=Cetak%20Sertifikat%20%26%20Foto" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Cetak
+                </a>
             </div>
 
-            <!-- BARU: Print, Fotokopi & Scan -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-orange flex flex-col justify-between">
+            <!-- Print, Fotokopi & Scan -->
+            <div data-cat="cetak" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-orange flex flex-col justify-between">
                 <div>
-                    <div class="w-full h-56 bg-orange/10 text-orange rounded-2xl flex items-center justify-center mb-4 text-6xl shadow-inner border border-orange/20">
+                    <div class="w-full h-48 sm:h-52 bg-orange/10 text-orange rounded-2xl flex items-center justify-center mb-4 text-5xl sm:text-6xl border border-orange/20">
                         <i class="fa-solid fa-print"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-navy">Print, Fotokopi & Scan Berkas</h3>
-                    <p class="text-xs text-gray-500 mb-4">Hitam Putih & Warna Kilat</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Terjangkau <span class="text-xs font-normal text-gray-500">/halaman</span></p>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-2.5 py-0.5 rounded-full">Jasa Cetak</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Print, Fotokopi &amp; Scan</h3>
+                    <p class="text-xs text-slate-500 mb-3">Hitam/warna &amp; scan dokumen</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Terjangkau <span class="text-xs font-normal text-slate-500">/hlm</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Jasa</a>
+                <a href="order.html?layanan=Print%2C%20Fotokopi%20%26%20Scan" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Jasa Print
+                </a>
             </div>
 
-            <!-- BARU: Laminating Panas & Dingin -->
-            <div class="glass-card rounded-3xl p-6 text-center hover-lift border-t-4 border-teal flex flex-col justify-between">
+            <!-- Laminating Panas & Dingin -->
+            <div data-cat="cetak" class="product-card card-surface card-hover rounded-3xl p-5 sm:p-6 text-center border-t-4 border-t-navy flex flex-col justify-between">
                 <div>
-                    <div class="w-full h-56 bg-navy/10 text-navy rounded-2xl flex items-center justify-center mb-4 text-6xl shadow-inner border border-navy/20">
+                    <div class="w-full h-48 sm:h-52 bg-navy/10 text-navy rounded-2xl flex items-center justify-center mb-4 text-5xl sm:text-6xl border border-navy/20">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-navy">Laminating Panas & Dingin</h3>
-                    <p class="text-xs text-gray-500 mb-4">Lindungi Dokumen & Kartu Pentingmu</p>
-                    <p class="text-2xl font-extrabold text-orange mb-4">Menyesuaikan <span class="text-xs font-normal text-gray-500">/dokumen</span></p>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-navy bg-navy/10 px-2.5 py-0.5 rounded-full">Jasa Cetak</span>
+                    <h3 class="font-extrabold text-lg sm:text-xl text-navy mt-2">Laminating Panas &amp; Dingin</h3>
+                    <p class="text-xs text-slate-500 mb-3">Perlindungan dokumen &amp; kartu</p>
+                    <p class="text-2xl font-extrabold text-orange mb-5">Menyesuaikan <span class="text-xs font-normal text-slate-500">/item</span></p>
                 </div>
-                <a href="order.html" class="block bg-navy text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition shadow-md">Pesan Jasa</a>
+                <a href="order.html?layanan=Print%2C%20Fotokopi%20%26%20Scan&catatan=Request%20Laminating" class="block w-full bg-navy hover:bg-slate-800 text-white py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                    Pesan Laminating
+                </a>
             </div>
-
         </div>
+
+        <p id="noCatalogFound" class="hidden text-center text-xs sm:text-sm text-slate-500 mt-8 bg-white py-6 rounded-2xl border border-slate-200">
+            Item tidak ditemukan. <a href="order.html" class="text-teal font-bold underline">Pesan langsung di formulir order</a>.
+        </p>
     </section>
 
     <!-- Top Up Diamond Section -->
-    <section class="py-16 bg-navy text-white">
-        <div class="max-w-5xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-extrabold text-yellow-300 mb-2">TOP UP DIAMOND (Instan & Aman)</h2>
-            <p class="text-gray-300 mb-10">Promo Spesial via ID & Nickname</p>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
-                    <span class="font-bold text-xl">50 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="font-extrabold text-orange">Rp 8.000</span>
+    <section id="topup-diamond" class="py-16 bg-gradient-to-br from-[#132944] to-navy text-white px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-teal bg-white/10 px-3 py-1 rounded-full mb-2">Top Up Game</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-yellow-300 mb-2">TOP UP DIAMOND &amp; PASS</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-8">Klik nominal untuk lanjut ke form order (cantumkan ID &amp; Nickname di catatan).</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4">
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%2050%20Diamond%20(Rp%208.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block">
+                    <span class="font-bold text-lg sm:text-xl">50 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 8.000</span>
+                </a>
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%2070%20Diamond%20(Rp%2010.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block">
+                    <span class="font-bold text-lg sm:text-xl">70 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 10.000</span>
+                </a>
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%20140%20Diamond%20(Rp%2020.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block">
+                    <span class="font-bold text-lg sm:text-xl">140 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 20.000</span>
+                </a>
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%20210%20Diamond%20(Rp%2029.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block">
+                    <span class="font-bold text-lg sm:text-xl">210 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="text-xs line-through text-slate-400">Rp 30.000</span> <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 29.000</span>
+                </a>
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%20355%20Diamond%20(Rp%2048.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block">
+                    <span class="font-bold text-lg sm:text-xl">355 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="text-xs line-through text-slate-400">Rp 50.000</span> <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 48.000</span>
+                </a>
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%20720%20Diamond%20(Rp%2096.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block">
+                    <span class="font-bold text-lg sm:text-xl">720 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="text-xs line-through text-slate-400">Rp 100.000</span> <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 96.000</span>
+                </a>
+                <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Paket%201440%20Diamond%20(Rp%20195.000)" class="bg-white/10 p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition block col-span-2">
+                    <span class="font-bold text-lg sm:text-xl">1440 <i class="fa-regular fa-gem text-teal"></i></span><br>
+                    <span class="text-xs line-through text-slate-400">Rp 200.000</span> <span class="font-extrabold text-orange text-xs sm:text-sm">Rp 195.000</span>
+                </a>
+
+                <div class="bg-gradient-to-r from-orange to-amber-500 p-4 rounded-2xl text-navy col-span-2 md:col-span-4 mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Member%20Mingguan%20(Rp%2030.000)" class="text-center bg-white/40 hover:bg-white/60 rounded-xl p-2.5 transition block">
+                        <span class="font-bold text-xs sm:text-sm">Member Mingguan</span><br>
+                        <span class="text-[11px] line-through opacity-75">Rp 32.000</span> <span class="font-extrabold text-xs sm:text-sm">Rp 30.000</span>
+                    </a>
+                    <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Member%20Bulanan%20(Rp%2083.000)" class="text-center bg-white/40 hover:bg-white/60 rounded-xl p-2.5 transition block">
+                        <span class="font-bold text-xs sm:text-sm">Member Bulanan</span><br>
+                        <span class="text-[11px] line-through opacity-75">Rp 85.000</span> <span class="font-extrabold text-xs sm:text-sm">Rp 83.000</span>
+                    </a>
+                    <a href="order.html?layanan=Top%20Up%20Diamond%20Free%20Fire&catatan=Booyah%20Pass%20(Rp%2042.000)" class="text-center bg-white/40 hover:bg-white/60 rounded-xl p-2.5 transition block">
+                        <span class="font-bold text-xs sm:text-sm">Booyah Pass</span><br>
+                        <span class="text-[11px] line-through opacity-75">Rp 44.000</span> <span class="font-extrabold text-xs sm:text-sm">Rp 42.000</span>
+                    </a>
                 </div>
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
-                    <span class="font-bold text-xl">70 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="font-extrabold text-orange">Rp 10.000</span>
-                </div>
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
-                    <span class="font-bold text-xl">140 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="font-extrabold text-orange">Rp 20.000</span>
-                </div>
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
-                    <span class="font-bold text-xl">210 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="text-xs line-through text-gray-400">Rp 30.000</span> <span class="font-extrabold text-orange">Rp 29.000</span>
-                </div>
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
-                    <span class="font-bold text-xl">355 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="text-xs line-through text-gray-400">Rp 50.000</span> <span class="font-extrabold text-orange">Rp 48.000</span>
-                </div>
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
-                    <span class="font-bold text-xl">720 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="text-xs line-through text-gray-400">Rp 100.000</span> <span class="font-extrabold text-orange">Rp 96.000</span>
-                </div>
-                <div class="bg-white/10 p-4 rounded-xl border border-white/20 hover:bg-white/20 transition cursor-pointer col-span-2">
-                    <span class="font-bold text-xl">1440 <i class="fa-regular fa-gem text-teal"></i></span><br>
-                    <span class="text-xs line-through text-gray-400">Rp 200.000</span> <span class="font-extrabold text-orange">Rp 195.000</span>
-                </div>
-                
-                <!-- Passes & Memberships -->
-                <div class="bg-gradient-to-r from-orange to-yellow-500 p-4 rounded-xl text-navy col-span-2 md:col-span-4 mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="text-center bg-white/30 rounded-lg p-2">
-                        <span class="font-bold">Member Mingguan</span><br>
-                        <span class="text-xs line-through">Rp 32.000</span> <span class="font-extrabold">Rp 30.000</span>
-                    </div>
-                    <div class="text-center bg-white/30 rounded-lg p-2">
-                        <span class="font-bold">Member Bulanan</span><br>
-                        <span class="text-xs line-through">Rp 85.000</span> <span class="font-extrabold">Rp 83.000</span>
-                    </div>
-                    <div class="text-center bg-white/30 rounded-lg p-2">
-                        <span class="font-bold">Booyah Pass</span><br>
-                        <span class="text-xs line-through">Rp 44.000</span> <span class="font-extrabold">Rp 42.000</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="mt-10">
-                <a href="order.html" class="bg-teal hover:bg-teal-600 px-8 py-3 rounded-full font-bold text-white transition shadow-xl">Order Top Up Sekarang</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-navy text-gray-300 py-8 border-t-4 border-orange text-center text-xs">
+    <footer class="bg-[#12263f] text-slate-400 py-8 border-t-4 border-orange text-center text-xs px-4">
         <p>&copy; 2026 Ketik Solusi. All Rights Reserved.</p>
     </footer>
 
+    <script>
+        window.addEventListener("scroll", () => {
+            const btnTop = document.getElementById("btnScrollTop");
+            if (!btnTop) return;
+            btnTop.classList.toggle("hidden", window.scrollY < 350);
+        });
+
+        let activeCat = "all";
+        function setCatalogCat(cat) {
+            activeCat = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? "cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white transition"
+                    : "cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-navy hover:bg-teal/15 transition";
+            });
+            filterCatalog();
+        }
+
+        function filterCatalog() {
+            const q = (document.getElementById("catalogSearch")?.value || "").toLowerCase().trim();
+            let visible = 0;
+            document.querySelectorAll("#catalogGrid .product-card").forEach(card => {
+                const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
+                const matchText = !q || card.innerText.toLowerCase().includes(q);
+                const show = matchCat && matchText;
+                card.classList.toggle("hidden", !show);
+                if (show) visible++;
+            });
+            const emptyEl = document.getElementById("noCatalogFound");
+            if (emptyEl) emptyEl.classList.toggle("hidden", visible > 0);
+        }
+    </script>
 </body>
 </html>
