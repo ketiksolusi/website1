@@ -14,100 +14,220 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Poppins', 'sans-serif'] },
-                    colors: { navy: '#1e3a5f', teal: '#2bb4ab', orange: '#ff8c00' }
+                    colors: { navy: '#1e3a5f', teal: '#2bb4ab', orange: '#ff8c00', lightbg: '#f8fafc' }
                 }
             }
         }
     </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(43, 180, 171, 0.08) 0px, transparent 50%),
+                radial-gradient(at 88% 12%, rgba(255, 140, 0, 0.07) 0px, transparent 50%);
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: #1e293b;
+        }
+        .panel-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 14px 34px -14px rgba(30, 58, 95, 0.14);
+        }
+        .input-field {
+            width: 100%;
+            border: 1.5px solid #e2e8f0;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-size: 0.875rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            background-color: #ffffff;
+            border-color: #2bb4ab;
+            box-shadow: 0 0 0 3px rgba(43, 180, 171, 0.16);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #2bb4ab; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1e3a5f; }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans min-h-screen py-10 px-4 flex justify-center items-center">
+<body class="antialiased min-h-screen flex flex-col">
 
-    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl w-full max-w-3xl border-t-8 border-teal relative">
-        <a href="index.html" class="absolute top-6 left-6 text-gray-400 hover:text-navy transition" title="Kembali ke Beranda">
-            <i class="fa-solid fa-arrow-left text-xl"></i>
-        </a>
-        
-        <div class="text-center mb-8 mt-4">
-            <h2 class="text-3xl font-extrabold text-navy">Formulir Pesanan</h2>
-            <p class="text-sm text-gray-500 mt-2">Data ini akan otomatis dikirim ke WhatsApp Admin (0851-4396-7392)</p>
+    <!-- Top Bar -->
+    <div class="bg-navy text-white text-xs py-2 px-4 hidden md:block border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-5">
+                <span><i class="fa-solid fa-clock text-orange mr-1.5"></i> Buka Setiap Hari: 09.00 - 23.30 WITA</span>
+                <span><i class="fa-solid fa-shield-halved text-teal mr-1.5"></i> Privasi 100% Aman Terjamin</span>
+            </div>
+            <a href="https://instagram.com/ketik_solusi" target="_blank" rel="noopener noreferrer" class="hover:text-orange transition">
+                Follow IG: @ketik_solusi
+            </a>
         </div>
-        
-        <form id="waForm" class="space-y-6">
-            <div>
-                <label class="block text-sm font-bold text-navy mb-2">Nama Pemesan</label>
-                <input type="text" id="waName" placeholder="Nama Anda..." class="w-full border-2 border-gray-200 p-3.5 rounded-xl focus:border-teal focus:ring-0 outline-none bg-gray-50" required>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-bold text-navy mb-2">Pilih Layanan / Produk</label>
-                    <select id="waService" class="w-full border-2 border-gray-200 p-3.5 rounded-xl focus:border-teal focus:ring-0 outline-none bg-gray-50 font-semibold" required>
-                        <option value="" disabled selected>Pilih salah satu...</option>
-                        <optgroup label="Paket Laporan PKL">
-                            <option value="Joki Laporan PKL (Hemat - Rp 40k)">Joki Laporan PKL (Hemat - Rp 40k)</option>
-                            <option value="Joki Laporan PKL (Pro - Rp 50k)">Joki Laporan PKL (Pro - Rp 50k)</option>
-                            <option value="Joki Laporan PKL (Full Service - Rp 80k)">Joki Laporan PKL (Full Service - Rp 80k)</option>
-                        </optgroup>
-                        <optgroup label="Jasa Akademik & IT">
-                            <option value="Makalah & Esai">Makalah & Esai</option>
-                            <option value="Tugas IT & Koding">Tugas IT & Koding</option>
-                            <option value="Presentasi PPT">Presentasi PPT</option>
-                            <option value="Parafrase & Anti-Plagiasi">Parafrase & Anti-Plagiasi</option>
-                            <option value="Video Editing Tugas">Video Editing Tugas</option>
-                            <option value="Olah Data Statistik">Olah Data Statistik</option>
-                        </optgroup>
-                        <optgroup label="Jasa Percetakan & Dokumen">
-                            <option value="Print, Fotokopi & Scan">Print, Fotokopi & Scan</option>
-                            <option value="Cetak Sertifikat & Foto">Cetak Sertifikat & Foto</option>
-                        </optgroup>
-                        <optgroup label="Merchandise Custom">
-                            <option value="Tumbler Custom">Tumbler Custom</option>
-                            <option value="Gantungan Kunci Akrilik">Gantungan Kunci Akrilik</option>
-                            <option value="Cetak Polaroid (9 Foto)">Cetak Polaroid (9 Foto)</option>
-                            <option value="Stiker Label Buku">Stiker Label Buku</option>
-                        </optgroup>
-                        <optgroup label="Top Up Game">
-                            <option value="Top Up Diamond Free Fire">Top Up Diamond Free Fire</option>
-                        </optgroup>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-navy mb-2">Tenggat Waktu / Kapan Dibutuhkan</label>
-                    <input type="date" id="waDate" class="w-full border-2 border-gray-200 p-3.5 rounded-xl focus:border-teal focus:ring-0 outline-none bg-gray-50" required>
-                </div>
-            </div>
-
-            <!-- Kolom Opsional ID Token Promo -->
-            <div>
-                <label class="block text-sm font-bold text-navy mb-2">
-                    <i class="fa-solid fa-ticket text-orange mr-1"></i> ID Token Promo <span class="text-xs font-normal text-gray-400">(Opsional, jika sudah klaim kupon)</span>
-                </label>
-                <input type="text" id="waToken" placeholder="Contoh: KETI-RAR-1146 (Kosongkan jika tidak ada)" class="w-full border-2 border-gray-200 p-3.5 rounded-xl focus:border-orange focus:ring-0 outline-none bg-gray-50 uppercase font-mono font-bold text-navy">
-            </div>
-
-            <div>
-                <label class="block text-sm font-bold text-navy mb-2">Catatan Detail (Wajib diisi)</label>
-                <textarea id="waNote" rows="4" placeholder="Jelaskan spesifikasi tugas, ID Game untuk Top Up, atau request desain merchandise..." class="w-full border-2 border-gray-200 p-3.5 rounded-xl focus:border-teal focus:ring-0 outline-none bg-gray-50" required></textarea>
-            </div>
-
-            <button type="submit" class="w-full bg-orange hover:bg-orange-600 text-white font-extrabold text-lg py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-3">
-                <i class="fa-brands fa-whatsapp text-2xl"></i> Kirim Format ke WhatsApp
-            </button>
-        </form>
     </div>
 
+    <!-- Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-3">
+            <a href="index.html" class="font-bold text-sm text-navy hover:text-teal transition inline-flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-arrow-left"></i> <span>Beranda</span>
+            </a>
+
+            <a href="index.html" class="flex items-center gap-2 shrink-0">
+                <img src="image/logo.png" alt="Logo Ketik Solusi" class="h-12 sm:h-14 object-contain">
+            </a>
+
+            <a href="merchandise.html" class="bg-slate-100 hover:bg-navy hover:text-white text-navy font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition border border-slate-200 inline-flex items-center gap-1.5 shrink-0">
+                <span>Katalog</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header Banner -->
+    <header class="bg-gradient-to-br from-navy via-[#1d4869] to-teal text-white pt-10 pb-24 px-4 text-center relative overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold mb-4 border border-white/25">
+                <i class="fa-brands fa-whatsapp text-emerald-300"></i> Pemesanan Langsung ke WhatsApp Admin
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+                Formulir <span class="text-orange">Pesanan</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-100 max-w-xl mx-auto">
+                Lengkapi detail pesanan di bawah ini. Pesan akan otomatis tersusun ke WhatsApp Admin <b>0851-4396-7392</b>.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Form Card -->
+    <main class="flex-1 -mt-14 z-20 px-4 pb-14">
+        <div class="panel-card rounded-3xl p-5 sm:p-8 md:p-10 w-full max-w-3xl mx-auto border-t-4 border-t-orange">
+
+            <!-- Langkah Singkat -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-7 text-center">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3">
+                    <span class="w-6 h-6 rounded-full bg-navy text-white text-[11px] font-extrabold inline-flex items-center justify-center mb-1">1</span>
+                    <p class="text-[11px] sm:text-xs font-bold text-navy">Isi Data</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3">
+                    <span class="w-6 h-6 rounded-full bg-teal text-white text-[11px] font-extrabold inline-flex items-center justify-center mb-1">2</span>
+                    <p class="text-[11px] sm:text-xs font-bold text-navy">Pilih Layanan</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3">
+                    <span class="w-6 h-6 rounded-full bg-orange text-white text-[11px] font-extrabold inline-flex items-center justify-center mb-1">3</span>
+                    <p class="text-[11px] sm:text-xs font-bold text-navy">Kirim WA</p>
+                </div>
+            </div>
+
+            <form id="waForm" class="space-y-5">
+                <div>
+                    <label for="waName" class="block text-xs sm:text-sm font-bold text-navy mb-1.5">
+                        <i class="fa-regular fa-user text-teal mr-1.5"></i> Nama Pemesan
+                    </label>
+                    <input type="text" id="waName" placeholder="Masukkan nama Anda..." class="input-field font-medium" required>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="waService" class="block text-xs sm:text-sm font-bold text-navy mb-1.5">
+                            <i class="fa-solid fa-layer-group text-orange mr-1.5"></i> Pilih Layanan / Produk
+                        </label>
+                        <select id="waService" class="input-field font-semibold" required>
+                            <option value="" disabled selected>Pilih salah satu...</option>
+                            <optgroup label="Paket Laporan PKL">
+                                <option value="Joki Laporan PKL (Hemat - Rp 40k)">Joki Laporan PKL (Hemat - Rp 40k)</option>
+                                <option value="Joki Laporan PKL (Pro - Rp 50k)">Joki Laporan PKL (Pro - Rp 50k)</option>
+                                <option value="Joki Laporan PKL (Full Service - Rp 80k)">Joki Laporan PKL (Full Service - Rp 80k)</option>
+                            </optgroup>
+                            <optgroup label="Jasa Akademik & IT">
+                                <option value="Makalah & Esai">Makalah &amp; Esai</option>
+                                <option value="Tugas IT & Koding">Tugas IT &amp; Koding</option>
+                                <option value="Presentasi PPT">Presentasi PPT</option>
+                                <option value="Parafrase & Anti-Plagiasi">Parafrase &amp; Anti-Plagiasi</option>
+                                <option value="Video Editing Tugas">Video Editing Tugas</option>
+                                <option value="Olah Data Statistik">Olah Data Statistik</option>
+                            </optgroup>
+                            <optgroup label="Jasa Percetakan & Dokumen">
+                                <option value="Print, Fotokopi & Scan">Print, Fotokopi &amp; Scan</option>
+                                <option value="Cetak Sertifikat & Foto">Cetak Sertifikat &amp; Foto</option>
+                            </optgroup>
+                            <optgroup label="Merchandise Custom">
+                                <option value="Photo Strip">Photo Strip</option>
+                                <option value="Cetak Polaroid (9 Foto)">Cetak Polaroid (9 Foto)</option>
+                                <option value="Buku Custom / Jilid">Buku Custom / Jilid</option>
+                                <option value="Gantungan Kunci Akrilik">Gantungan Kunci Akrilik</option>
+                                <option value="Stiker Label Buku">Stiker Label Buku</option>
+                                <option value="Tumbler Custom">Tumbler Custom</option>
+                            </optgroup>
+                            <optgroup label="Top Up Game">
+                                <option value="Top Up Diamond Free Fire">Top Up Diamond Free Fire</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="waDate" class="block text-xs sm:text-sm font-bold text-navy mb-1.5">
+                            <i class="fa-regular fa-calendar-check text-teal mr-1.5"></i> Tenggat Waktu / Kapan Dibutuhkan
+                        </label>
+                        <input type="date" id="waDate" class="input-field font-medium" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="waNote" class="block text-xs sm:text-sm font-bold text-navy mb-1.5">
+                        <i class="fa-regular fa-note-sticky text-orange mr-1.5"></i> Catatan Detail (Wajib diisi)
+                    </label>
+                    <textarea id="waNote" rows="4" placeholder="Jelaskan spesifikasi tugas, format/pedoman, ID & Nickname Game untuk Top Up, atau request desain merchandise..." class="input-field leading-relaxed" required></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-orange hover:bg-orange-600 text-white font-extrabold text-sm sm:text-base py-4 rounded-2xl transition shadow-lg shadow-orange/25 flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Kirim Format ke WhatsApp
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-slate-300 py-8 border-t-4 border-orange text-center text-xs mt-auto px-4">
+        <p>&copy; 2026 Ketik Solusi. All Rights Reserved.</p>
+    </footer>
+
     <script>
-        // Auto-select layanan berdasarkan parameter URL (?layanan=...)
         document.addEventListener("DOMContentLoaded", function() {
             const params = new URLSearchParams(window.location.search);
             const selectedLayanan = params.get("layanan");
+            const presetNama = params.get("nama");
+            const presetWa = params.get("wa");
+            const presetCatatan = params.get("catatan");
+
+            if (presetNama) document.getElementById("waName").value = presetNama;
+
+            const noteParts = [];
+            if (presetCatatan) noteParts.push(presetCatatan);
+            if (presetWa) noteParts.push("No. WA: " + presetWa);
+            if (noteParts.length) document.getElementById("waNote").value = noteParts.join(" | ");
+
             if (selectedLayanan) {
                 const selectEl = document.getElementById("waService");
+                let matched = false;
                 for (let i = 0; i < selectEl.options.length; i++) {
                     if (selectEl.options[i].value.toLowerCase() === selectedLayanan.toLowerCase()) {
                         selectEl.selectedIndex = i;
+                        matched = true;
                         break;
                     }
+                }
+                if (!matched) {
+                    const opt = document.createElement("option");
+                    opt.value = selectedLayanan;
+                    opt.textContent = selectedLayanan;
+                    selectEl.appendChild(opt);
+                    selectEl.value = selectedLayanan;
                 }
             }
         });
@@ -116,22 +236,28 @@
             event.preventDefault();
             const name = document.getElementById('waName').value.trim();
             const service = document.getElementById('waService').value;
-            const token = document.getElementById('waToken').value.trim().toUpperCase();
-            
+
             const rawDate = document.getElementById('waDate').value;
             const dateObj = new Date(rawDate);
-            const formattedDate = dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-            
+            const formattedDate = isNaN(dateObj.getTime())
+                ? rawDate
+                : dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
             const note = document.getElementById('waNote').value.trim();
 
-            let tokenLine = token ? `\n*🎟️ ID Token Promo:* \`${token}\`` : "";
-
-            const message = `Halo Admin *Ketik Solusi*,\n\nSaya ingin order dengan detail berikut:\n\n*👤 Nama:* ${name}\n*🛒 Layanan/Produk:* ${service}\n*⏰ Tenggat Waktu:* ${formattedDate}${tokenLine}\n*📝 Catatan / Request Khusus:*\n${note}\n\nMohon info total biaya dan instruksi pembayarannya ya. Terima kasih!`;
+            const message =
+                `Halo Admin *Ketik Solusi*,\n\n` +
+                `Saya ingin order dengan detail berikut:\n\n` +
+                `*Nama:* ${name}\n` +
+                `*Layanan/Produk:* ${service}\n` +
+                `*Tenggat Waktu:* ${formattedDate}\n` +
+                `*Catatan / Request Khusus:*\n${note}\n\n` +
+                `Mohon info total biaya dan kelanjutannya ya. Terima kasih!`;
 
             const encodedMessage = encodeURIComponent(message);
-            const waNumber = '6285143967392'; 
-            window.open(`https://wa.me/${waNumber}?text=${encodedMessage}`, '_blank');
+            const waNumber = '6285143967392';
+            window.open(`https://wa.me/${waNumber}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
         });
     </script>
 </body>
-</html>
+</html> 
