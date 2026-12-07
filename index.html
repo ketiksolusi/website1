@@ -60,23 +60,36 @@
         .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased pb-20 md:pb-0">
 
     <!-- Toast Notifikasi -->
-    <div id="siteToast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    <div id="siteToast" class="fixed bottom-24 md:bottom-20 left-1/2 -translate-x-1/2 z-[70] bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] truncate">
         <span id="siteToastText">Tersalin!</span>
     </div>
 
     <!-- Floating Action Buttons -->
-    <div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-center gap-2.5 md:gap-3">
-        <button type="button" id="btnScrollTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden w-10 h-10 bg-white text-navy border border-slate-200 rounded-full flex items-center justify-center text-sm shadow-lg hover:bg-navy hover:text-white transition duration-300" title="Kembali ke Atas">
+    <div class="fixed bottom-20 md:bottom-6 right-3.5 sm:right-4 md:right-6 z-40 flex flex-col items-center gap-2 md:gap-2.5">
+        <button type="button" id="btnScrollTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden w-9 h-9 sm:w-10 sm:h-10 bg-white text-navy border border-slate-200 rounded-full flex items-center justify-center text-xs sm:text-sm shadow-lg hover:bg-navy hover:text-white transition duration-300" title="Kembali ke Atas">
             <i class="fa-solid fa-arrow-up"></i>
         </button>
-        <a href="https://instagram.com/ketik_solusi" target="_blank" rel="noopener noreferrer" class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white rounded-full flex items-center justify-center text-lg md:text-2xl shadow-lg hover:scale-110 transition duration-300" title="Instagram Ketik Solusi">
+        <a href="https://instagram.com/ketik_solusi" target="_blank" rel="noopener noreferrer" class="w-9 h-9 sm:w-11 sm:h-11 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white rounded-full flex items-center justify-center text-base sm:text-xl shadow-lg hover:scale-110 transition duration-300" title="Instagram Ketik Solusi">
             <i class="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://wa.me/6285143967392" target="_blank" rel="noopener noreferrer" class="relative pulse-btn w-12 h-12 md:w-14 md:h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-2xl md:text-3xl shadow-xl hover:scale-110 hover:bg-green-600 transition duration-300" title="Chat WhatsApp Admin">
+        <a href="https://wa.me/6285143967392" target="_blank" rel="noopener noreferrer" class="relative pulse-btn w-11 h-11 sm:w-14 sm:h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-xl sm:text-3xl shadow-xl hover:scale-110 hover:bg-green-600 transition duration-300" title="Chat WhatsApp Admin">
             <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Bottom Bar Cepat Khusus HP -->
+    <div class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-2.5 py-2 flex items-center gap-1.5 shadow-[0_-6px_20px_-10px_rgba(15,23,42,0.15)]">
+        <a href="#cek-status" class="flex-1 py-2 px-2 rounded-xl bg-teal/10 text-navy font-bold text-[11px] flex items-center justify-center gap-1">
+            <i class="fa-solid fa-magnifying-glass text-teal"></i> <span>Lacak</span>
+        </a>
+        <a href="#klaim-kupon" class="flex-1 py-2 px-2 rounded-xl bg-orange/10 text-navy font-bold text-[11px] flex items-center justify-center gap-1">
+            <i class="fa-solid fa-ticket text-orange"></i> <span>Kupon</span>
+        </a>
+        <a href="order.html" class="flex-1 py-2 px-2 rounded-xl bg-orange text-white font-bold text-[11px] flex items-center justify-center gap-1">
+            <i class="fa-solid fa-paper-plane"></i> <span>Order</span>
         </a>
     </div>
 
@@ -95,9 +108,9 @@
 
     <!-- Navbar -->
     <nav class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex justify-between items-center gap-2">
             <div class="flex-shrink-0 flex items-center">
-                <a href="index.html"><img src="image/logo.png" alt="Logo Ketik Solusi" class="h-14 object-contain"></a>
+                <a href="index.html"><img src="image/logo.png" alt="Logo Ketik Solusi" class="h-10 sm:h-14 object-contain"></a>
             </div>
 
             <div class="hidden lg:flex space-x-7 font-semibold items-center text-navy text-sm">
@@ -118,19 +131,24 @@
                 </a>
             </div>
 
-            <button id="mobileMenuBtn" type="button" class="lg:hidden text-navy text-2xl p-2 rounded-xl hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <div class="flex items-center gap-1.5 lg:hidden">
+                <a href="order.html" class="bg-orange hover:bg-orange-600 text-white px-3 py-1.5 rounded-full font-bold text-xs transition inline-flex items-center gap-1">
+                    <i class="fa-solid fa-paper-plane text-[11px]"></i> Order
+                </a>
+                <button id="mobileMenuBtn" type="button" class="text-navy text-xl p-2 rounded-xl hover:bg-slate-100 focus:outline-none" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
 
         <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
-            <div class="flex flex-col px-4 py-4 space-y-2 font-semibold text-navy text-sm">
-                <a href="#beranda" class="hover:text-teal py-1.5 px-2 rounded-lg hover:bg-slate-50">Beranda</a>
-                <a href="#paket-pkl" class="hover:text-teal py-1.5 px-2 rounded-lg hover:bg-slate-50">Paket Laporan PKL</a>
-                <a href="#daftar-layanan" class="hover:text-teal py-1.5 px-2 rounded-lg hover:bg-slate-50">Daftar Layanan</a>
-                <a href="#kalkulator-harga" class="hover:text-teal py-1.5 px-2 rounded-lg hover:bg-slate-50">Kalkulator Estimasi</a>
-                <a href="#testimoni" class="hover:text-teal py-1.5 px-2 rounded-lg hover:bg-slate-50">Testimoni</a>
-                <a href="merchandise.html" class="hover:text-teal py-1.5 px-2 rounded-lg hover:bg-slate-50">Merchandise &amp; Top Up</a>
+            <div class="flex flex-col px-4 py-3.5 space-y-1.5 font-semibold text-navy text-xs sm:text-sm">
+                <a href="#beranda" class="hover:text-teal py-2 px-3 rounded-xl hover:bg-slate-50">Beranda</a>
+                <a href="#paket-pkl" class="hover:text-teal py-2 px-3 rounded-xl hover:bg-slate-50">Paket Laporan PKL</a>
+                <a href="#daftar-layanan" class="hover:text-teal py-2 px-3 rounded-xl hover:bg-slate-50">Daftar Layanan</a>
+                <a href="#kalkulator-harga" class="hover:text-teal py-2 px-3 rounded-xl hover:bg-slate-50">Kalkulator Estimasi</a>
+                <a href="#testimoni" class="hover:text-teal py-2 px-3 rounded-xl hover:bg-slate-50">Testimoni</a>
+                <a href="merchandise.html" class="hover:text-teal py-2 px-3 rounded-xl hover:bg-slate-50">Merchandise &amp; Top Up</a>
                 <div class="pt-2 flex flex-col gap-2 border-t border-slate-100">
                     <a href="order.html" class="bg-orange hover:bg-orange-600 text-white text-center py-2.5 rounded-xl font-bold shadow-xs">Order Sekarang</a>
                     <a href="admin.html" class="bg-navy text-white text-center py-2.5 rounded-xl font-bold flex items-center justify-center gap-2">
@@ -142,53 +160,53 @@
     </nav>
 
     <!-- Hero Section -->
-    <header id="beranda" class="bg-gradient-to-br from-navy via-[#1d4869] to-teal pt-14 pb-40 px-4 text-center text-white relative overflow-hidden">
-        <div class="absolute top-10 left-10 opacity-10 animate-float pointer-events-none"><i class="fa-solid fa-code text-9xl"></i></div>
-        <div class="absolute bottom-14 right-10 opacity-10 animate-float pointer-events-none" style="animation-delay: 2s;"><i class="fa-solid fa-graduation-cap text-9xl"></i></div>
+    <header id="beranda" class="bg-gradient-to-br from-navy via-[#1d4869] to-teal pt-10 sm:pt-14 pb-32 sm:pb-40 px-4 text-center text-white relative overflow-hidden">
+        <div class="absolute top-10 left-10 opacity-10 animate-float pointer-events-none hidden sm:block"><i class="fa-solid fa-code text-9xl"></i></div>
+        <div class="absolute bottom-14 right-10 opacity-10 animate-float pointer-events-none hidden sm:block" style="animation-delay: 2s;"><i class="fa-solid fa-graduation-cap text-9xl"></i></div>
 
         <div class="max-w-4xl mx-auto relative z-10">
-            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold mb-5 border border-white/25">
+            <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3.5 py-1 rounded-full text-[11px] sm:text-xs md:text-sm font-semibold mb-4 sm:mb-5 border border-white/25">
                 <i class="fa-solid fa-star text-yellow-300"></i> Solusi Tugas Akademik, IT &amp; Percetakan Terpercaya
             </div>
-            <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-5 leading-tight">
+            <h1 class="text-2xl sm:text-4xl md:text-6xl font-extrabold mb-4 sm:mb-5 leading-tight">
                 Solusi Cepat Untuk <br><span class="text-orange">Tugas yang Menumpuk!</span>
             </h1>
-            <p class="text-sm sm:text-base md:text-lg mb-8 font-light text-slate-100 max-w-2xl mx-auto leading-relaxed">
+            <p class="text-xs sm:text-base md:text-lg mb-6 sm:mb-8 font-light text-slate-100 max-w-2xl mx-auto leading-relaxed">
                 Bantu selesaikan makalah, laporan PKL, koding aplikasi, presentasi PPT, cetak dokumen, hingga merchandise custom. Rapi, tepat waktu, dan ada <b>Garansi Revisi</b>.
             </p>
 
-            <div class="flex justify-center gap-3 flex-wrap mb-10">
-                <a href="order.html" class="bg-orange hover:bg-orange-600 text-white px-7 py-3.5 rounded-full font-bold text-sm md:text-base hover:scale-105 transition shadow-xl flex items-center gap-2">
+            <div class="flex justify-center gap-2.5 sm:gap-3 flex-wrap mb-8 sm:mb-10">
+                <a href="order.html" class="bg-orange hover:bg-orange-600 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm md:text-base hover:scale-105 transition shadow-xl flex items-center gap-2">
                     <i class="fa-solid fa-bolt"></i> Mulai Order Sekarang
                 </a>
-                <a href="#paket-pkl" class="bg-white text-navy px-7 py-3.5 rounded-full font-bold text-sm md:text-base hover:bg-slate-100 transition shadow-lg flex items-center gap-2">
+                <a href="#paket-pkl" class="bg-white text-navy px-5 sm:px-7 py-3 sm:py-3.5 rounded-full font-bold text-xs sm:text-sm md:text-base hover:bg-slate-100 transition shadow-lg flex items-center gap-2">
                     Lihat Paket PKL
                 </a>
-                <a href="#cek-status" class="bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/30 text-white px-6 py-3.5 rounded-full font-semibold text-sm md:text-base transition flex items-center gap-2">
+                <a href="#cek-status" class="bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/30 text-white px-4 sm:px-6 py-3 sm:py-3.5 rounded-full font-semibold text-xs sm:text-sm md:text-base transition flex items-center gap-1.5">
                     <i class="fa-solid fa-magnifying-glass"></i> Lacak &amp; Klaim Promo
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-3xl mx-auto">
-                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 flex items-center gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-left max-w-3xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
                     <span class="w-7 h-7 rounded-full bg-orange text-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                    <div class="text-xs">
+                    <div class="text-xs min-w-0">
                         <strong class="block text-white font-bold">Klaim Promo / Pilih Layanan</strong>
-                        <span class="text-slate-200 text-[11px]">Bisa klaim kode dulu atau langsung order</span>
+                        <span class="text-slate-200 text-[11px] block truncate">Bisa klaim kode dulu atau langsung order</span>
                     </div>
                 </div>
-                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 flex items-center gap-3">
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
                     <span class="w-7 h-7 rounded-full bg-teal text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                    <div class="text-xs">
+                    <div class="text-xs min-w-0">
                         <strong class="block text-white font-bold">Cek Progres Kapan Saja</strong>
-                        <span class="text-slate-200 text-[11px]">Masukkan ID Pesanan di kolom lacak</span>
+                        <span class="text-slate-200 text-[11px] block truncate">Masukkan ID Pesanan di kolom lacak</span>
                     </div>
                 </div>
-                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3.5 flex items-center gap-3">
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
                     <span class="w-7 h-7 rounded-full bg-white text-navy font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                    <div class="text-xs">
+                    <div class="text-xs min-w-0">
                         <strong class="block text-white font-bold">Revisi &amp; Terima Hasil</strong>
-                        <span class="text-slate-200 text-[11px]">Disesuaikan paket &amp; kebutuhan tugas</span>
+                        <span class="text-slate-200 text-[11px] block truncate">Disesuaikan paket &amp; kebutuhan tugas</span>
                     </div>
                 </div>
             </div>
@@ -196,22 +214,22 @@
     </header>
 
     <!-- Panel Aksi Utama: Lacak Pesanan & Klaim Kode Redeem -->
-    <section id="cek-status" class="relative -mt-24 z-20 px-4 mb-16">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    <section id="cek-status" class="relative -mt-20 sm:-mt-24 z-20 px-3.5 sm:px-4 mb-12 sm:mb-16">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
             <!-- Kartu 1: Lacak Progres Pesanan -->
-            <div class="panel-card p-6 md:p-7 rounded-3xl border-t-4 border-t-teal flex flex-col justify-between">
+            <div class="panel-card p-5 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl border-t-4 border-t-teal flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <h2 class="text-lg md:text-xl font-extrabold text-navy flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg md:text-xl font-extrabold text-navy flex items-center gap-2">
                             <i class="fa-solid fa-magnifying-glass-location text-teal"></i> Lacak Progres Pesanan
                         </h2>
-                        <span class="text-[11px] font-bold text-teal bg-teal/10 px-2.5 py-0.5 rounded-full">Cek Status</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold text-teal bg-teal/10 px-2.5 py-0.5 rounded-full shrink-0">Cek Status</span>
                     </div>
-                    <p class="text-xs text-slate-500 mb-4">Masukkan ID Pesanan (contoh: <span class="font-mono font-bold text-navy">KS-001</span>) untuk melihat status pengerjaan.</p>
+                    <p class="text-xs text-slate-500 mb-3.5 sm:mb-4">Masukkan ID Pesanan (contoh: <span class="font-mono font-bold text-navy">KS-001</span>) untuk melihat status pengerjaan.</p>
 
                     <form id="trackForm" class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" id="trackId" placeholder="Contoh: KS-001" class="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none font-bold text-navy uppercase text-sm bg-slate-50 focus:bg-white transition" required>
-                        <button type="submit" class="bg-teal hover:bg-teal-600 text-white font-bold px-6 py-3 rounded-xl transition shadow-sm text-sm shrink-0">
+                        <input type="text" id="trackId" placeholder="Contoh: KS-001" class="flex-1 px-4 py-2.5 sm:py-3 rounded-xl border border-slate-200 focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none font-bold text-navy uppercase text-xs sm:text-sm bg-slate-50 focus:bg-white transition" required>
+                        <button type="submit" class="bg-teal hover:bg-teal-600 text-white font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl transition shadow-sm text-xs sm:text-sm shrink-0">
                             Cek Status
                         </button>
                     </form>
@@ -222,22 +240,22 @@
                     </div>
                 </div>
 
-                <div id="trackResult" class="hidden mt-5 text-left border-t border-slate-100 pt-4"></div>
+                <div id="trackResult" class="hidden mt-4 sm:mt-5 text-left border-t border-slate-100 pt-4"></div>
             </div>
 
             <!-- Kartu 2: Klaim Kode Redeem -->
-            <div id="klaim-kupon" class="panel-card p-6 md:p-7 rounded-3xl border-t-4 border-t-orange flex flex-col justify-between">
+            <div id="klaim-kupon" class="panel-card p-5 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl border-t-4 border-t-orange flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <h2 class="text-lg md:text-xl font-extrabold text-navy flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg md:text-xl font-extrabold text-navy flex items-center gap-2">
                             <i class="fa-solid fa-ticket text-orange"></i> Klaim Kode Redeem
                         </h2>
-                        <span class="text-[11px] font-bold text-orange bg-orange/10 px-2.5 py-0.5 rounded-full">Amankan Promo</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold text-orange bg-orange/10 px-2.5 py-0.5 rounded-full shrink-0">Amankan Promo</span>
                     </div>
-                    <p class="text-xs text-slate-500 mb-4">Isi Nama, Nomor WhatsApp, dan Kode Redeem untuk mendapatkan ID Token promo.</p>
+                    <p class="text-xs text-slate-500 mb-3.5 sm:mb-4">Isi Nama, Nomor WhatsApp, dan Kode Redeem untuk mendapatkan ID Token promo.</p>
 
-                    <div class="space-y-3 text-left">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-2.5 sm:space-y-3 text-left">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-navy mb-1">Nama Lengkap</label>
                                 <input type="text" id="claimName" placeholder="Nama Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange focus:ring-2 focus:ring-orange/15 outline-none font-semibold text-navy text-xs sm:text-sm bg-slate-50 focus:bg-white transition">
@@ -250,204 +268,204 @@
 
                         <div class="flex flex-col sm:flex-row gap-2.5 pt-0.5">
                             <input type="text" id="claimCode" placeholder="Kode Redeem (Cth: KETIKHEMAT15)" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:border-orange focus:ring-2 focus:ring-orange/15 outline-none font-bold text-navy uppercase text-xs sm:text-sm bg-slate-50 focus:bg-white transition">
-                            <button type="button" id="btnClaimCoupon" class="bg-orange hover:bg-orange-600 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-sm text-xs sm:text-sm whitespace-nowrap shrink-0">
+                            <button type="button" id="btnClaimCoupon" class="bg-orange hover:bg-orange-600 text-white font-bold px-5 sm:px-6 py-2.5 rounded-xl transition shadow-sm text-xs sm:text-sm whitespace-nowrap shrink-0">
                                 Klaim Kupon
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <div id="claimResult" class="hidden mt-5 text-left border-t border-slate-100 pt-4"></div>
+                <div id="claimResult" class="hidden mt-4 sm:mt-5 text-left border-t border-slate-100 pt-4"></div>
             </div>
         </div>
     </section>
 
     <!-- Paket Spesial Laporan PKL -->
-    <section id="paket-pkl" class="py-16 bg-white border-t border-slate-100">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-orange bg-orange/10 px-3 py-1 rounded-full">Paket Unggulan PKL</span>
-                <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-2">Paket Spesial Laporan PKL</h2>
-                <p class="text-slate-500 mt-2 text-sm max-w-xl mx-auto">Pilih paket sesuai kebutuhan revisi maupun cetak jilid. Format disesuaikan pedoman.</p>
-                <div class="w-20 h-1.5 bg-orange mx-auto mt-5 rounded-full"></div>
+    <section id="paket-pkl" class="py-12 sm:py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-4">
+            <div class="text-center mb-8 sm:mb-12">
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-orange bg-orange/10 px-3 py-1 rounded-full">Paket Unggulan PKL</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy mt-2">Paket Spesial Laporan PKL</h2>
+                <p class="text-slate-500 mt-1.5 text-xs sm:text-sm max-w-xl mx-auto">Pilih paket sesuai kebutuhan revisi maupun cetak jilid. Format disesuaikan pedoman.</p>
+                <div class="w-16 sm:w-20 h-1.5 bg-orange mx-auto mt-4 sm:mt-5 rounded-full"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
-                <div class="bg-white border border-slate-200 rounded-3xl p-7 hover-lift flex flex-col h-full">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 max-w-5xl mx-auto items-stretch">
+                <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-7 hover-lift flex flex-col h-full">
                     <div>
                         <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Draf Cepat</span>
-                        <h3 class="text-2xl font-bold text-navy mt-3 mb-1">Paket Hemat</h3>
-                        <p class="text-3xl font-extrabold text-teal mb-5">Rp 40.000</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-navy mt-3 mb-1">Paket Hemat</h3>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-teal mb-4 sm:mb-5">Rp 40.000</p>
                     </div>
-                    <ul class="space-y-3 text-sm text-slate-600 mb-7 flex-grow">
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Semua isi laporan PKL</span></li>
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
-                        <li class="flex items-start text-orange font-medium"><i class="fa-solid fa-triangle-exclamation mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Revisi terbatas</span></li>
+                    <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-600 mb-6 sm:mb-7 flex-grow">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Semua isi laporan PKL</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
+                        <li class="flex items-start text-orange font-medium"><i class="fa-solid fa-triangle-exclamation mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Revisi terbatas</span></li>
                     </ul>
-                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Hemat%20-%20Rp%2040k)" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-3 rounded-xl hover:bg-teal hover:text-white transition text-sm">Pilih Paket Hemat</a>
+                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Hemat%20-%20Rp%2040k)" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-2.5 sm:py-3 rounded-xl hover:bg-teal hover:text-white transition text-xs sm:text-sm">Pilih Paket Hemat</a>
                 </div>
 
-                <div class="bg-navy border-2 border-navy rounded-3xl p-7 shadow-2xl relative transform md:scale-105 flex flex-col h-full z-10">
-                    <div class="absolute top-0 right-0 bg-orange text-white text-xs font-bold px-4 py-1.5 rounded-bl-2xl rounded-tr-2xl shadow-md">PALING LARIS</div>
+                <div class="bg-navy border-2 border-navy rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl relative md:scale-105 flex flex-col h-full z-10">
+                    <div class="absolute top-0 right-0 bg-orange text-white text-[10px] sm:text-xs font-bold px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-bl-2xl rounded-tr-2xl shadow-md">PALING LARIS</div>
                     <div>
                         <span class="text-[11px] font-bold text-teal bg-white/10 px-2.5 py-0.5 rounded-full">Revisi Sampai Tuntas</span>
-                        <h3 class="text-2xl font-bold text-white mt-3 mb-1">Paket Pro</h3>
-                        <p class="text-3xl font-extrabold text-teal mb-5">Rp 50.000</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mt-3 mb-1">Paket Pro</h3>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-teal mb-4 sm:mb-5">Rp 50.000</p>
                     </div>
-                    <ul class="space-y-3 text-sm text-slate-200 mb-7 flex-grow">
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Semua isi laporan PKL</span></li>
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Perapian dan pengecekan laporan</span></li>
-                        <li class="flex items-start text-white font-bold bg-white/10 p-2.5 rounded-xl -ml-1"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Revisi sampai tuntas</span></li>
+                    <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-200 mb-6 sm:mb-7 flex-grow">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Semua isi laporan PKL</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Perapian dan pengecekan laporan</span></li>
+                        <li class="flex items-start text-white font-bold bg-white/10 p-2 rounded-xl"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Revisi sampai tuntas</span></li>
                     </ul>
-                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Pro%20-%20Rp%2050k)" class="mt-auto block w-full text-center bg-teal text-white font-bold py-3 rounded-xl hover:bg-teal-600 transition shadow-lg text-sm">Pilih Paket Pro</a>
+                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Pro%20-%20Rp%2050k)" class="mt-auto block w-full text-center bg-teal text-white font-bold py-2.5 sm:py-3 rounded-xl hover:bg-teal-600 transition shadow-lg text-xs sm:text-sm">Pilih Paket Pro</a>
                 </div>
 
-                <div class="bg-white border border-slate-200 rounded-3xl p-7 hover-lift flex flex-col h-full">
+                <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-7 hover-lift flex flex-col h-full">
                     <div>
                         <span class="text-[11px] font-bold text-orange bg-orange/10 px-2.5 py-0.5 rounded-full">Termasuk Print &amp; Jilid</span>
-                        <h3 class="text-2xl font-bold text-navy mt-3 mb-1">Full Service</h3>
-                        <p class="text-3xl font-extrabold text-teal mb-5">Rp 80.000</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-navy mt-3 mb-1">Full Service</h3>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-teal mb-4 sm:mb-5">Rp 80.000</p>
                     </div>
-                    <ul class="space-y-3 text-sm text-slate-600 mb-7 flex-grow">
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Isi laporan lengkap</span></li>
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
-                        <li class="flex items-start font-bold"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Revisi sampai tuntas</span></li>
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Print dan jilid laporan</span></li>
-                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-3 w-4 flex-shrink-0"></i> <span>Pengecekan akhir sebelum dicetak</span></li>
+                    <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-600 mb-6 sm:mb-7 flex-grow">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Isi laporan lengkap</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Format sesuai pedoman customer</span></li>
+                        <li class="flex items-start font-bold"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Revisi sampai tuntas</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Print dan jilid laporan</span></li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-teal mt-1 mr-2.5 w-4 flex-shrink-0"></i> <span>Pengecekan akhir sebelum dicetak</span></li>
                     </ul>
-                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Full%20Service%20-%20Rp%2080k)" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-3 rounded-xl hover:bg-teal hover:text-white transition text-sm">Pilih Full Service</a>
+                    <a href="order.html?layanan=Joki%20Laporan%20PKL%20(Full%20Service%20-%20Rp%2080k)" class="mt-auto block w-full text-center border-2 border-teal text-teal font-bold py-2.5 sm:py-3 rounded-xl hover:bg-teal hover:text-white transition text-xs sm:text-sm">Pilih Full Service</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Daftar Tugas & Layanan Percetakan -->
-    <section id="daftar-layanan" class="py-16 bg-slate-50 border-t border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl font-extrabold text-navy">Daftar Layanan Tugas &amp; Jasa Percetakan</h2>
-                <p class="text-slate-500 mt-2 text-sm">Cari atau saring layanan sesuai kebutuhan tugas, koding, maupun cetak dokumenmu.</p>
-                <div class="w-16 h-1.5 bg-teal mx-auto mt-4 rounded-full"></div>
+    <section id="daftar-layanan" class="py-12 sm:py-16 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-4">
+            <div class="text-center mb-6 sm:mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy">Daftar Layanan Tugas &amp; Jasa Percetakan</h2>
+                <p class="text-slate-500 mt-1.5 text-xs sm:text-sm">Cari atau saring layanan sesuai kebutuhan tugas, koding, maupun cetak dokumenmu.</p>
+                <div class="w-16 h-1.5 bg-teal mx-auto mt-3.5 sm:mt-4 rounded-full"></div>
             </div>
 
-            <div class="max-w-4xl mx-auto mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div class="max-w-4xl mx-auto mb-7 sm:mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3">
                 <div class="relative flex-1">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400 text-xs"></i>
-                    <input type="text" id="serviceSearchInput" oninput="filterServicesList()" placeholder="Cari layanan: makalah, koding, PPT, print, video, SPSS..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none text-xs sm:text-sm text-navy shadow-2xs transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                    <input type="text" id="serviceSearchInput" oninput="filterServicesList()" placeholder="Cari makalah, koding, PPT, print, video..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none text-xs sm:text-sm text-navy shadow-2xs transition">
                 </div>
-                <div class="flex flex-wrap gap-1.5" id="serviceFilterBtns">
-                    <button type="button" data-cat="all" onclick="setServiceCategory('all')" class="svc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white transition">Semua</button>
-                    <button type="button" data-cat="akademik" onclick="setServiceCategory('akademik')" class="svc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition">Akademik &amp; PPT</button>
-                    <button type="button" data-cat="it" onclick="setServiceCategory('it')" class="svc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition">IT, Data &amp; Video</button>
-                    <button type="button" data-cat="cetak" onclick="setServiceCategory('cetak')" class="svc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition">Print &amp; Cetak</button>
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="serviceFilterBtns">
+                    <button type="button" data-cat="all" onclick="setServiceCategory('all')" class="svc-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-navy text-white transition shrink-0">Semua</button>
+                    <button type="button" data-cat="akademik" onclick="setServiceCategory('akademik')" class="svc-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition shrink-0">Akademik &amp; PPT</button>
+                    <button type="button" data-cat="it" onclick="setServiceCategory('it')" class="svc-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition shrink-0">IT, Data &amp; Video</button>
+                    <button type="button" data-cat="cetak" onclick="setServiceCategory('cetak')" class="svc-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition shrink-0">Print &amp; Cetak</button>
                 </div>
             </div>
 
-            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div data-cat="akademik" data-keywords="makalah esai resume tugas kuliah sekolah" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Makalah &amp; Esai</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Pembuatan makalah lengkap, esai opini, dan resume buku sesuai kaidah penulisan.</p>
-                    <a href="order.html?layanan=Makalah%20%26%20Esai" class="text-teal text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+            <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div data-cat="akademik" data-keywords="makalah esai resume tugas kuliah sekolah" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Makalah &amp; Esai</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Pembuatan makalah lengkap, esai opini, dan resume buku sesuai kaidah penulisan.</p>
+                    <a href="order.html?layanan=Makalah%20%26%20Esai" class="text-teal text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="it" data-keywords="tugas it koding java python flutter web iot esp32 aplikasi" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Tugas IT &amp; Koding</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Koding Java, Python, pembuatan aplikasi mobile (Flutter), website, hingga proyek IoT ESP32.</p>
-                    <a href="order.html?layanan=Tugas%20IT%20%26%20Koding" class="text-orange text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="it" data-keywords="tugas it koding java python flutter web iot esp32 aplikasi" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Tugas IT &amp; Koding</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Koding Java, Python, pembuatan aplikasi mobile (Flutter), website, hingga proyek IoT ESP32.</p>
+                    <a href="order.html?layanan=Tugas%20IT%20%26%20Koding" class="text-orange text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="akademik" data-keywords="presentasi ppt powerpoint slide materi" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-navy/10 text-navy rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-chart-pie"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Presentasi PPT</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Desain slide PowerPoint interaktif, profesional, dan materi yang sudah dirangkum rapi.</p>
-                    <a href="order.html?layanan=Presentasi%20PPT" class="text-navy text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="akademik" data-keywords="presentasi ppt powerpoint slide materi" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-navy/10 text-navy rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Presentasi PPT</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Desain slide PowerPoint interaktif, profesional, dan materi yang sudah dirangkum rapi.</p>
+                    <a href="order.html?layanan=Presentasi%20PPT" class="text-navy text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="akademik" data-keywords="parafrase anti plagiasi turnitin laporan skripsi" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-pen-nib"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Parafrase &amp; Anti-Plagiasi</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Menurunkan skor plagiasi Turnitin dan merapikan struktur kalimat pada laporan/skripsi.</p>
-                    <a href="order.html?layanan=Parafrase%20%26%20Anti-Plagiasi" class="text-teal text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="akademik" data-keywords="parafrase anti plagiasi turnitin laporan skripsi" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Parafrase &amp; Anti-Plagiasi</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Menurunkan skor plagiasi Turnitin dan merapikan struktur kalimat pada laporan/skripsi.</p>
+                    <a href="order.html?layanan=Parafrase%20%26%20Anti-Plagiasi" class="text-teal text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="cetak" data-keywords="print fotokopi scan laminating cetak dokumen" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-print"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Print, Fotokopi &amp; Scan</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Layanan cetak dokumen hitam/warna, fotokopi kilat, scan berkas, hingga laminating panas &amp; dingin.</p>
-                    <a href="order.html?layanan=Print%2C%20Fotokopi%20%26%20Scan" class="text-teal text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="cetak" data-keywords="print fotokopi scan laminating cetak dokumen" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-print"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Print, Fotokopi &amp; Scan</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Layanan cetak dokumen hitam/warna, fotokopi kilat, scan berkas, hingga laminating panas &amp; dingin.</p>
+                    <a href="order.html?layanan=Print%2C%20Fotokopi%20%26%20Scan" class="text-teal text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="cetak" data-keywords="cetak sertifikat foto pas foto kertas tebal" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-award"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Cetak Sertifikat &amp; Foto</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Cetak sertifikat resmi dengan kertas tebal serta cetak pas foto berkualitas tinggi.</p>
-                    <a href="order.html?layanan=Cetak%20Sertifikat%20%26%20Foto" class="text-orange text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="cetak" data-keywords="cetak sertifikat foto pas foto kertas tebal" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Cetak Sertifikat &amp; Foto</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Cetak sertifikat resmi dengan kertas tebal serta cetak pas foto berkualitas tinggi.</p>
+                    <a href="order.html?layanan=Cetak%20Sertifikat%20%26%20Foto" class="text-orange text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="it" data-keywords="video editing tugas vlog presentasi dokumentasi" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-video"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Video Editing Tugas</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Editing tugas video presentasi, vlog kampus, atau dokumentasi kegiatan sekolah.</p>
-                    <a href="order.html?layanan=Video%20Editing%20Tugas" class="text-orange text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="it" data-keywords="video editing tugas vlog presentasi dokumentasi" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-orange/10 text-orange rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-video"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Video Editing Tugas</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Editing tugas video presentasi, vlog kampus, atau dokumentasi kegiatan sekolah.</p>
+                    <a href="order.html?layanan=Video%20Editing%20Tugas" class="text-orange text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="it" data-keywords="olah data statistik spss excel kuesioner kuantitatif" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
-                    <div class="w-12 h-12 bg-navy/10 text-navy rounded-xl flex items-center justify-center mb-4 text-2xl"><i class="fa-solid fa-calculator"></i></div>
-                    <h3 class="font-bold text-lg text-navy mb-2">Olah Data Statistik</h3>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Pengolahan data kuesioner menggunakan SPSS, Excel, atau metode kuantitatif lainnya.</p>
-                    <a href="order.html?layanan=Olah%20Data%20Statistik" class="text-navy text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
+                <div data-cat="it" data-keywords="olah data statistik spss excel kuesioner kuantitatif" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-navy/10 text-navy rounded-xl flex items-center justify-center mb-3.5 text-xl sm:text-2xl"><i class="fa-solid fa-calculator"></i></div>
+                    <h3 class="font-bold text-base sm:text-lg text-navy mb-1.5">Olah Data Statistik</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Pengolahan data kuesioner menggunakan SPSS, Excel, atau metode kuantitatif lainnya.</p>
+                    <a href="order.html?layanan=Olah%20Data%20Statistik" class="text-navy text-xs sm:text-sm font-bold hover:underline mt-auto">Order Layanan Ini &rarr;</a>
                 </div>
 
-                <div data-cat="cetak" data-keywords="merchandise top up diamond gantungan kunci polaroid stiker tumbler custom" class="service-card bg-white p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full md:col-span-2 bg-gradient-to-r from-white to-slate-50">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="w-12 h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-box-open"></i></div>
-                        <h3 class="font-bold text-xl text-navy">Layanan Merchandise &amp; Top Up</h3>
+                <div data-cat="cetak" data-keywords="merchandise top up diamond gantungan kunci polaroid stiker tumbler custom" class="service-card bg-white p-5 sm:p-6 rounded-2xl shadow-xs hover-lift border border-slate-200/80 flex flex-col h-full sm:col-span-2 bg-gradient-to-r from-white to-slate-50">
+                    <div class="flex items-center gap-3.5 mb-2">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-teal/10 text-teal rounded-xl flex items-center justify-center text-xl sm:text-2xl shrink-0"><i class="fa-solid fa-box-open"></i></div>
+                        <h3 class="font-bold text-lg sm:text-xl text-navy">Layanan Merchandise &amp; Top Up</h3>
                     </div>
-                    <p class="text-sm text-slate-500 mb-4 flex-grow">Kami juga melayani Top Up Diamond Instan, pembuatan Gantungan Kunci, Polaroid, Stiker Label, dan Tumbler Custom.</p>
-                    <a href="merchandise.html" class="inline-block border-2 border-teal text-teal hover:bg-teal hover:text-white px-6 py-2 rounded-full font-bold transition self-start text-sm">Lihat Katalog Produk &rarr;</a>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4 flex-grow">Kami juga melayani Top Up Diamond Instan, pembuatan Gantungan Kunci, Polaroid, Stiker Label, dan Tumbler Custom.</p>
+                    <a href="merchandise.html" class="inline-block border-2 border-teal text-teal hover:bg-teal hover:text-white px-5 py-2 rounded-full font-bold transition self-start text-xs sm:text-sm">Lihat Katalog Produk &rarr;</a>
                 </div>
             </div>
 
-            <p id="noServiceFound" class="hidden text-center text-sm text-slate-500 mt-8 bg-white py-6 rounded-2xl border border-slate-200">
+            <p id="noServiceFound" class="hidden text-center text-xs sm:text-sm text-slate-500 mt-6 bg-white py-6 rounded-2xl border border-slate-200">
                 Layanan yang kamu cari tidak ditemukan. Coba kata kunci lain atau <a href="order.html" class="text-teal font-bold underline">konsultasikan langsung di form order</a>.
             </p>
         </div>
     </section>
 
     <!-- Kalkulator Estimasi Harga Joki -->
-    <section id="kalkulator-harga" class="py-16 bg-navy text-white">
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold mb-3">Kalkulator Estimasi Harga Joki</h2>
-            <p class="text-slate-300 mb-8 text-sm">Hitung perkiraan biaya awal berdasarkan jenis layanan dan kecepatan pengerjaan.</p>
+    <section id="kalkulator-harga" class="py-12 sm:py-16 bg-navy text-white">
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-4 text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-2 sm:mb-3">Kalkulator Estimasi Harga Joki</h2>
+            <p class="text-slate-300 mb-6 sm:mb-8 text-xs sm:text-sm">Hitung perkiraan biaya awal berdasarkan jenis layanan dan kecepatan pengerjaan.</p>
 
-            <div class="bg-white/10 p-5 md:p-6 rounded-2xl backdrop-blur-sm border border-white/20 flex flex-col md:flex-row gap-3.5 items-center justify-center">
-                <select id="calcType" class="bg-white text-navy px-4 py-3 rounded-xl w-full md:w-1/3 outline-none font-semibold text-sm">
+            <div class="bg-white/10 p-4 sm:p-6 rounded-2xl backdrop-blur-sm border border-white/20 flex flex-col md:flex-row gap-3 sm:gap-3.5 items-center justify-center">
+                <select id="calcType" class="bg-white text-navy px-3.5 py-2.5 sm:py-3 rounded-xl w-full md:w-1/3 outline-none font-semibold text-xs sm:text-sm">
                     <option value="40000" data-name="Laporan PKL">Laporan PKL (Mulai Rp 40k)</option>
                     <option value="25000" data-name="Makalah & Esai">Makalah Standar (Rp 25k)</option>
                     <option value="50000" data-name="Tugas IT & Koding">Tugas Koding Basic (Rp 50k)</option>
                     <option value="30000" data-name="Video Editing Tugas">Edit Video / Menit (Rp 30k)</option>
                     <option value="25000" data-name="Presentasi PPT">Presentasi PPT (Rp 25k)</option>
                 </select>
-                <select id="calcTime" class="bg-white text-navy px-4 py-3 rounded-xl w-full md:w-1/3 outline-none font-semibold text-sm">
+                <select id="calcTime" class="bg-white text-navy px-3.5 py-2.5 sm:py-3 rounded-xl w-full md:w-1/3 outline-none font-semibold text-xs sm:text-sm">
                     <option value="1" data-tier="Reguler (3-5 Hari)">Reguler (3-5 Hari)</option>
                     <option value="1.5" data-tier="Express (24 Jam)">Express (24 Jam) +50%</option>
                     <option value="2" data-tier="Kilat">Kilat (Gass Sekarang) +100%</option>
                 </select>
-                <button type="button" onclick="calculatePrice()" class="bg-orange hover:bg-orange-600 px-7 py-3 rounded-xl font-bold w-full md:w-auto transition shadow-lg text-sm">
+                <button type="button" onclick="calculatePrice()" class="bg-orange hover:bg-orange-600 px-6 sm:px-7 py-2.5 sm:py-3 rounded-xl font-bold w-full md:w-auto transition shadow-lg text-xs sm:text-sm">
                     Hitung Estimasi
                 </button>
             </div>
 
-            <div id="calcResultContainer" class="hidden mt-7 space-y-3">
-                <h3 class="text-2xl font-extrabold text-teal">Estimasi Biaya: Rp <span id="calcValue"></span></h3>
-                <p class="text-xs text-orange bg-orange/10 border border-orange/30 inline-block px-4 py-2 rounded-xl">
+            <div id="calcResultContainer" class="hidden mt-6 space-y-2.5">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-teal">Estimasi Biaya: Rp <span id="calcValue"></span></h3>
+                <p class="text-[11px] sm:text-xs text-orange bg-orange/10 border border-orange/30 inline-block px-3.5 py-2 rounded-xl">
                     <i class="fa-solid fa-circle-info mr-1"></i> Perkiraan awal dan dapat menyesuaikan tingkat kesulitan atau ketentuan layanan.
                 </p>
                 <div class="pt-1">
-                    <a id="calcOrderLink" href="order.html" class="inline-flex items-center gap-2 bg-teal hover:bg-teal-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-md">
+                    <a id="calcOrderLink" href="order.html" class="inline-flex items-center gap-2 bg-teal hover:bg-teal-600 text-white font-bold px-5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-md">
                         <i class="fa-solid fa-paper-plane"></i> Lanjut Order dengan Estimasi Ini
                     </a>
                 </div>
@@ -456,16 +474,16 @@
     </section>
 
     <!-- TESTIMONI KLIEN (KOSONG SAMPAI ADA YANG MENGISI VIA LINK) -->
-    <section id="testimoni" class="py-14 bg-slate-50 border-b border-slate-200/80">
-        <div class="max-w-5xl mx-auto px-4">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <section id="testimoni" class="py-12 sm:py-14 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-extrabold text-navy">Apa Kata Mereka?</h2>
-                    <p class="text-slate-500 mt-1 text-xs md:text-sm">Ulasan pelanggan Ketik Solusi (nama disensor otomatis demi privasi).</p>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-navy">Apa Kata Mereka?</h2>
+                    <p class="text-slate-500 mt-0.5 text-xs sm:text-sm">Ulasan pelanggan Ketik Solusi (nama disensor otomatis demi privasi).</p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="bg-white border border-slate-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold text-navy shadow-2xs">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <div class="bg-white border border-slate-200 px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-bold text-navy shadow-2xs">
                         <i class="fa-solid fa-star text-yellow-400"></i>
                         <span id="testiAvgRating">0.0</span>
                         <span class="text-slate-400 font-normal">(<span id="testiCountBadge">0</span>)</span>
@@ -476,16 +494,16 @@
                     <button type="button" id="btnNextTesti" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-navy hover:bg-slate-100 flex items-center justify-center transition" title="Berikutnya">
                         <i class="fa-solid fa-chevron-right text-[11px]"></i>
                     </button>
-                    <button type="button" id="btnOpenAllTesti" class="bg-navy/10 hover:bg-navy hover:text-white text-navy font-bold text-xs px-3.5 py-2 rounded-xl transition">
+                    <button type="button" id="btnOpenAllTesti" class="bg-navy/10 hover:bg-navy hover:text-white text-navy font-bold text-xs px-3 py-2 rounded-xl transition">
                         Lihat Semua
                     </button>
-                    <a id="btnFormTestimoni" href="https://forms.gle/aQMwk23n1vJfgx3m6" target="_blank" rel="noopener noreferrer" class="bg-orange hover:bg-orange-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-xs flex items-center gap-1.5">
+                    <a id="btnFormTestimoni" href="https://forms.gle/aQMwk23n1vJfgx3m6" target="_blank" rel="noopener noreferrer" class="bg-orange hover:bg-orange-600 text-white font-bold text-xs px-3 py-2 rounded-xl transition shadow-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-pen-to-square"></i> Tulis Testimoni
                     </a>
                 </div>
             </div>
 
-            <div id="testimoniContainer" class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center">
+            <div id="testimoniContainer" class="bg-white border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 text-center">
                 <p class="text-sm font-bold text-navy mb-1">Belum ada testimoni yang masuk</p>
                 <p class="text-xs text-slate-500 mb-4">Ulasan akan muncul di sini setelah pelanggan mengisi form testimoni.</p>
                 <a href="https://forms.gle/aQMwk23n1vJfgx3m6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-orange hover:bg-orange-600 text-white font-bold text-xs px-4 py-2 rounded-xl transition">
@@ -498,11 +516,11 @@
     </section>
 
     <!-- MODAL LIHAT SEMUA TESTIMONI -->
-    <div id="allTestimoniModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="allTestimoniModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border border-slate-100">
-            <div class="px-5 py-3.5 bg-navy text-white flex items-center justify-between">
+            <div class="px-4 sm:px-5 py-3.5 bg-navy text-white flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-extrabold">Semua Ulasan Pelanggan</h3>
+                    <h3 class="text-sm sm:text-base font-extrabold">Semua Ulasan Pelanggan</h3>
                     <p class="text-[11px] text-slate-300">Rating &amp; ulasan asli pelanggan Ketik Solusi</p>
                 </div>
                 <button type="button" id="btnCloseAllTesti" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
@@ -510,7 +528,7 @@
                 </button>
             </div>
 
-            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="p-3.5 sm:p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <div class="text-2xl font-extrabold text-orange"><span id="modalAvgRating">0.0</span><span class="text-xs font-semibold text-slate-500">/5</span></div>
                     <div>
@@ -528,9 +546,9 @@
                 </div>
             </div>
 
-            <div id="modalTestimoniList" class="p-5 overflow-y-auto space-y-3 flex-grow bg-white"></div>
+            <div id="modalTestimoniList" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-grow bg-white"></div>
 
-            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
                 <a href="https://forms.gle/aQMwk23n1vJfgx3m6" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-orange hover:underline">
                     <i class="fa-solid fa-pen-to-square mr-1"></i> Tulis Testimoni Baru
                 </a>
@@ -542,38 +560,38 @@
     </div>
 
     <!-- FAQ -->
-    <section id="faq" class="py-16 bg-white">
-        <div class="max-w-3xl mx-auto px-4">
-            <div class="text-center mb-10">
-                <h2 class="text-3xl font-bold text-navy">Pertanyaan yang Sering Diajukan</h2>
+    <section id="faq" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-3.5 sm:px-4">
+            <div class="text-center mb-8 sm:mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-navy">Pertanyaan yang Sering Diajukan</h2>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-3 sm:space-y-4">
                 <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-                    <button type="button" class="faq-btn w-full text-left px-6 py-4 font-bold text-navy flex justify-between items-center focus:outline-none text-sm">
+                    <button type="button" class="faq-btn w-full text-left px-4 sm:px-6 py-3.5 sm:py-4 font-bold text-navy flex justify-between items-center focus:outline-none text-xs sm:text-sm gap-3">
                         <span>Apakah identitas saya aman?</span>
-                        <i class="fa-solid fa-plus text-teal transition-transform duration-300"></i>
+                        <i class="fa-solid fa-plus text-teal transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div class="faq-content bg-slate-50 px-6 text-slate-600 text-sm">
-                        <p class="py-4 border-t border-slate-200">Sangat aman. Kami menerapkan kebijakan privasi ketat. Nama kampus, identitas klien, dan isi dokumen tidak akan pernah dipublikasikan atau dibagikan ke pihak ketiga.</p>
+                    <div class="faq-content bg-slate-50 px-4 sm:px-6 text-slate-600 text-xs sm:text-sm">
+                        <p class="py-3.5 sm:py-4 border-t border-slate-200">Sangat aman. Kami menerapkan kebijakan privasi ketat. Nama kampus, identitas klien, dan isi dokumen tidak akan pernah dipublikasikan atau dibagikan ke pihak ketiga.</p>
                     </div>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-                    <button type="button" class="faq-btn w-full text-left px-6 py-4 font-bold text-navy flex justify-between items-center focus:outline-none text-sm">
+                    <button type="button" class="faq-btn w-full text-left px-4 sm:px-6 py-3.5 sm:py-4 font-bold text-navy flex justify-between items-center focus:outline-none text-xs sm:text-sm gap-3">
                         <span>Bagaimana jika hasil tugas tidak sesuai instruksi?</span>
-                        <i class="fa-solid fa-plus text-teal transition-transform duration-300"></i>
+                        <i class="fa-solid fa-plus text-teal transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div class="faq-content bg-slate-50 px-6 text-slate-600 text-sm">
-                        <p class="py-4 border-t border-slate-200">Ketik Solusi memberikan fasilitas <b>Revisi</b> sesuai paket yang diambil. Selama permintaan revisi masih sejalan dengan kesepakatan awal, tim kami akan memperbaikinya.</p>
+                    <div class="faq-content bg-slate-50 px-4 sm:px-6 text-slate-600 text-xs sm:text-sm">
+                        <p class="py-3.5 sm:py-4 border-t border-slate-200">Ketik Solusi memberikan fasilitas <b>Revisi</b> sesuai paket yang diambil. Selama permintaan revisi masih sejalan dengan kesepakatan awal, tim kami akan memperbaikinya.</p>
                     </div>
                 </div>
                 <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-                    <button type="button" class="faq-btn w-full text-left px-6 py-4 font-bold text-navy flex justify-between items-center focus:outline-none text-sm">
+                    <button type="button" class="faq-btn w-full text-left px-4 sm:px-6 py-3.5 sm:py-4 font-bold text-navy flex justify-between items-center focus:outline-none text-xs sm:text-sm gap-3">
                         <span>Bagaimana metode pembayarannya?</span>
-                        <i class="fa-solid fa-plus text-teal transition-transform duration-300"></i>
+                        <i class="fa-solid fa-plus text-teal transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div class="faq-content bg-slate-50 px-6 text-slate-600 text-sm">
-                        <p class="py-4 border-t border-slate-200">Pembayaran dapat dilakukan melalui QRIS, Transfer Bank, maupun E-Wallet resmi Ketik Solusi sesuai kesepakatan saat pemesanan.</p>
+                    <div class="faq-content bg-slate-50 px-4 sm:px-6 text-slate-600 text-xs sm:text-sm">
+                        <p class="py-3.5 sm:py-4 border-t border-slate-200">Pembayaran dapat dilakukan melalui QRIS, Transfer Bank, maupun E-Wallet resmi Ketik Solusi sesuai kesepakatan saat pemesanan.</p>
                     </div>
                 </div>
             </div>
@@ -581,14 +599,14 @@
     </section>
 
     <!-- Footer Lengkap -->
-    <footer class="bg-navy text-slate-300 py-12 border-t-4 border-orange">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer class="bg-navy text-slate-300 py-10 sm:py-12 border-t-4 border-orange">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-6 sm:gap-8">
             <div class="md:col-span-2">
                 <a href="index.html" class="inline-flex items-center gap-3 bg-white/95 px-4 py-2 rounded-2xl shadow-md mb-4">
-                    <img src="image/logo.png" alt="Logo Ketik Solusi" class="h-9 object-contain">
-                    <span class="text-lg font-extrabold text-navy tracking-tight">Ketik<span class="text-teal">Solusi</span></span>
+                    <img src="image/logo.png" alt="Logo Ketik Solusi" class="h-8 sm:h-9 object-contain">
+                    <span class="text-base sm:text-lg font-extrabold text-navy tracking-tight">Ketik<span class="text-teal">Solusi</span></span>
                 </a>
-                <p class="text-sm text-slate-400 mb-4 md:w-3/4">Platform penyedia jasa penyelesaian tugas akademik, IT, desain, percetakan, dan custom merchandise terpercaya. Cepat, Rapi, dan Aman.</p>
+                <p class="text-xs sm:text-sm text-slate-400 mb-4 md:w-3/4">Platform penyedia jasa penyelesaian tugas akademik, IT, desain, percetakan, dan custom merchandise terpercaya. Cepat, Rapi, dan Aman.</p>
                 <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-slate-300">
                     <span class="bg-white/10 px-3 py-1 rounded-full">QRIS</span>
                     <span class="bg-white/10 px-3 py-1 rounded-full">Transfer Bank</span>
@@ -596,8 +614,8 @@
                 </div>
             </div>
             <div>
-                <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
-                <ul class="space-y-2 text-sm">
+                <h4 class="text-white font-bold mb-3 sm:mb-4 text-sm">Tautan Cepat</h4>
+                <ul class="space-y-2 text-xs sm:text-sm">
                     <li><a href="#beranda" class="hover:text-teal transition">Beranda</a></li>
                     <li><a href="#paket-pkl" class="hover:text-teal transition">Paket Laporan PKL</a></li>
                     <li><a href="#daftar-layanan" class="hover:text-teal transition">Daftar Layanan</a></li>
@@ -608,15 +626,15 @@
                 </ul>
             </div>
             <div>
-                <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
-                <ul class="space-y-3 text-sm">
-                    <li class="flex items-start gap-3"><i class="fa-brands fa-whatsapp text-teal mt-1"></i> <span>0851-4396-7392 (Admin)</span></li>
-                    <li class="flex items-start gap-3"><i class="fa-brands fa-instagram text-teal mt-1"></i> <a href="https://instagram.com/ketik_solusi" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">@ketik_solusi</a></li>
-                    <li class="flex items-start gap-3"><i class="fa-solid fa-clock text-orange mt-1"></i> <span>09.00 - 23.30 WITA</span></li>
+                <h4 class="text-white font-bold mb-3 sm:mb-4 text-sm">Hubungi Kami</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                    <li class="flex items-start gap-2.5"><i class="fa-brands fa-whatsapp text-teal mt-1"></i> <span>0851-4396-7392 (Admin)</span></li>
+                    <li class="flex items-start gap-2.5"><i class="fa-brands fa-instagram text-teal mt-1"></i> <a href="https://instagram.com/ketik_solusi" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">@ketik_solusi</a></li>
+                    <li class="flex items-start gap-2.5"><i class="fa-solid fa-clock text-orange mt-1"></i> <span>09.00 - 23.30 WITA</span></li>
                 </ul>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto px-4 mt-12 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
             &copy; 2026 Ketik Solusi. All Rights Reserved.
         </div>
     </footer>
@@ -693,8 +711,8 @@
             document.querySelectorAll(".svc-filter-btn").forEach(btn => {
                 const active = btn.dataset.cat === cat;
                 btn.className = active
-                    ? "svc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy text-white transition"
-                    : "svc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition";
+                    ? "svc-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-navy text-white transition shrink-0"
+                    : "svc-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-navy border border-slate-200 hover:border-teal transition shrink-0";
             });
             filterServicesList();
         }
@@ -792,7 +810,7 @@
 
                 if (inputId !== '') {
                     saveRecentOrderId(inputId);
-                    trackResult.innerHTML = `<p class="text-center text-teal font-bold text-sm"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Mencari data ke database...</p>`;
+                    trackResult.innerHTML = `<p class="text-center text-teal font-bold text-xs sm:text-sm"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Mencari data ke database...</p>`;
                     trackResult.classList.remove('hidden');
 
                     try {
@@ -807,11 +825,11 @@
                                 if (statusRaw.includes("|")) {
                                     const parts = statusRaw.split("|").map(s => s.trim());
                                     badgesHtml = `
-                                        <span class="${getBadgeColor(parts[0])} px-3 py-1 rounded-full text-xs font-bold">${parts[0]}</span>
-                                        <span class="${getBadgeColor(parts[1])} px-3 py-1 rounded-full text-xs font-bold"><i class="fa-solid fa-wallet mr-1 text-[10px]"></i>${parts[1]}</span>
+                                        <span class="${getBadgeColor(parts[0])} px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold">${parts[0]}</span>
+                                        <span class="${getBadgeColor(parts[1])} px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold"><i class="fa-solid fa-wallet mr-1 text-[10px]"></i>${parts[1]}</span>
                                     `;
                                 } else {
-                                    badgesHtml = `<span class="${getBadgeColor(statusRaw)} px-3 py-1 rounded-full text-xs font-bold">${statusRaw}</span>`;
+                                    badgesHtml = `<span class="${getBadgeColor(statusRaw)} px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold">${statusRaw}</span>`;
                                 }
 
                                 foundData = {
@@ -828,22 +846,22 @@
                             trackResult.innerHTML = `
                                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                     <div class="flex items-center gap-2">
-                                        <h4 class="font-bold text-navy text-sm">Pesanan: <span class="text-orange font-mono">${inputId}</span></h4>
+                                        <h4 class="font-bold text-navy text-xs sm:text-sm">Pesanan: <span class="text-orange font-mono">${inputId}</span></h4>
                                         <button type="button" onclick="copyCodeValue('${inputId}')" class="text-xs text-slate-400 hover:text-teal" title="Salin ID"><i class="fa-regular fa-copy"></i></button>
                                     </div>
                                     <div class="flex flex-wrap items-center gap-1.5">${foundData.badgesHtml}</div>
                                 </div>
-                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                    <p class="text-sm font-bold text-navy mb-1"><i class="fa-solid fa-box-open text-teal mr-2"></i> ${foundData.layanan}</p>
-                                    <p class="text-xs text-slate-500 mb-2.5"><i class="fa-regular fa-clock text-slate-400 mr-1.5"></i> Deadline / Update: ${foundData.tanggal}</p>
+                                <div class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200">
+                                    <p class="text-xs sm:text-sm font-bold text-navy mb-1"><i class="fa-solid fa-box-open text-teal mr-1.5"></i> ${foundData.layanan}</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-500 mb-2"><i class="fa-regular fa-clock text-slate-400 mr-1.5"></i> Deadline / Update: ${foundData.tanggal}</p>
                                     <p class="text-xs sm:text-sm text-slate-700 italic border-l-2 border-orange pl-3">" ${foundData.keterangan} "</p>
                                 </div>
                             `;
                         } else {
                             trackResult.innerHTML = `
                                 <div class="bg-red-50 p-4 rounded-xl border border-red-200 text-center">
-                                    <i class="fa-solid fa-circle-exclamation text-red-500 text-2xl mb-1.5"></i>
-                                    <p class="font-bold text-red-600 text-base">ID Pesanan Tidak Ditemukan</p>
+                                    <i class="fa-solid fa-circle-exclamation text-red-500 text-xl sm:text-2xl mb-1.5"></i>
+                                    <p class="font-bold text-red-600 text-sm sm:text-base">ID Pesanan Tidak Ditemukan</p>
                                     <p class="text-xs text-red-500 mt-1">Kode <b>${inputId}</b> belum tercatat. Periksa kembali penulisan ID atau hubungi admin.</p>
                                 </div>
                             `;
@@ -907,7 +925,7 @@
             if (dotsEl) dotsEl.innerHTML = "";
             if (!container) return;
 
-            container.className = "bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center";
+            container.className = "bg-white border border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 text-center";
             container.innerHTML = `
                 <p class="text-sm font-bold text-navy mb-1">Belum ada testimoni yang masuk</p>
                 <p class="text-xs text-slate-500 mb-4">Ulasan akan muncul di sini setelah pelanggan mengisi form testimoni.</p>
@@ -1114,7 +1132,7 @@
                     if (!nameVal || !phoneVal || !codeInput) {
                         resultBox.innerHTML = `
                             <div class="bg-red-50 p-4 rounded-xl border border-red-200 text-center">
-                                <i class="fa-solid fa-circle-exclamation text-red-500 text-2xl mb-1.5"></i>
+                                <i class="fa-solid fa-circle-exclamation text-red-500 text-xl sm:text-2xl mb-1.5"></i>
                                 <p class="font-bold text-red-600 text-sm">Data Belum Lengkap</p>
                                 <p class="text-xs text-red-500 mt-1">Mohon isi Nama, No WhatsApp, dan Kode Redeem dengan benar.</p>
                             </div>
@@ -1159,8 +1177,8 @@
 
                             resultBox.innerHTML = `
                                 <div class="bg-green-50 p-4 rounded-xl border border-green-200 text-center space-y-2">
-                                    <i class="fa-solid fa-circle-check text-green-500 text-2xl"></i>
-                                    <p class="font-bold text-green-700 text-base">Klaim Kupon Berhasil!</p>
+                                    <i class="fa-solid fa-circle-check text-green-500 text-xl sm:text-2xl"></i>
+                                    <p class="font-bold text-green-700 text-sm sm:text-base">Klaim Kupon Berhasil!</p>
                                     <p class="text-xs text-green-700">Halo <b>${namaSafe}</b> (${waSafe}), kode <b>${escapeHtml(codeInput)}</b> aktif.</p>
                                     ${tokenUnikText}
                                     <div class="pt-2">
@@ -1179,7 +1197,7 @@
                             this.disabled = false;
                             resultBox.innerHTML = `
                                 <div class="bg-red-50 p-4 rounded-xl border border-red-200 text-center">
-                                    <i class="fa-solid fa-circle-xmark text-red-500 text-2xl mb-1.5"></i>
+                                    <i class="fa-solid fa-circle-xmark text-red-500 text-xl sm:text-2xl mb-1.5"></i>
                                     <p class="font-bold text-red-600 text-sm">Klaim Gagal</p>
                                     <p class="text-xs text-red-500 mt-1">${escapeHtml(result.message || "Kode tidak valid atau kuota habis.")}</p>
                                 </div>
