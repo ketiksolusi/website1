@@ -117,6 +117,9 @@
             color: rgba(30, 58, 95, 0.68);
             line-height: 1.2;
         }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-slate-50 font-sans flex flex-col md:flex-row h-screen overflow-hidden text-slate-800">
@@ -174,7 +177,7 @@
             <button onclick="toggleMobileSidebar()" class="md:hidden text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
-        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto no-scrollbar">
             <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 mt-1">Menu Utama</p>
             <button onclick="switchTab('ringkasan')" id="navRingkasan" class="w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm">
                 <i class="fa-solid fa-chart-pie w-5 text-center"></i> Ringkasan & Log
@@ -193,6 +196,9 @@
             </button>
             <button onclick="switchTab('templateChat')" id="navTemplateChat" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
                 <i class="fa-brands fa-whatsapp w-5 text-center"></i> Template Chat WA
+            </button>
+            <button onclick="switchTab('keuangan')" id="navKeuangan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> Laporan Keuangan
             </button>
 
             <div class="pt-4 mt-4 border-t border-white/10">
@@ -269,6 +275,131 @@
                         <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-base md:text-lg shrink-0">
                             <i class="fa-solid fa-money-bill-wave"></i>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 8: LAPORAN KEUANGAN -->
+            <div id="viewKeuangan" class="space-y-6 hidden">
+                <!-- Header Laporan Keuangan (gaya kartu seperti halaman lain) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/70 p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 class="font-extrabold text-base md:text-lg text-navy flex items-center gap-2">
+                            <i class="fa-solid fa-wallet text-teal"></i> Laporan Keuangan
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Pemasukan dari tugas Lunas, Selesai, atau Final, serta pengeluaran dan tarik uang.</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-start md:self-auto">
+                        <button type="button" onclick="shiftFinanceMonth(-1)" class="w-9 h-9 rounded-xl bg-slate-100 text-navy hover:bg-navy hover:text-white flex items-center justify-center transition" title="Bulan sebelumnya">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <span id="finMonthLabel" class="min-w-[150px] text-center text-sm font-extrabold text-navy">-</span>
+                        <button type="button" onclick="shiftFinanceMonth(1)" class="w-9 h-9 rounded-xl bg-slate-100 text-navy hover:bg-navy hover:text-white flex items-center justify-center transition" title="Bulan berikutnya">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                        <button type="button" onclick="jumpFinanceToCurrentMonth()" class="ml-1 bg-teal/10 text-teal hover:bg-teal hover:text-white font-bold text-xs px-3.5 py-2 rounded-xl transition">Bulan Ini</button>
+                    </div>
+                </div>
+
+                <!-- Ringkasan -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="relative overflow-hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 hover:shadow-md transition">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-400 to-emerald-600"></div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] md:text-[11px] text-slate-500 font-bold uppercase tracking-wider">Total Pemasukan</p>
+                                <h3 id="finTotalMasuk" class="text-xl md:text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 hover:shadow-md transition">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-400 to-red-600"></div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] md:text-[11px] text-slate-500 font-bold uppercase tracking-wider">Total Pengeluaran</p>
+                                <h3 id="finTotalKeluar" class="text-xl md:text-2xl font-extrabold text-red-600 mt-1">Rp 0</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-lg"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70 hover:shadow-md transition">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy to-teal"></div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] md:text-[11px] text-slate-500 font-bold uppercase tracking-wider">Saldo Bersih</p>
+                                <h3 id="finSaldoBersih" class="text-xl md:text-2xl font-extrabold text-navy mt-1">Rp 0</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-navy/5 text-navy flex items-center justify-center text-lg"><i class="fa-solid fa-wallet"></i></div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                                <div id="finBarKeluar" class="h-full rounded-full bg-gradient-to-r from-orange to-red-500 transition-all duration-500" style="width:0%"></div>
+                            </div>
+                            <p id="finRasio" class="text-[11px] text-slate-500 mt-1.5">Belum ada transaksi bulan ini</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <!-- Kalender -->
+                    <div class="xl:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200/70 p-5 md:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+                            <h3 class="font-extrabold text-navy text-sm flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-teal/10 text-teal flex items-center justify-center"><i class="fa-solid fa-calendar-days text-xs"></i></span>
+                                Kalender Transaksi
+                            </h3>
+                            <div class="flex items-center gap-4 text-[11px] font-semibold text-slate-500">
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pemasukan</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span> Pengeluaran</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">
+                            <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div class="text-red-400">Min</div>
+                        </div>
+                        <div id="finCalendarGrid" class="grid grid-cols-7 gap-2"></div>
+                    </div>
+
+                    <!-- Transaksi harian -->
+                    <div class="bg-gradient-to-b from-white to-slate-50/70 rounded-2xl shadow-sm border border-slate-200/70 p-5 md:p-6 flex flex-col">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-slate-400">Tanggal Terpilih</p>
+                        <h3 id="finSelectedDateTitle" class="text-sm font-extrabold text-navy mt-1">-</h3>
+                        <button type="button" onclick="openModal('modalPengeluaran')" class="mt-4 w-full bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-bold text-xs py-2.5 rounded-xl transition shadow-md shadow-red-500/20 inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-minus"></i> Catat Pengeluaran
+                        </button>
+                        <div id="finDailyTxList" class="space-y-2.5 mt-4 max-h-[380px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- Riwayat -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/70 overflow-hidden">
+                    <div class="p-5 md:p-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-navy/5 text-navy flex items-center justify-center"><i class="fa-solid fa-clock-rotate-left text-xs"></i></span>
+                            <div>
+                                <h3 class="font-extrabold text-navy text-sm">Riwayat Transaksi Bulan Ini</h3>
+                                <p id="finHistoryCount" class="text-[11px] text-slate-400 mt-0.5">0 transaksi</p>
+                            </div>
+                        </div>
+                        <select id="finHistoryFilter" onchange="renderFinanceHistory()" class="py-2 px-3 text-xs font-bold text-slate-700 border border-slate-200 rounded-xl bg-slate-50 outline-none cursor-pointer focus:border-teal">
+                            <option value="ALL">Semua Jenis</option>
+                            <option value="IN">Pemasukan</option>
+                            <option value="OUT">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left min-w-[700px]">
+                            <thead class="bg-slate-50/80 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-100">
+                                <tr>
+                                    <th class="px-5 py-3.5">Tanggal</th>
+                                    <th class="px-5 py-3.5">Jenis</th>
+                                    <th class="px-5 py-3.5">Keterangan</th>
+                                    <th class="px-5 py-3.5 text-right">Nominal</th>
+                                    <th class="px-5 py-3.5 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="finHistoryBody" class="text-xs md:text-sm text-slate-700 divide-y divide-slate-100"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -369,15 +500,47 @@
                                     <th class="px-4 py-3.5">Biaya</th>
                                     <th class="px-4 py-3.5">Pengerjaan & Bayar</th>
                                     <th class="px-4 py-3.5 text-center">WA</th>
+                                    <th class="px-4 py-3.5 text-center">Final</th>
                                     <th class="px-4 py-3.5 text-center">Aksi / Struk</th>
                                 </tr>
                             </thead>
                             <tbody id="tablePesananBody" class="text-xs md:text-sm text-slate-700 divide-y divide-slate-100">
-                                <tr><td colspan="8" class="p-6 text-center text-slate-400">Memuat data tugas...</td></tr>
+                                <tr><td colspan="9" class="p-6 text-center text-slate-400">Memuat data tugas...</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
+            <!-- ARSIP TUGAS FINAL (terpisah dari tugas aktif) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-emerald-200/70 overflow-hidden">
+                <div class="p-5 md:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100">
+                    <div>
+                        <h2 class="font-extrabold text-base md:text-lg text-emerald-700 flex items-center gap-2">
+                            <i class="fa-solid fa-flag-checkered"></i> Arsip Tugas Final
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Tugas yang sudah benar-benar selesai. Tidak lagi muncul di Template Chat WA.</p>
+                    </div>
+                    <span id="badgeJumlahFinal" class="bg-emerald-100 text-emerald-700 text-[11px] font-bold px-3 py-1 rounded-full">0 Final</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left min-w-[900px]">
+                        <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-100">
+                            <tr>
+                                <th class="px-4 py-3.5">ID Trx</th>
+                                <th class="px-4 py-3.5">Nama Klien</th>
+                                <th class="px-4 py-3.5">Jenis Layanan</th>
+                                <th class="px-4 py-3.5">Deadline</th>
+                                <th class="px-4 py-3.5">Biaya</th>
+                                <th class="px-4 py-3.5">Status</th>
+                                <th class="px-4 py-3.5 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablePesananFinalBody" class="text-xs md:text-sm text-slate-700 divide-y divide-slate-100">
+                            <tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada tugas yang ditandai Final.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             </div>
 
             <!-- VIEW 3: KELOLA PRODUK & MERCHANDISE -->
@@ -557,6 +720,7 @@
                                 <option value="proses">Proses Pengerjaan &amp; Konfirmasi</option>
                                 <option value="penagihan">Penagihan Bayar di Akhir &amp; Hasil</option>
                                 <option value="revisi_testi">Revisi, Testimoni &amp; Promo</option>
+                                <option value="custom">Template Buatan Saya</option>
                             </select>
                         </div>
                     </div>
@@ -585,6 +749,14 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Template Chat</label>
                         <div id="tcTemplateBtnGroup" class="flex flex-wrap gap-2"></div>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button type="button" onclick="openModal('modalCustomTemplate')" class="bg-teal/10 text-teal hover:bg-teal hover:text-white font-bold text-xs px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Buat Template Sendiri
+                            </button>
+                            <button type="button" id="btnDeleteCustomTpl" onclick="deleteActiveCustomTemplate()" class="hidden bg-red-50 hover:bg-red-600 hover:text-white text-red-600 font-bold text-xs px-3.5 py-2 rounded-xl transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash-can"></i> Hapus Template Ini
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Input Tambahan Sesuai Template -->
@@ -1062,6 +1234,75 @@
                     Tutup
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL BUAT TEMPLATE SENDIRI -->
+    <div id="modalCustomTemplate" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border-t-4 border-teal relative my-8 animate-fadeIn">
+            <button type="button" onclick="closeModal('modalCustomTemplate')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-extrabold text-navy mb-1">Buat Template Chat Sendiri</h3>
+            <p class="text-xs text-slate-500 mb-4">Tulis pesan sendiri. Gunakan kode berikut agar otomatis terisi: <span class="font-mono text-[11px] text-navy">{nama}</span> <span class="font-mono text-[11px] text-navy">{id}</span> <span class="font-mono text-[11px] text-navy">{layanan}</span> <span class="font-mono text-[11px] text-navy">{biaya}</span> <span class="font-mono text-[11px] text-navy">{deadline}</span> <span class="font-mono text-[11px] text-navy">{catatan}</span> <span class="font-mono text-[11px] text-navy">{batas_bayar}</span></p>
+            <form id="formCustomTemplate" class="space-y-4 text-left">
+                <div>
+                    <label for="customTplLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Template</label>
+                    <input type="text" id="customTplLabel" placeholder="Cth: Pengingat Deadline H-1" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold outline-none focus:border-teal focus:bg-white" required>
+                </div>
+                <div>
+                    <label for="customTplGroup" class="block text-xs font-bold text-slate-700 mb-1.5">Masuk Kelompok</label>
+                    <select id="customTplGroup" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold text-slate-700 outline-none focus:border-teal">
+                        <option value="proses">Proses Pengerjaan &amp; Konfirmasi</option>
+                        <option value="penagihan">Penagihan Bayar di Akhir &amp; Hasil</option>
+                        <option value="revisi_testi">Revisi, Testimoni &amp; Promo</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="customTplBody" class="block text-xs font-bold text-slate-700 mb-1.5">Isi Pesan</label>
+                    <textarea id="customTplBody" rows="7" placeholder="Halo Kak {nama}, pesanan {layanan} (ID: {id}) ..." class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 outline-none focus:border-teal focus:bg-white" required></textarea>
+                </div>
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <input type="checkbox" id="customTplShowBatas" class="rounded border-slate-300 text-teal focus:ring-teal"> Tampilkan kolom batas bayar
+                </label>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('modalCustomTemplate')" class="px-5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-3 rounded-xl text-sm transition">Batal</button>
+                    <button type="submit" class="flex-1 bg-teal hover:bg-teal-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-teal/20">Simpan Template</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CATAT PENGELUARAN / TARIK UANG -->
+    <div id="modalPengeluaran" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-t-4 border-red-500 relative my-8 animate-fadeIn">
+            <button type="button" onclick="closeModal('modalPengeluaran')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-extrabold text-navy mb-4">Catat Pengeluaran / Tarik Uang</h3>
+            <form id="formPengeluaran" class="space-y-4 text-left">
+                <div>
+                    <label for="expTanggal" class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal</label>
+                    <input type="date" id="expTanggal" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold outline-none focus:border-teal focus:bg-white" required>
+                </div>
+                <div>
+                    <label for="expKategori" class="block text-xs font-bold text-slate-700 mb-1.5">Kategori</label>
+                    <select id="expKategori" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold text-slate-700 outline-none focus:border-teal">
+                        <option value="Tarik Uang">Tarik Uang</option>
+                        <option value="Biaya Operasional">Biaya Operasional</option>
+                        <option value="Langganan / Alat">Langganan / Alat</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="expNominal" class="block text-xs font-bold text-slate-700 mb-1.5">Nominal (Rp)</label>
+                    <input type="number" id="expNominal" min="1" placeholder="Cth: 150000" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold outline-none focus:border-teal focus:bg-white" required>
+                </div>
+                <div>
+                    <label for="expKet" class="block text-xs font-bold text-slate-700 mb-1.5">Keterangan</label>
+                    <input type="text" id="expKet" placeholder="Cth: Tarik saldo ke rekening BCA" class="w-full border border-slate-200 p-3 rounded-xl text-sm bg-slate-50 font-semibold outline-none focus:border-teal focus:bg-white" required>
+                </div>
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('modalPengeluaran')" class="px-5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-3 rounded-xl text-sm transition">Batal</button>
+                    <button type="submit" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-md shadow-red-500/20">Simpan</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1664,14 +1905,14 @@
         }
 
         function switchTab(tab) {
-            ['viewRingkasan', 'viewPesanan', 'viewProduk', 'viewKupon', 'viewTestimoni', 'viewPengaturan', 'viewTemplateChat'].forEach(id => {
+            ['viewRingkasan', 'viewPesanan', 'viewProduk', 'viewKupon', 'viewTestimoni', 'viewPengaturan', 'viewTemplateChat', 'viewKeuangan'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
 
             const inactiveClass = "w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium";
             const activeClass = "w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm";
 
-            ['navRingkasan', 'navPesanan', 'navProduk', 'navKupon', 'navTestimoni', 'navPengaturan', 'navTemplateChat'].forEach(id => {
+            ['navRingkasan', 'navPesanan', 'navProduk', 'navKupon', 'navTestimoni', 'navPengaturan', 'navTemplateChat', 'navKeuangan'].forEach(id => {
                 document.getElementById(id).className = inactiveClass;
             });
 
@@ -1702,6 +1943,12 @@
                 document.getElementById('navTestimoni').className = activeClass;
                 document.getElementById('pageTitle').innerText = "Kelola Testimoni Pelanggan";
                 loadTestimoniData();
+            } else if (tab === 'keuangan') {
+                document.getElementById('viewKeuangan').classList.remove('hidden');
+                document.getElementById('navKeuangan').className = activeClass;
+                document.getElementById('pageTitle').innerText = "Laporan Keuangan";
+                renderFinanceView();
+                loadPesananData();
             } else if (tab === 'pengaturan') {
                 document.getElementById('viewPengaturan').classList.remove('hidden');
                 document.getElementById('navPengaturan').className = activeClass;
@@ -1926,29 +2173,61 @@
                 const data = await res.json();
                 pesananCache = data;
                 populateTcOrderSelect();
+                renderFinanceView();
                 document.getElementById('statPesanan').innerText = data.length;
-                let belumSelesaiCount = 0, html = "";
 
-                if(data.length === 0) {
-                    html = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada pesanan tugas terdaftar.</td></tr>`;
+                let belumSelesaiCount = 0;
+                let activeHtml = "";
+                let finalHtml = "";
+                let finalCount = 0;
+
+                if (data.length === 0) {
+                    activeHtml = `<tr><td colspan="9" class="p-6 text-center text-slate-400">Belum ada pesanan tugas terdaftar.</td></tr>`;
                 } else {
                     data.forEach(row => {
                         const st = parseOrderStatus(row.status, row.status_pembayaran);
                         const kerjaCat = getKerjaCategory(st.kerja);
                         const bayarCat = getBayarCategory(st.bayar);
-                        if (kerjaCat !== 'SELESAI') belumSelesaiCount++;
-
-                        let waClean = String(row.whatsapp || "").replace(/^0/, '');
-                        let textWa = buildWaTugas(row);
-                        let linkWa = `https://wa.me/62${waClean}?text=${encodeURIComponent(textWa)}`;
+                        const isFinal = isOrderFinal(row);
                         const safeId = String(row.id_trx || "").replace(/'/g, "\\'");
-
                         const hasBukti = row.bukti_bayar || localStorage.getItem("bukti_bayar_" + row.id_trx);
                         const buktiBtn = hasBukti
                             ? `<button onclick="lihatBuktiBayar('${safeId}')" title="Lihat Bukti Pembayaran" class="bg-emerald-100 hover:bg-emerald-600 hover:text-white text-emerald-700 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-receipt text-xs"></i></button>`
                             : ``;
 
-                        html += `<tr data-kerja-cat="${kerjaCat}" data-bayar-cat="${bayarCat}" class="hover:bg-slate-50/80 transition">
+                        if (isFinal) {
+                            finalCount++;
+                            finalHtml += `<tr class="hover:bg-emerald-50/40 transition bg-white">
+                                <td class="px-4 py-3.5 font-bold text-navy whitespace-nowrap">${row.id_trx}</td>
+                                <td class="px-4 py-3.5 font-medium">${row.nama}</td>
+                                <td class="px-4 py-3.5">${row.layanan}</td>
+                                <td class="px-4 py-3.5 text-xs text-slate-500 whitespace-nowrap">${formatTanggalPendek(row.tanggal)}</td>
+                                <td class="px-4 py-3.5 font-bold text-emerald-600 whitespace-nowrap">Rp ${Number(row.biaya || 0).toLocaleString('id-ID')}</td>
+                                <td class="px-4 py-3.5">
+                                    <span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-[10px] font-extrabold inline-flex items-center gap-1">
+                                        <i class="fa-solid fa-lock text-[9px]"></i> FINAL • ${st.bayar}
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3.5 text-center">
+                                    <div class="inline-flex items-center gap-1">
+                                        <button onclick="openInvoiceModal('${safeId}')" title="Cetak / Download Struk" class="bg-teal/15 hover:bg-teal hover:text-white text-teal w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-file-invoice text-xs"></i></button>
+                                        ${buktiBtn}
+                                        <button onclick="unmarkOrderAsFinal('${safeId}')" title="Kembalikan ke Tugas Aktif" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700 px-2.5 py-1 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
+                                            <i class="fa-solid fa-rotate-left text-[10px]"></i> Aktifkan
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>`;
+                            return;
+                        }
+
+                        if (kerjaCat !== 'SELESAI') belumSelesaiCount++;
+
+                        let waClean = String(row.whatsapp || "").replace(/^0/, '');
+                        let textWa = buildWaTugas(row);
+                        let linkWa = `https://wa.me/62${waClean}?text=${encodeURIComponent(textWa)}`;
+
+                        activeHtml += `<tr data-kerja-cat="${kerjaCat}" data-bayar-cat="${bayarCat}" class="hover:bg-slate-50/80 transition">
                             <td class="px-4 py-4 font-bold text-navy whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1">
                                     <span>${row.id_trx}</span>
@@ -1967,6 +2246,11 @@
                             </td>
                             <td class="px-4 py-4 text-center"><a href="${linkWa}" target="_blank" class="bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 transition"><i class="fa-brands fa-whatsapp"></i></a></td>
                             <td class="px-4 py-4 text-center">
+                                <button onclick="markOrderAsFinal('${safeId}')" title="Tandai FINAL (tugas benar-benar selesai)" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1">
+                                    <i class="fa-solid fa-flag-checkered"></i> Final
+                                </button>
+                            </td>
+                            <td class="px-4 py-4 text-center">
                                 <div class="inline-flex items-center gap-1">
                                     <button onclick="openInvoiceModal('${safeId}')" title="Cetak / Download Struk" class="bg-teal/15 hover:bg-teal hover:text-white text-teal w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-file-invoice text-xs"></i></button>
                                     ${buktiBtn}
@@ -1976,12 +2260,21 @@
                             </td>
                         </tr>`;
                     });
+
+                    if (activeHtml === "") {
+                        activeHtml = `<tr><td colspan="9" class="p-6 text-center text-slate-400">Semua tugas sudah ditandai Final. Lihat Arsip Tugas Final di bawah.</td></tr>`;
+                    }
                 }
+
                 document.getElementById('statBelumSelesai').innerText = belumSelesaiCount;
+                document.getElementById('badgeJumlahFinal').innerText = finalCount + " Final";
+                document.getElementById('tablePesananBody').innerHTML = activeHtml;
+                document.getElementById('tablePesananFinalBody').innerHTML = finalCount > 0
+                    ? finalHtml
+                    : `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada tugas yang ditandai Final.</td></tr>`;
                 populateMonthFilter();
-                document.getElementById('tablePesananBody').innerHTML = html;
                 applyPesananFilters();
-            } catch (err) { console.error("Gagal memuat pesanan"); }
+            } catch (err) { console.error("Gagal memuat pesanan", err); }
         }
 
         async function loadProdukData() {
@@ -2364,7 +2657,7 @@
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Update pesanan *${o.layanan}* (ID: *${o.id}*):
 ${extra.pengerjaan || "Proses pengerjaan sedang berjalan dan terus kami kebut agar hasilnya rapi."}
 
@@ -2379,7 +2672,7 @@ Cek progres kapan saja di: https://ketiksolusi.github.io/website1/`
                 showKekuranganData: false,
                 showBatasBayar: true,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Pesanan *${o.layanan}* (ID: *${o.id}*) sudah selesai dan siap diproses pelunasannya 🎉
 
 • *Total Tagihan:* *${o.biaya}*
@@ -2398,7 +2691,7 @@ Kirim bukti pembayarannya di sini ya Kak agar hasil final langsung dikirim  `
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Untuk memantau progres pesanan *${o.layanan}* secara berkala, Kakak bisa buka halaman pelacakan kami:
 https://ketiksolusi.github.io/website1/
 
@@ -2413,7 +2706,7 @@ Terima kasih sudah mempercayakan tugasnya ke *Ketik Solusi*  `
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Pesanan *${o.layanan}* (ID: *${o.id}*) telah terkonfirmasi dan tercatat di sistem kami.
 • *Biaya:* *${o.biaya}*
 • *Deadline:* *${o.deadline}*
@@ -2429,7 +2722,7 @@ https://ketiksolusi.github.io/website1/`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Berikut kami kirimkan hasil akhir untuk pesanan *${o.layanan}* (ID: *${o.id}*).
 
 *Ringkasan Invoice:*
@@ -2448,7 +2741,7 @@ Mohon dicek kembali ya Kak. Jika ada revisi sesuai paket atau ingin memberi ulas
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Follow-up untuk pesanan *${o.layanan}* (ID: *${o.id}*).
 ${extra.pengerjaan || "Silakan kirimkan poin revisi secara berurutan agar segera kami perbaiki sesuai ketentuan paket."}
 
@@ -2464,7 +2757,7 @@ Kabari admin jika ada catatan tambahan ya Kak  `
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Pesanan Kakak di *Ketik Solusi* sudah resmi kami terima dan masuk antrean pengerjaan:
 
 • *ID Pesanan:* *${o.id}*
@@ -2483,7 +2776,7 @@ https://ketiksolusi.github.io/website1/`
                 showKekuranganData: true,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*)  
+`Halo Kak *${o.nama}* (ID: *${o.id}*)
 Agar pengerjaan *${o.layanan}* berjalan lancar tanpa hambatan, kami membutuhkan kelengkapan berikut:
 • *Data / File / Format:* ${extra.kekuranganData || "[Tuliskan file, pedoman format, atau materi pendukung]"}
 
@@ -2497,8 +2790,8 @@ Mohon kirimkan melalui chat ini ya Kak agar bisa langsung kami proses sebelum *$
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}*  
-Mohon maaf jika balasan admin sedang slow respon karena sedang menyelesaikan antrean tugas  
+`Halo Kak *${o.nama}*
+Mohon maaf jika balasan admin sedang slow respon karena sedang menyelesaikan antrean tugas
 
 Kakak tetap bisa memantau progres *${o.layanan}* secara berkala melalui website kami:
 https://ketiksolusi.github.io/website1/
@@ -2513,7 +2806,7 @@ Gunakan *ID Pesanan:* *${o.id}* pada kolom pelacakan pesanan ya Kak.`
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*)  
+`Halo Kak *${o.nama}* (ID: *${o.id}*)
 Kami menginformasikan bahwa pengerjaan *${o.layanan}* mengalami penyesuaian estimasi waktu.
 
 *Keterangan / Estimasi Terbaru:* ${extra.pengerjaan || "[Isi alasan penyesuaian & estimasi waktu selesai terbaru]"}
@@ -2528,7 +2821,7 @@ Kami tetap mengutamakan kualitas dan kerapian hasil. Terima kasih atas pengertia
                 showKekuranganData: false,
                 showBatasBayar: true,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Pengerjaan *${o.layanan}* (ID: *${o.id}*) sudah rampung 🎉
 
 Sesuai sistem *Bayar di Akhir*, berikut rincian tagihannya:
@@ -2545,7 +2838,7 @@ Silakan bayar via *QRIS Ketik Solusi* (gambar terlampir / https://ketiksolusi.gi
                 showKekuranganData: false,
                 showBatasBayar: true,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*)  
+`Halo Kak *${o.nama}* (ID: *${o.id}*)
 Sekadar mengingatkan bahwa batas waktu pelunasan *${o.layanan}* sebesar *${o.biaya}* jatuh pada *${extra.batasBayar || o.deadline}*.
 
 Apabila Kakak sudah melakukan pembayaran via QRIS/transfer, mohon kirimkan bukti pembayarannya di chat ini ya Kak. Terima kasih banyak  `
@@ -2558,7 +2851,7 @@ Apabila Kakak sudah melakukan pembayaran via QRIS/transfer, mohon kirimkan bukti
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}*  
+`Halo Kak *${o.nama}*
 Pembayaran sebesar *${o.biaya}* untuk pesanan *${o.id}* (*${o.layanan}*) sudah kami terima dengan baik ✅
 
 Berikut kami kirimkan hasil akhirnya [atau informasi pengambilan/pengiriman hasil cetak & jilid]. Silakan diperiksa kembali ya Kak. Terima kasih  `
@@ -2571,7 +2864,7 @@ Berikut kami kirimkan hasil akhirnya [atau informasi pengambilan/pengiriman hasi
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o, extra) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*)  
+`Halo Kak *${o.nama}* (ID: *${o.id}*)
 Permintaan revisi untuk *${o.layanan}* sudah kami catat. Silakan kirimkan daftar poin revisi secara berurutan agar segera kami kerjakan.
 
 *Estimasi Pengerjaan Revisi:* ${extra.pengerjaan || "[Isi estimasi waktu sesuai paket]"}
@@ -2585,7 +2878,7 @@ Terima kasih ya Kak  `
                 showKekuranganData: false,
                 showBatasBayar: false,
                 build: (o) =>
-`Halo Kak *${o.nama}* (ID: *${o.id}*)  
+`Halo Kak *${o.nama}* (ID: *${o.id}*)
 Terima kasih sudah menggunakan layanan *${o.layanan}* di *Ketik Solusi*! Jika berkenan, silakan isi ulasan singkat melalui form berikut:
 
 https://forms.gle/aQMwk23n1vJfgx3m6
@@ -2630,29 +2923,6 @@ Sukses selalu Kak! ✨`
             return (pesananCache || []).find(p => String(p.id_trx || p.id || "").trim() === String(id || "").trim()) || null;
         }
 
-        function populateTcOrderSelect() {
-            const sel = document.getElementById("tcOrderSelect");
-            if (!sel) return;
-            const prev = sel.value;
-            const orders = Array.isArray(pesananCache) ? pesananCache : [];
-
-            sel.innerHTML = `<option value="">-- Pilih ID Pesanan (${orders.length} data) --</option>` +
-                orders.map(o => {
-                    const id = String(o.id_trx || o.id || "").trim();
-                    if (!id) return "";
-                    const nama = String(o.nama || o.nama_klien || "Pelanggan").trim();
-                    const layanan = String(o.layanan || "-").trim();
-                    return `<option value="${id}">${id} — ${nama} (${layanan})</option>`;
-                }).join("");
-
-            if (prev && tcFindOrderById(prev)) {
-                sel.value = prev;
-            } else if (orders.length > 0 && orders[0].id_trx) {
-                sel.value = String(orders[0].id_trx).trim();
-            }
-            onSelectOrderChat(sel.value);
-        }
-
         function onSelectOrderChat(orderId) {
             const found = tcFindOrderById(orderId);
             const waInput = document.getElementById("tcWaAuto");
@@ -2677,40 +2947,6 @@ Sukses selalu Kak! ✨`
             if (layEl) layEl.textContent = String(found.layanan || "-").trim();
             if (biayaEl) biayaEl.textContent = tcFormatRupiah(found.biaya);
             if (dlEl) dlEl.textContent = found.tanggal ? formatTanggalPendek(found.tanggal) : "-";
-
-            renderChatPreview();
-        }
-
-        function renderTemplateButtons() {
-            const wrap = document.getElementById("tcTemplateBtnGroup");
-            const filterEl = document.getElementById("tcFilterKategori");
-            if (!wrap) return;
-
-            const filterVal = filterEl ? filterEl.value : "all";
-            const list = filterVal === "all"
-                ? TC_TEMPLATES
-                : TC_TEMPLATES.filter(t => t.group === filterVal);
-
-            if (!list.some(t => t.id === tcActiveTemplateId) && list.length > 0) {
-                tcActiveTemplateId = list[0].id;
-            }
-
-            wrap.innerHTML = list.map(t => {
-                const active = t.id === tcActiveTemplateId;
-                const cls = active
-                    ? "bg-navy text-white border-navy"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
-                return `<button type="button" data-tpl="${t.id}" onclick="selectChatTemplate('${t.id}')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${cls}">${t.label}</button>`;
-            }).join("");
-
-            const pField = document.getElementById("tcFieldPengerjaan");
-            const kField = document.getElementById("tcFieldKekuranganData");
-            const bField = document.getElementById("tcFieldBatasBayar");
-            const activeTpl = list.find(t => t.id === tcActiveTemplateId) || TC_TEMPLATES[0];
-
-            if (pField) pField.classList.toggle("hidden", !activeTpl.showPengerjaan);
-            if (kField) kField.classList.toggle("hidden", !activeTpl.showKekuranganData);
-            if (bField) bField.classList.toggle("hidden", !activeTpl.showBatasBayar);
 
             renderChatPreview();
         }
@@ -2744,25 +2980,6 @@ Sukses selalu Kak! ✨`
                 deadline: found.tanggal ? formatTanggalPendek(found.tanggal) : "-",
                 waClean: tcNormalizeWa(found.whatsapp || found.no_wa || found.wa)
             };
-        }
-
-        function renderChatPreview() {
-            const tpl = TC_TEMPLATES.find(t => t.id === tcActiveTemplateId) || TC_TEMPLATES[0];
-            const order = tcGetSelectedOrder();
-            const extra = {
-                pengerjaan: (document.getElementById("tcInputPengerjaan")?.value || "").trim(),
-                kekuranganData: (document.getElementById("tcInputKekuranganData")?.value || "").trim(),
-                batasBayar: (document.getElementById("tcInputBatasBayar")?.value || "").trim()
-            };
-
-            const labelEl = document.getElementById("tcActiveTemplateLabel");
-            if (labelEl) labelEl.textContent = tpl.label;
-
-            const previewEl = document.getElementById("tcPreviewText");
-            const msg = tpl.build(order, extra);
-            if (previewEl) previewEl.value = msg;
-
-            updateChatWaHref();
         }
 
         function updateChatWaHref() {
@@ -2856,6 +3073,565 @@ Sukses selalu Kak! ✨`
             if (!ta) return;
             copyText(ta.value, "Pesan template");
         }
+        /* ===================== FITUR FINAL TUGAS ===================== */
+        const FINAL_STORAGE_KEY = "ketik_solusi_final_orders_v1";
+        const CUSTOM_TPL_STORAGE_KEY = "ketik_solusi_custom_templates_v1";
+        const EXPENSES_STORAGE_KEY = "ketik_solusi_finance_expenses_v1";
+
+        let finalOrderIds = new Set(JSON.parse(localStorage.getItem(FINAL_STORAGE_KEY) || "[]"));
+        let customTemplates = JSON.parse(localStorage.getItem(CUSTOM_TPL_STORAGE_KEY) || "[]");
+        let financeExpenses = JSON.parse(localStorage.getItem(EXPENSES_STORAGE_KEY) || "[]");
+
+        const nowFin = new Date();
+        let finYear = nowFin.getFullYear();
+        let finMonth = nowFin.getMonth();
+        let finSelectedDay = nowFin.getDate();
+
+        function saveFinalOrders() {
+            localStorage.setItem(FINAL_STORAGE_KEY, JSON.stringify(Array.from(finalOrderIds)));
+        }
+
+        function saveCustomTemplates() {
+            localStorage.setItem(CUSTOM_TPL_STORAGE_KEY, JSON.stringify(customTemplates));
+        }
+
+        function saveExpenses() {
+            localStorage.setItem(EXPENSES_STORAGE_KEY, JSON.stringify(financeExpenses));
+        }
+
+        function isOrderFinal(row) {
+            if (!row) return false;
+            const id = String(row.id_trx || "").trim();
+            if (finalOrderIds.has(id)) return true;
+            const combined = `${row.status || ""} ${row.keterangan || ""}`.toLowerCase();
+            return combined.includes("final");
+        }
+
+        function markOrderAsFinal(idTrx) {
+            const cleanId = String(idTrx || "").trim();
+            if (!cleanId) return;
+            if (!confirm(`Tandai tugas ${cleanId} sebagai FINAL? Tugas akan pindah ke Arsip Tugas Final dan tidak muncul lagi di Template Chat WA.`)) return;
+            finalOrderIds.add(cleanId);
+            saveFinalOrders();
+            showToast(`Tugas ${cleanId} ditandai FINAL & dipindahkan ke arsip.`);
+            loadPesananData();
+            populateTcOrderSelect();
+        }
+
+        function unmarkOrderAsFinal(idTrx) {
+            const cleanId = String(idTrx || "").trim();
+            if (!cleanId) return;
+            finalOrderIds.delete(cleanId);
+            saveFinalOrders();
+            showToast(`Tugas ${cleanId} dikembalikan ke daftar tugas aktif.`);
+            loadPesananData();
+            populateTcOrderSelect();
+        }
+
+        /* ===================== TEMPLATE CHAT ===================== */
+        TC_TEMPLATES.push(
+            {
+                id: "pesanan_diterima",
+                group: "proses",
+                label: "Konfirmasi Pesanan Diterima",
+                showPengerjaan: false,
+                showKekuranganData: false,
+                showBatasBayar: false,
+                build: (o) =>
+`Halo Kak *${o.nama}* 🙏
+
+Pesanan *${o.layanan}* (ID: *${o.id}*) sudah kami terima dan masuk antrean pengerjaan.
+
+Biaya: *${o.biaya}*
+Estimasi/deadline: *${o.deadline}*
+
+Jika ada tambahan data atau catatan khusus, langsung balas chat ini ya Kak. Terima kasih!`
+            },
+            {
+                id: "pengingat_h1",
+                group: "proses",
+                label: "Pengingat Deadline Besok (H-1)",
+                showPengerjaan: true,
+                showKekuranganData: false,
+                showBatasBayar: false,
+                build: (o, extra) =>
+`Halo Kak *${o.nama}*, pengingat ya: pesanan *${o.layanan}* (ID: *${o.id}*) akan jatuh tempo besok.
+
+Deadline: *${o.deadline}*
+${extra.pengerjaan ? "Progres terakhir: " + extra.pengerjaan + "\n" : ""}
+Mohon konfirmasi jika ada yang perlu disesuaikan. Terima kasih Kak!`
+            },
+            {
+                id: "maaf_terlambat",
+                group: "proses",
+                label: "Maaf Deadline Mundur",
+                showPengerjaan: true,
+                showKekuranganData: false,
+                showBatasBayar: false,
+                build: (o, extra) =>
+`Halo Kak *${o.nama}*, mohon maaf atas keterlambatan pengerjaan pesanan *${o.layanan}* (ID: *${o.id}*).
+
+Estimasi baru: *${extra.pengerjaan || "akan kami kabari"}*
+
+Terima kasih atas kesabaran Kak 🙏`
+            },
+            {
+                id: "konfirmasi_dp",
+                group: "penagihan",
+                label: "Konfirmasi DP Diterima",
+                showPengerjaan: false,
+                showKekuranganData: false,
+                showBatasBayar: true,
+                build: (o, extra) =>
+`Halo Kak *${o.nama}*, pembayaran DP untuk pesanan *${o.layanan}* (ID: *${o.id}*) sudah kami terima ✅
+
+Total biaya: *${o.biaya}*
+Deadline: *${o.deadline}*
+
+Sisa pembayaran bisa dilunasi sebelum *${extra.batasBayar || "-"}*. Terima kasih Kak!`
+            },
+            {
+                id: "konfirmasi_lunas",
+                group: "penagihan",
+                label: "Konfirmasi Pelunasan",
+                showPengerjaan: false,
+                showKekuranganData: false,
+                showBatasBayar: false,
+                build: (o) =>
+`Halo Kak *${o.nama}*, pelunasan untuk pesanan *${o.layanan}* (ID: *${o.id}*) sudah kami terima ✅
+
+Total: *${o.biaya}* (LUNAS)
+
+Hasil akan kami kirim sesuai deadline *${o.deadline}*. Terima kasih sudah mempercayakan tugasmu ke Ketik Solusi!`
+            },
+            {
+                id: "hasil_final",
+                group: "revisi_testi",
+                label: "Hasil Final Dikirim",
+                showPengerjaan: true,
+                showKekuranganData: false,
+                showBatasBayar: false,
+                build: (o, extra) =>
+`Halo Kak *${o.nama}* 🎉
+
+Tugas *${o.layanan}* (ID: *${o.id}*) sudah selesai dan dinyatakan FINAL. Silakan cek kembali hasilnya.
+${extra.pengerjaan ? "\nCatatan: " + extra.pengerjaan + "\n" : ""}
+Jika ada yang perlu dirapikan, kabari kami ya. Terima kasih sudah memakai Ketik Solusi!`
+            }
+        );
+
+        function fillPlaceholders(body, map) {
+            return body.replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
+        }
+
+        function getAllTemplates() {
+            const custom = customTemplates.map(t => ({
+                id: t.id,
+                group: t.group,
+                label: t.label,
+                custom: true,
+                showPengerjaan: t.body.includes("{catatan}"),
+                showKekuranganData: false,
+                showBatasBayar: !!t.showBatas || t.body.includes("{batas_bayar}"),
+                build: (o, extra) => fillPlaceholders(t.body, {
+                    nama: o.nama,
+                    id: o.id,
+                    layanan: o.layanan,
+                    biaya: o.biaya,
+                    deadline: o.deadline,
+                    catatan: extra.pengerjaan || "-",
+                    batas_bayar: extra.batasBayar || "-"
+                })
+            }));
+            return [...TC_TEMPLATES, ...custom];
+        }
+
+        function renderTemplateButtons() {
+            const wrap = document.getElementById("tcTemplateBtnGroup");
+            const filterEl = document.getElementById("tcFilterKategori");
+            if (!wrap) return;
+
+            const filterVal = filterEl ? filterEl.value : "all";
+            const all = getAllTemplates();
+            const list = filterVal === "all"
+                ? all
+                : filterVal === "custom"
+                    ? all.filter(t => t.custom)
+                    : all.filter(t => t.group === filterVal);
+
+            if (!list.some(t => t.id === tcActiveTemplateId) && list.length > 0) {
+                tcActiveTemplateId = list[0].id;
+            }
+
+            wrap.innerHTML = list.map(t => {
+                const active = t.id === tcActiveTemplateId;
+                const cls = active
+                    ? "bg-navy text-white border-navy"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+                return `<button type="button" data-tpl="${t.id}" onclick="selectChatTemplate('${t.id}')" class="tc-tpl-btn px-3.5 py-2 rounded-xl text-xs font-bold border transition ${cls}">${t.label}</button>`;
+            }).join("");
+
+            const pField = document.getElementById("tcFieldPengerjaan");
+            const kField = document.getElementById("tcFieldKekuranganData");
+            const bField = document.getElementById("tcFieldBatasBayar");
+            const activeTpl = list.find(t => t.id === tcActiveTemplateId) || all[0];
+
+            if (pField) pField.classList.toggle("hidden", !activeTpl.showPengerjaan);
+            if (kField) kField.classList.toggle("hidden", !activeTpl.showKekuranganData);
+            if (bField) bField.classList.toggle("hidden", !activeTpl.showBatasBayar);
+
+            const delBtn = document.getElementById("btnDeleteCustomTpl");
+            if (delBtn) delBtn.classList.toggle("hidden", !activeTpl.custom);
+
+            renderChatPreview();
+        }
+
+        function renderChatPreview() {
+            const all = getAllTemplates();
+            const tpl = all.find(t => t.id === tcActiveTemplateId) || all[0];
+            const order = tcGetSelectedOrder();
+            const extra = {
+                pengerjaan: (document.getElementById("tcInputPengerjaan")?.value || "").trim(),
+                kekuranganData: (document.getElementById("tcInputKekuranganData")?.value || "").trim(),
+                batasBayar: (document.getElementById("tcInputBatasBayar")?.value || "").trim()
+            };
+
+            const labelEl = document.getElementById("tcActiveTemplateLabel");
+            if (labelEl) labelEl.textContent = tpl.label;
+
+            const previewEl = document.getElementById("tcPreviewText");
+            if (previewEl) previewEl.value = tpl.build(order, extra);
+
+            updateChatWaHref();
+        }
+
+        function populateTcOrderSelect() {
+            const sel = document.getElementById("tcOrderSelect");
+            if (!sel) return;
+            const prev = sel.value;
+            // Tugas yang sudah FINAL tidak ditampilkan di Template Chat WA
+            const orders = (Array.isArray(pesananCache) ? pesananCache : []).filter(o => !isOrderFinal(o));
+
+            sel.innerHTML = `<option value="">-- Pilih ID Pesanan (${orders.length} aktif) --</option>` +
+                orders.map(o => {
+                    const id = String(o.id_trx || o.id || "").trim();
+                    if (!id) return "";
+                    const nama = String(o.nama || o.nama_klien || "Pelanggan").trim();
+                    const layanan = String(o.layanan || "-").trim();
+                    return `<option value="${id}">${id} — ${nama} (${layanan})</option>`;
+                }).join("");
+
+            if (prev && orders.some(o => String(o.id_trx || "").trim() === prev)) {
+                sel.value = prev;
+            } else if (orders.length > 0 && orders[0].id_trx) {
+                sel.value = String(orders[0].id_trx).trim();
+            } else {
+                sel.value = "";
+            }
+            onSelectOrderChat(sel.value);
+        }
+
+        document.getElementById('formCustomTemplate').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const label = document.getElementById('customTplLabel').value.trim();
+            const group = document.getElementById('customTplGroup').value;
+            const body = document.getElementById('customTplBody').value;
+            const showBatas = document.getElementById('customTplShowBatas').checked;
+            if (!label || !body.trim()) { showToast("Nama dan isi template wajib diisi."); return; }
+
+            const id = "custom_" + Date.now();
+            customTemplates.push({ id, label, group, body, showBatas });
+            saveCustomTemplates();
+
+            tcActiveTemplateId = id;
+            e.target.reset();
+            closeModal('modalCustomTemplate');
+            document.getElementById('tcFilterKategori').value = "all";
+            renderTemplateButtons();
+            showToast(`Template "${label}" disimpan!`);
+        });
+
+        function deleteActiveCustomTemplate() {
+            const tpl = customTemplates.find(t => t.id === tcActiveTemplateId);
+            if (!tpl) return;
+            if (!confirm(`Hapus template "${tpl.label}"?`)) return;
+            customTemplates = customTemplates.filter(t => t.id !== tpl.id);
+            saveCustomTemplates();
+            tcActiveTemplateId = TC_TEMPLATES[0].id;
+            renderTemplateButtons();
+            showToast("Template dihapus.");
+        }
+
+        /* ===================== LAPORAN KEUANGAN ===================== */
+        function pad2(n) { return String(n).padStart(2, '0'); }
+
+        function ymdFromDate(d) {
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        }
+
+        function ymdFromAny(val) {
+            if (!val) return "";
+            const d = new Date(val);
+            if (isNaN(d.getTime())) return "";
+            return ymdFromDate(d);
+        }
+
+        function fmtRp(n) {
+            return Number(n || 0).toLocaleString('id-ID');
+        }
+
+        function fmtShort(n) {
+            if (n >= 1000000) return (n / 1000000).toFixed(1).replace('.0', '') + 'jt';
+            if (n >= 1000) return Math.round(n / 1000) + 'rb';
+            return String(n);
+        }
+
+        // Pemasukan = tugas Lunas / Selesai / Final (sama dengan kartu Pendapatan)
+        // Pengeluaran = catatan pengeluaran / tarik uang
+        function getFinanceEntries() {
+            const entries = [];
+            (pesananCache || []).forEach(row => {
+                const st = parseOrderStatus(row.status, row.status_pembayaran);
+                const isIncome = getBayarCategory(st.bayar) === 'LUNAS' || getKerjaCategory(st.kerja) === 'SELESAI' || isOrderFinal(row);
+                const tgl = ymdFromAny(row.tanggal);
+                if (!isIncome || !tgl) return;
+                entries.push({
+                    type: 'IN',
+                    tanggal: tgl,
+                    ket: `${row.id_trx} - ${row.nama} (${row.layanan})`,
+                    sub: 'Pemasukan pesanan',
+                    nominal: Number(row.biaya || 0),
+                    ref: row.id_trx
+                });
+            });
+            financeExpenses.forEach(x => {
+                entries.push({
+                    type: 'OUT',
+                    tanggal: x.tanggal,
+                    ket: x.ket || '-',
+                    sub: x.kategori || 'Pengeluaran',
+                    nominal: Number(x.nominal || 0),
+                    ref: x.id
+                });
+            });
+            return entries;
+        }
+
+        function shiftFinanceMonth(delta) {
+            const d = new Date(finYear, finMonth + delta, 1);
+            finYear = d.getFullYear();
+            finMonth = d.getMonth();
+            const maxDay = new Date(finYear, finMonth + 1, 0).getDate();
+            finSelectedDay = Math.min(finSelectedDay, maxDay);
+            renderFinanceView();
+        }
+
+        function jumpFinanceToCurrentMonth() {
+            const n = new Date();
+            finYear = n.getFullYear();
+            finMonth = n.getMonth();
+            finSelectedDay = n.getDate();
+            renderFinanceView();
+        }
+
+        function selectFinanceDay(day) {
+            finSelectedDay = day;
+            renderFinanceView();
+        }
+
+        function finEsc(v) {
+            return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function renderFinanceView() {
+            const labelEl = document.getElementById('finMonthLabel');
+            if (!labelEl) return;
+
+            labelEl.innerText = new Date(finYear, finMonth, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+
+            const ym = `${finYear}-${pad2(finMonth + 1)}`;
+            const entries = getFinanceEntries();
+            const monthEntries = entries.filter(e => e.tanggal.startsWith(ym));
+            const masuk = monthEntries.filter(e => e.type === 'IN').reduce((s, e) => s + e.nominal, 0);
+            const keluar = monthEntries.filter(e => e.type === 'OUT').reduce((s, e) => s + e.nominal, 0);
+            const saldo = masuk - keluar;
+
+            document.getElementById('finTotalMasuk').innerText = "Rp " + fmtRp(masuk);
+            document.getElementById('finTotalKeluar').innerText = "Rp " + fmtRp(keluar);
+            const saldoEl = document.getElementById('finSaldoBersih');
+            saldoEl.innerText = (saldo < 0 ? "-Rp " : "Rp ") + fmtRp(Math.abs(saldo));
+            saldoEl.className = `text-xl md:text-2xl font-extrabold mt-1 ${saldo < 0 ? 'text-red-600' : 'text-navy'}`;
+
+            const pct = masuk > 0 ? Math.round(keluar / masuk * 100) : (keluar > 0 ? 100 : 0);
+            document.getElementById('finBarKeluar').style.width = Math.min(100, pct) + '%';
+            document.getElementById('finRasio').innerText = masuk > 0
+                ? `${pct}% dari pemasukan sudah dikeluarkan`
+                : (keluar > 0 ? "Belum ada pemasukan bulan ini" : "Belum ada transaksi bulan ini");
+
+            renderFinCalendar(entries, ym);
+            renderFinDaily(entries);
+            renderFinanceHistory();
+        }
+
+        function renderFinCalendar(entries, ym) {
+            const grid = document.getElementById('finCalendarGrid');
+            if (!grid) return;
+            const daysInMonth = new Date(finYear, finMonth + 1, 0).getDate();
+            const offset = (new Date(finYear, finMonth, 1).getDay() + 6) % 7; // Senin = kolom pertama
+            const todayStr = ymdFromDate(new Date());
+
+            let html = "";
+            for (let i = 0; i < offset; i++) html += `<div class="min-h-[78px]"></div>`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const key = `${ym}-${pad2(day)}`;
+                const dayEntries = entries.filter(e => e.tanggal === key);
+                const masuk = dayEntries.filter(e => e.type === 'IN').reduce((s, e) => s + e.nominal, 0);
+                const keluar = dayEntries.filter(e => e.type === 'OUT').reduce((s, e) => s + e.nominal, 0);
+                const isSelected = day === finSelectedDay;
+                const isToday = key === todayStr;
+                const hasData = masuk > 0 || keluar > 0;
+
+                const cls = isSelected
+                    ? "border-navy bg-gradient-to-br from-navy to-[#244a78] text-white shadow-lg shadow-navy/25"
+                    : hasData
+                        ? "border-slate-200 bg-white hover:border-teal hover:shadow-md"
+                        : "border-slate-100 bg-slate-50/60 hover:bg-white hover:border-teal";
+
+                const numCls = isToday && !isSelected
+                    ? "bg-teal text-white"
+                    : isSelected ? "bg-white/20 text-white" : "text-navy";
+
+                html += `<button type="button" onclick="selectFinanceDay(${day})" class="rounded-2xl border p-2 min-h-[78px] text-left flex flex-col gap-1 transition ${cls}">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold ${numCls}">${day}</span>
+                    ${masuk ? `<span class="inline-flex items-center gap-1 text-[9px] font-bold leading-none ${isSelected ? 'text-emerald-200' : 'text-emerald-600'}"><i class="fa-solid fa-arrow-down text-[7px]"></i>${fmtShort(masuk)}</span>` : ``}
+                    ${keluar ? `<span class="inline-flex items-center gap-1 text-[9px] font-bold leading-none ${isSelected ? 'text-red-200' : 'text-red-500'}"><i class="fa-solid fa-arrow-up text-[7px]"></i>${fmtShort(keluar)}</span>` : ``}
+                </button>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderFinDaily(entries) {
+            const titleEl = document.getElementById('finSelectedDateTitle');
+            const listEl = document.getElementById('finDailyTxList');
+            if (!titleEl || !listEl) return;
+
+            const d = new Date(finYear, finMonth, finSelectedDay);
+            titleEl.innerText = d.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+
+            const key = ymdFromDate(d);
+            const dayEntries = entries.filter(e => e.tanggal === key).sort((a, b) => a.type.localeCompare(b.type));
+
+            if (dayEntries.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-10">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-regular fa-calendar-xmark"></i></div>
+                    <p class="text-xs text-slate-400">Tidak ada transaksi pada tanggal ini.</p>
+                </div>`;
+                return;
+            }
+
+            listEl.innerHTML = dayEntries.map(e => {
+                const isIn = e.type === 'IN';
+                return `<div class="p-3.5 rounded-2xl border border-slate-100 bg-white hover:shadow-md transition flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${isIn ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-500'}">
+                        <i class="fa-solid ${isIn ? 'fa-arrow-down' : 'fa-arrow-up'} text-xs"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-navy truncate">${finEsc(e.ket)}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${finEsc(e.sub)}</p>
+                    </div>
+                    <span class="text-xs font-extrabold whitespace-nowrap ${isIn ? 'text-emerald-600' : 'text-red-600'}">${isIn ? '+' : '-'}Rp ${fmtRp(e.nominal)}</span>
+                </div>`;
+            }).join("");
+        }
+
+        function renderFinanceHistory() {
+            const body = document.getElementById('finHistoryBody');
+            if (!body) return;
+            const filter = document.getElementById('finHistoryFilter')?.value || 'ALL';
+            const ym = `${finYear}-${pad2(finMonth + 1)}`;
+
+            const rows = getFinanceEntries()
+                .filter(e => e.tanggal.startsWith(ym) && (filter === 'ALL' || e.type === filter))
+                .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+
+            const cntEl = document.getElementById('finHistoryCount');
+            if (cntEl) cntEl.innerText = rows.length + " transaksi";
+
+            if (rows.length === 0) {
+                body.innerHTML = `<tr><td colspan="5" class="p-10 text-center">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-solid fa-receipt"></i></div>
+                    <p class="text-xs text-slate-400">Belum ada riwayat pada bulan ini.</p>
+                </td></tr>`;
+                return;
+            }
+
+            body.innerHTML = rows.map(e => {
+                const isIn = e.type === 'IN';
+                const tglFmt = new Date(e.tanggal + "T00:00:00").toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                const jenis = isIn
+                    ? `<span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-1 rounded-full text-[10px] font-bold"><i class="fa-solid fa-arrow-down text-[8px]"></i> Pemasukan</span>`
+                    : `<span class="inline-flex items-center gap-1.5 bg-red-50 text-red-600 border border-red-100 px-2.5 py-1 rounded-full text-[10px] font-bold"><i class="fa-solid fa-arrow-up text-[8px]"></i> Pengeluaran</span>`;
+                const aksi = isIn
+                    ? `<span class="text-slate-300 text-xs">-</span>`
+                    : `<button onclick="deleteExpense('${finEsc(e.ref)}')" title="Hapus catatan" class="bg-red-50 hover:bg-red-600 hover:text-white text-red-500 w-8 h-8 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>`;
+
+                return `<tr class="hover:bg-slate-50/80 transition">
+                    <td class="px-5 py-3.5 text-xs whitespace-nowrap text-slate-500">${tglFmt}</td>
+                    <td class="px-5 py-3.5">${jenis}</td>
+                    <td class="px-5 py-3.5">
+                        <p class="font-semibold text-navy">${finEsc(e.ket)}</p>
+                        <p class="text-[11px] text-slate-500">${finEsc(e.sub)}</p>
+                    </td>
+                    <td class="px-5 py-3.5 text-right font-extrabold whitespace-nowrap ${isIn ? 'text-emerald-600' : 'text-red-600'}">${isIn ? '+' : '-'}Rp ${fmtRp(e.nominal)}</td>
+                    <td class="px-5 py-3.5 text-center">${aksi}</td>
+                </tr>`;
+            }).join("");
+        }
+
+        document.getElementById('formPengeluaran').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const tanggal = document.getElementById('expTanggal').value;
+            const nominal = Number(document.getElementById('expNominal').value || 0);
+            const ket = document.getElementById('expKet').value.trim();
+            if (!tanggal || nominal <= 0 || !ket) { showToast("Isi keterangan, nominal, dan tanggal dengan benar."); return; }
+
+            financeExpenses.push({
+                id: "EXP-" + Date.now(),
+                tanggal,
+                kategori: document.getElementById('expKategori').value,
+                ket,
+                nominal
+            });
+            saveExpenses();
+
+            const d = new Date(tanggal + "T00:00:00");
+            finYear = d.getFullYear();
+            finMonth = d.getMonth();
+            finSelectedDay = d.getDate();
+
+            e.target.reset();
+            document.getElementById('expTanggal').value = ymdFromDate(new Date());
+            closeModal('modalPengeluaran');
+            renderFinanceView();
+            showToast("Pengeluaran tersimpan.");
+        });
+
+        function deleteExpense(id) {
+            if (!confirm("Hapus catatan pengeluaran ini?")) return;
+            financeExpenses = financeExpenses.filter(x => x.id !== id);
+            saveExpenses();
+            renderFinanceView();
+            showToast("Catatan pengeluaran dihapus.");
+        }
+
+        // Tanggal default pengeluaran memakai tanggal lokal, bukan UTC
+        document.addEventListener("DOMContentLoaded", function() {
+            const el = document.getElementById('expTanggal');
+            if (el) el.value = ymdFromDate(new Date());
+        });
+        /* ===================== AKHIR FITUR ===================== */
+
     </script>
 </body>
 </html>
