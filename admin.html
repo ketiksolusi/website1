@@ -637,25 +637,26 @@
                     <div class="p-5 md:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100">
                         <div>
                             <h2 class="font-extrabold text-base md:text-lg text-navy">Kelola Testimoni Pelanggan</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Testimoni yang ditambahkan di sini otomatis tampil di halaman utama website.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Ulasan baru masuk sebagai <b>PENDING</b>. Klik <b>Publish</b> agar tampil di web publik.</p>
                         </div>
                         <button onclick="openModal('modalTestimoni')" class="w-full sm:w-auto bg-teal hover:bg-teal-600 text-white font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-teal/20 text-xs sm:text-sm flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-plus"></i> Tambah Testimoni
                         </button>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left min-w-[650px]">
+                        <table class="w-full text-left min-w-[760px]">
                             <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-100">
                                 <tr>
                                     <th class="px-5 py-3.5">Nama Klien</th>
                                     <th class="px-5 py-3.5">Waktu</th>
                                     <th class="px-5 py-3.5">Rating</th>
                                     <th class="px-5 py-3.5">Pesan Testimoni &amp; Saran</th>
-                                    <th class="px-5 py-3.5 text-center">Hapus</th>
+                                    <th class="px-5 py-3.5">Status</th>
+                                    <th class="px-5 py-3.5 text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tableTestimoniBody" class="text-xs md:text-sm text-slate-700 divide-y divide-slate-100">
-                                <tr><td colspan="5" class="p-6 text-center text-slate-400">Memuat data testimoni...</td></tr>
+                                <tr><td colspan="6" class="p-6 text-center text-slate-400">Memuat data testimoni...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -2545,6 +2546,29 @@
             } catch (err) { console.error("Gagal kupon"); }
         }
 
+        async function toggleStatusTestimoniAdmin(id, currentStatus) {
+            const nextStatus = String(currentStatus || "PENDING").toUpperCase() === "PUBLISH" ? "PENDING" : "PUBLISH";
+            showToast(`Mengubah status testimoni menjadi ${nextStatus}...`);
+            try {
+                await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "update_status_testimoni",
+                        id: id,
+                        status: nextStatus
+                    })
+                });
+                setTimeout(() => {
+                    loadTestimoniData();
+                    showToast(`Status testimoni diubah ke ${nextStatus}.`);
+                }, 800);
+            } catch (e) {
+                showToast("Gagal mengubah status testimoni.");
+            }
+        }
+
         async function loadTestimoniData() {
             const tbody = document.getElementById("tableTestimoniBody");
             try {
@@ -2552,10 +2576,19 @@
                 const data = await res.json();
                 let html = "";
                 if (!data || data.length === 0) {
-                    html = `<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada testimoni. Klik "Tambah Testimoni" untuk memulai.</td></tr>`;
+                    html = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada testimoni. Klik "Tambah Testimoni" untuk memulai.</td></tr>`;
                 } else {
                     data.forEach(t => {
                         const safeId = String(t.id || "").replace(/'/g, "\\'");
+                        const statusVal = String(t.status || "PENDING").toUpperCase();
+                        const isPublished = statusVal === "PUBLISH";
+                        const safeStatus = statusVal.replace(/'/g, "\\'");
+                        const statusBadge = isPublished
+                            ? `<span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-[11px] font-bold">PUBLISH</span>`
+                            : `<span class="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-[11px] font-bold">PENDING</span>`;
+                        const toggleBtn = isPublished
+                            ? `<button onclick="toggleStatusTestimoniAdmin('${safeId}', '${safeStatus}')" title="Ubah ke PENDING (sembunyikan dari publik)" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-eye-slash"></i> Pending</button>`
+                            : `<button onclick="toggleStatusTestimoniAdmin('${safeId}', '${safeStatus}')" title="Publish ke halaman publik" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-globe"></i> Publish</button>`;
                         const stars = '<i class="fa-solid fa-star text-yellow-400"></i>'.repeat(Math.min(5, Math.max(1, Number(t.rating || 5))));
                         const saranHtml = t.saran
                             ? `<div class="text-[11px] text-teal bg-teal/5 border border-teal/15 rounded-lg px-2.5 py-1.5 mt-1.5 not-italic"><b>Saran:</b> ${t.saran}</div>`
@@ -2565,15 +2598,19 @@
                             <td class="px-5 py-4 text-xs text-slate-500 whitespace-nowrap">${t.waktu || "-"}</td>
                             <td class="px-5 py-4 text-xs whitespace-nowrap">${stars}</td>
                             <td class="px-5 py-4 text-xs text-slate-600 max-w-md">"${t.pesan}"${saranHtml}</td>
-                            <td class="px-5 py-4 text-center">
-                                <button onclick="askDelete('testimoni', '${safeId}')" title="Hapus Testimoni" class="bg-red-50 hover:bg-red-600 hover:text-white text-red-500 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                            <td class="px-5 py-4 whitespace-nowrap">${statusBadge}</td>
+                            <td class="px-5 py-4 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1.5">
+                                    ${toggleBtn}
+                                    <button onclick="askDelete('testimoni', '${safeId}')" title="Hapus Testimoni" class="bg-red-50 hover:bg-red-600 hover:text-white text-red-500 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                                </div>
                             </td>
                         </tr>`;
                     });
                 }
                 tbody.innerHTML = html;
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-red-500">Gagal memuat testimoni.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-red-500">Gagal memuat testimoni.</td></tr>`;
             }
         }
 
@@ -2651,7 +2688,8 @@
                     nama: document.getElementById("tNama").value.trim(),
                     layanan: document.getElementById("tLayanan").value.trim(),
                     rating: document.getElementById("tRating").value,
-                    pesan: document.getElementById("tPesan").value.trim()
+                    pesan: document.getElementById("tPesan").value.trim(),
+                    status: "PUBLISH"
                 })
             });
             let json = await res.json();
