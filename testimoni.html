@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimoni Pelanggan - Ketik Solusi</title>
+
+  <!-- Logo Tab Browser (Favicon) & Ikon Ketik Solusi -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./image/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./image/logo.png">
+  <link rel="shortcut icon" type="image/png" href="./image/logo.png">
+  <link rel="apple-touch-icon" href="./image/logo.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1E3A5F">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .bg-navy { background-color: #1E3A5F; }
+    .text-navy { color: #1E3A5F; }
+    .bg-teal { background-color: #14B8A6; }
+    .hover\:bg-teal-dark:hover { background-color: #0D9488; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+    <!-- Header Berlogo & Warna Ketik Solusi -->
+    <div class="bg-gradient-to-r from-[#1E3A5F] to-[#152a45] p-6 sm:p-8 text-white flex items-center gap-4">
+      <img src="./image/logo.png" alt="Logo Ketik Solusi" class="w-14 h-14 rounded-2xl bg-white p-1.5 object-contain shadow-md">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Ketik<span class="text-[#2DD4BF]">Solusi</span></h1>
+        <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Testimoni & Ulasan Pelanggan</p>
+      </div>
+    </div>
+
+    <div class="h-1.5 bg-gradient-to-r from-[#14B8A6] to-[#2DD4BF]"></div>
+
+    <form id="testimoniForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLScYtR0T0fGCNLIsoL4b2k41rUwSeoLwYiEkSJN1VSYEbNFAcA/formResponse"
+          method="POST"
+          target="hidden_iframe"
+          onsubmit="submitted = true;"
+          class="p-6 sm:p-8 space-y-5">
+
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+        Ulasan membantu meningkatkan layanan serta privasi nama akan disensor otomatis saat tampil di web.
+      </div>
+
+      <!-- 1. Nama Anda -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+          Nama Anda <span class="text-rose-500">*</span>
+        </label>
+        <input type="text" name="entry.87175897" required placeholder="Masukkan nama Anda..."
+               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#14B8A6] focus:ring-2 focus:ring-[#14B8A6]/20 transition">
+      </div>
+
+      <!-- 2. Rating Bintang (1 - 5) -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-2">
+          Rating Bintang <span class="text-rose-500">*</span>
+        </label>
+        <div class="grid grid-cols-5 gap-2 text-center">
+          <label class="cursor-pointer">
+            <input type="radio" name="entry.957277205" value="1" required class="peer sr-only">
+            <div class="py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 peer-checked:bg-[#1E3A5F] peer-checked:text-white peer-checked:border-[#1E3A5F] transition">
+              1 ★
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="entry.957277205" value="2" class="peer sr-only">
+            <div class="py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 peer-checked:bg-[#1E3A5F] peer-checked:text-white peer-checked:border-[#1E3A5F] transition">
+              2 ★
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="entry.957277205" value="3" class="peer sr-only">
+            <div class="py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 peer-checked:bg-[#1E3A5F] peer-checked:text-white peer-checked:border-[#1E3A5F] transition">
+              3 ★
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="entry.957277205" value="4" class="peer sr-only">
+            <div class="py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 peer-checked:bg-[#1E3A5F] peer-checked:text-white peer-checked:border-[#1E3A5F] transition">
+              4 ★
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="entry.957277205" value="5" class="peer sr-only">
+            <div class="py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 peer-checked:bg-[#1E3A5F] peer-checked:text-white peer-checked:border-[#1E3A5F] transition">
+              5 ★
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. Kata-Kata / Ulasan Anda -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+          Kata-Kata / Ulasan Anda <span class="text-rose-500">*</span>
+        </label>
+        <textarea name="entry.2055020130" rows="3" required placeholder="Tuliskan ulasan atau pengalaman Anda..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#14B8A6] focus:ring-2 focus:ring-[#14B8A6]/20 transition"></textarea>
+      </div>
+
+      <!-- 4. Saran & Masukan -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-navy mb-1.5">
+          Saran & Masukan
+        </label>
+        <textarea name="entry.317335955" rows="2" placeholder="Saran atau masukan tambahan (opsional)..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#14B8A6] focus:ring-2 focus:ring-[#14B8A6]/20 transition"></textarea>
+      </div>
+
+      <button type="submit"
+              class="w-full py-3.5 rounded-xl bg-teal hover:bg-teal-dark text-white font-bold text-sm shadow-lg shadow-[#14B8A6]/30 transition cursor-pointer">
+        Kirim Testimoni
+      </button>
+    </form>
+
+    <div id="successBox" class="hidden p-8 text-center space-y-3">
+      <div class="w-14 h-14 mx-auto rounded-full bg-[#14B8A6]/15 text-[#0D9488] flex items-center justify-center text-2xl font-bold">
+        ✓
+      </div>
+      <h2 class="text-lg font-extrabold text-navy">Testimoni Terkirim!</h2>
+      <p class="text-sm text-slate-600">Terima kasih atas ulasan dan dukungannya untuk Ketik Solusi.</p>
+      <button type="button" onclick="resetForm()"
+              class="mt-2 px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-bold hover:opacity-90 transition">
+        Kirim Lagi
+      </button>
+    </div>
+  </div>
+
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) showSuccess()"></iframe>
+
+  <script>
+    let submitted = false;
+
+    function showSuccess() {
+      document.getElementById('testimoniForm').classList.add('hidden');
+      document.getElementById('successBox').classList.remove('hidden');
+      submitted = false;
+    }
+
+    function resetForm() {
+      document.getElementById('testimoniForm').reset();
+      document.getElementById('successBox').classList.add('hidden');
+      document.getElementById('testimoniForm').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
