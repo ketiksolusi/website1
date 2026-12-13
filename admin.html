@@ -189,31 +189,32 @@
             <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 mt-1">Menu Utama</p>
             
             <button onclick="switchTab('ringkasan')" id="navRingkasan" class="w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm">
-                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Ringkasan & Log
+                <i class="fa-solid fa-chart-pie w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Ringkasan & Log</span>
             </button>
             <button onclick="switchTab('pesanan')" id="navPesanan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-laptop-code w-5 text-center"></i> Kelola Tugas
+                <i class="fa-solid fa-laptop-code w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Kelola Tugas</span>
             </button>
             <button onclick="switchTab('produk')" id="navProduk" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-box-open w-5 text-center"></i> Kelola Produk
+                <i class="fa-solid fa-box-open w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Kelola Produk</span>
             </button>
             <button onclick="switchTab('kupon')" id="navKupon" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-ticket w-5 text-center"></i> Buat Kupon
+                <i class="fa-solid fa-ticket w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Buat Kupon</span>
             </button>
             <button onclick="switchTab('testimoni')" id="navTestimoni" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-star w-5 text-center"></i> Kelola Testimoni
+                <i class="fa-solid fa-star w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Kelola Testimoni</span>
+                <span id="navBadgePendingTesti" class="hidden bg-orange text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">0</span>
             </button>
             <button onclick="switchTab('templateChat')" id="navTemplateChat" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-brands fa-whatsapp w-5 text-center"></i> Template Chat WA
+                <i class="fa-brands fa-whatsapp w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Template Chat WA</span>
             </button>
             <button onclick="switchTab('keuangan')" id="navKeuangan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-wallet w-5 text-center"></i> Laporan Keuangan
+                <i class="fa-solid fa-wallet w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Laporan Keuangan</span>
             </button>
 
             <div class="pt-4 mt-4 border-t border-white/10">
                 <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sistem</p>
                 <button onclick="switchTab('pengaturan')" id="navPengaturan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                    <i class="fa-solid fa-user-gear w-5 text-center"></i> Pengaturan Admin
+                    <i class="fa-solid fa-user-gear w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Pengaturan Admin</span>
                 </button>
             </div>
         </nav>
@@ -227,21 +228,23 @@
 
     <!-- KONTEN UTAMA -->
     <main class="flex-1 flex flex-col h-full overflow-y-auto relative w-full no-print">
-        <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-3.5 flex justify-between items-center sticky top-0 z-10">
-            <div class="flex items-center gap-3">
-                <button onclick="toggleMobileSidebar()" class="md:hidden text-navy text-xl p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-bars"></i></button>
+        <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-3 flex justify-between items-center gap-3 sticky top-0 z-10">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleMobileSidebar()" class="md:hidden text-navy text-xl p-1.5 rounded-lg hover:bg-slate-100 shrink-0"><i class="fa-solid fa-bars"></i></button>
                 <h1 id="pageTitle" class="text-base md:text-xl font-extrabold text-navy truncate">Ringkasan & Log Aktivitas</h1>
             </div>
-            <div class="flex items-center gap-3 bg-slate-50 py-1.5 px-3 rounded-full border border-slate-200/70">
-                <div class="text-right hidden sm:block">
-                    <span id="displayAdminNama" class="block text-xs font-bold text-navy leading-tight">Admin</span>
-                    <span id="displayAdminIdentitas" class="block text-[10px] text-slate-500 leading-tight">Tim Ketik Solusi</span>
+            <div class="flex flex-col items-end gap-1.5 shrink-0 ml-auto">
+                <div class="flex items-center gap-3 bg-slate-50 py-1.5 px-3 rounded-full border border-slate-200/70">
+                    <div class="text-right hidden sm:block">
+                        <span id="displayAdminNama" class="block text-xs font-bold text-navy leading-tight">Admin</span>
+                        <span id="displayAdminIdentitas" class="block text-[10px] text-slate-500 leading-tight">Tim Ketik Solusi</span>
+                    </div>
+                    <img id="displayAdminFoto" src="https://ui-avatars.com/api/?name=Admin&background=1e3a5f&color=fff&bold=true" alt="Admin" class="w-9 h-9 rounded-full object-cover border-2 border-orange shadow-sm">
                 </div>
-                <img id="displayAdminFoto" src="https://ui-avatars.com/api/?name=Admin&background=1e3a5f&color=fff&bold=true" alt="Admin" class="w-9 h-9 rounded-full object-cover border-2 border-orange shadow-sm">
-            </div>
-                <button id="btnInstallApp" type="button" onclick="installKetikSolusiApp()" style="display:none;" class="px-3 py-1.5 rounded-xl bg-teal text-white text-xs font-bold">
-                    Pasang Aplikasi
+                <button id="btnInstallApp" type="button" onclick="installKetikSolusiApp()" style="display:none;" class="px-3 py-1 rounded-full bg-teal hover:bg-teal-600 text-white text-[11px] font-bold shadow-xs transition items-center gap-1.5">
+                    <i class="fa-solid fa-download text-[10px]"></i> Pasang Aplikasi
                 </button>
+            </div>
         </header>
 
         <div class="p-4 md:p-6 space-y-6 max-w-7xl mx-auto w-full">
@@ -634,29 +637,85 @@
             <!-- VIEW 5: KELOLA TESTIMONI -->
             <div id="viewTestimoni" class="space-y-6 hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200/70 overflow-hidden">
-                    <div class="p-5 md:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100">
+                    <div class="p-5 md:p-6 flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 border-b border-slate-100">
                         <div>
-                            <h2 class="font-extrabold text-base md:text-lg text-navy">Kelola Testimoni Pelanggan</h2>
+                            <h2 class="font-extrabold text-base md:text-lg text-navy flex items-center gap-2">
+                                Kelola Testimoni Pelanggan
+                                <span id="badgePendingTesti" class="hidden bg-amber-100 text-amber-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 Pending</span>
+                            </h2>
                             <p class="text-xs text-slate-500 mt-0.5">Ulasan baru masuk sebagai <b>PENDING</b>. Klik <b>Publish</b> agar tampil di web publik.</p>
                         </div>
-                        <button onclick="openModal('modalTestimoni')" class="w-full sm:w-auto bg-teal hover:bg-teal-600 text-white font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-teal/20 text-xs sm:text-sm flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i> Tambah Testimoni
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+                            <div class="relative flex-1 min-w-[165px] sm:w-48">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
+                                <input type="text" id="searchTestimoni" oninput="renderFilteredTestimoni()" placeholder="Cari nama, pesan..." class="w-full pl-9 pr-3 py-2 text-xs font-medium text-navy placeholder:text-slate-400 border border-slate-200/90 rounded-xl bg-white shadow-2xs focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none transition">
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-filter absolute left-3 top-2.5 text-teal text-[11px] pointer-events-none"></i>
+                                <select id="filterStatusTestimoni" onchange="renderFilteredTestimoni()" class="appearance-none pl-8 pr-7 py-2 text-xs font-bold text-navy border border-slate-200/90 rounded-xl bg-white shadow-2xs hover:border-teal/60 focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none cursor-pointer transition">
+                                    <option value="ALL">Status: Semua</option>
+                                    <option value="PENDING">Pending</option>
+                                    <option value="PUBLISH">Publish</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-2.5 top-3 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-star absolute left-3 top-2.5 text-amber-400 text-[11px] pointer-events-none"></i>
+                                <select id="filterRatingTestimoni" onchange="renderFilteredTestimoni()" class="appearance-none pl-8 pr-7 py-2 text-xs font-bold text-navy border border-slate-200/90 rounded-xl bg-white shadow-2xs hover:border-teal/60 focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none cursor-pointer transition">
+                                    <option value="ALL">Rating: Semua</option>
+                                    <option value="5">5 Bintang</option>
+                                    <option value="4">4 Bintang</option>
+                                    <option value="3">3 Bintang</option>
+                                    <option value="2">2 Bintang</option>
+                                    <option value="1">1 Bintang</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-2.5 top-3 text-slate-400 text-[10px] pointer-events-none"></i>
+                            </div>
+                            <button type="button" id="btnToggleSelectTestimoni" onclick="toggleTestimoniSelectMode()" class="bg-white hover:bg-navy hover:text-white text-navy border border-slate-200/90 shadow-2xs font-bold px-3.5 py-2 rounded-xl transition text-xs inline-flex items-center gap-1.5 shrink-0">
+                                <i class="fa-regular fa-square-check text-teal"></i> Pilih
+                            </button>
+                            <button type="button" onclick="loadTestimoniData()" title="Muat Ulang" class="bg-white hover:bg-slate-100 text-navy border border-slate-200/90 shadow-2xs font-bold w-9 h-9 rounded-xl transition text-xs inline-flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-rotate text-slate-500"></i>
+                            </button>
+                            <button onclick="openModal('modalTestimoni')" class="bg-gradient-to-r from-teal to-[#239d95] hover:opacity-95 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm shadow-teal/25 text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-plus"></i> Tambah Testimoni
+                            </button>
+                        </div>
                     </div>
+
+                    <!-- Bulk Action Bar -->
+                    <div id="bulkTestimoniBar" class="hidden px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-bold text-navy"><span id="bulkTestimoniCount">0</span> testimoni dipilih</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="bulkUpdateStatusTestimoni('PUBLISH')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1">
+                                <i class="fa-solid fa-globe"></i> Publish Terpilih
+                            </button>
+                            <button type="button" onclick="bulkUpdateStatusTestimoni('PENDING')" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1">
+                                <i class="fa-solid fa-eye-slash"></i> Pending Terpilih
+                            </button>
+                            <button type="button" onclick="bulkDeleteTestimoni()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i> Hapus Terpilih
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left min-w-[760px]">
+                        <table class="w-full text-left min-w-[800px]">
                             <thead class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider font-bold border-b border-slate-100">
                                 <tr>
-                                    <th class="px-5 py-3.5">Nama Klien</th>
-                                    <th class="px-5 py-3.5">Waktu</th>
-                                    <th class="px-5 py-3.5">Rating</th>
-                                    <th class="px-5 py-3.5">Pesan Testimoni &amp; Saran</th>
-                                    <th class="px-5 py-3.5">Status</th>
-                                    <th class="px-5 py-3.5 text-center">Aksi</th>
+                                    <th id="thSelectTestimoni" class="testi-select-col hidden px-4 py-3.5 w-10 text-center">
+                                        <input type="checkbox" id="checkAllTestimoni" onchange="toggleSelectAllTestimoni(this.checked)" class="rounded border-slate-300 text-teal focus:ring-teal cursor-pointer">
+                                    </th>
+                                    <th class="px-4 py-3.5">Nama Klien</th>
+                                    <th class="px-4 py-3.5">Waktu</th>
+                                    <th class="px-4 py-3.5">Rating</th>
+                                    <th class="px-4 py-3.5">Pesan Testimoni &amp; Saran</th>
+                                    <th class="px-4 py-3.5">Status</th>
+                                    <th class="px-4 py-3.5 text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tableTestimoniBody" class="text-xs md:text-sm text-slate-700 divide-y divide-slate-100">
-                                <tr><td colspan="6" class="p-6 text-center text-slate-400">Memuat data testimoni...</td></tr>
+                                <tr><td colspan="7" class="p-6 text-center text-slate-400">Memuat data testimoni...</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1313,6 +1372,22 @@
     </div>
     <!-- SCRIPT KONTROL ADMIN & LOGIN -->
     <script>
+        let deferredPromptInstall = null;
+        window.addEventListener("beforeinstallprompt", function(e) {
+            e.preventDefault();
+            deferredPromptInstall = e;
+            const btn = document.getElementById("btnInstallApp");
+            if (btn) btn.style.display = "inline-flex";
+        });
+        async function installKetikSolusiApp() {
+            if (!deferredPromptInstall) return;
+            deferredPromptInstall.prompt();
+            await deferredPromptInstall.userChoice;
+            deferredPromptInstall = null;
+            const btn = document.getElementById("btnInstallApp");
+            if (btn) btn.style.display = "none";
+        }
+
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyTtHtmxb-ZoogjkjkItRw0vKiz4LmoE2D7ZsLyL16XAtf2GzMncBTyzK2vLUttxvZM/exec";
         const CUSTOM_TPL_STORAGE_KEY = "ketik_solusi_custom_templates_v1";
         const EXPENSES_STORAGE_KEY = "ketik_solusi_finance_expenses_v1";
@@ -2340,6 +2415,7 @@
                     });
                 }
                 document.getElementById("tableLogBody").innerHTML = html;
+                loadTestimoniData();
             } catch (err) { console.error("Gagal memuat data", err); }
         }
 
@@ -2546,71 +2622,246 @@
             } catch (err) { console.error("Gagal kupon"); }
         }
 
+        let testimoniCache = [];
+        let selectedTestimoniIds = new Set();
+        let isTestimoniSelectMode = false;
+
+        function toggleTestimoniSelectMode(forceState) {
+            isTestimoniSelectMode = typeof forceState === "boolean" ? forceState : !isTestimoniSelectMode;
+            const btn = document.getElementById("btnToggleSelectTestimoni");
+            const th = document.getElementById("thSelectTestimoni");
+
+            if (!isTestimoniSelectMode) {
+                selectedTestimoniIds.clear();
+                const chkAll = document.getElementById("checkAllTestimoni");
+                if (chkAll) chkAll.checked = false;
+            }
+
+            if (btn) {
+                if (isTestimoniSelectMode) {
+                    btn.className = "bg-navy text-white border border-navy shadow-2xs font-bold px-3.5 py-2 rounded-xl transition text-xs inline-flex items-center gap-1.5 shrink-0";
+                    btn.innerHTML = `<i class="fa-solid fa-xmark text-orange"></i> Batal Pilih`;
+                } else {
+                    btn.className = "bg-white hover:bg-navy hover:text-white text-navy border border-slate-200/90 shadow-2xs font-bold px-3.5 py-2 rounded-xl transition text-xs inline-flex items-center gap-1.5 shrink-0";
+                    btn.innerHTML = `<i class="fa-regular fa-square-check text-teal"></i> Pilih`;
+                }
+            }
+
+            if (th) th.classList.toggle("hidden", !isTestimoniSelectMode);
+            updateBulkTestimoniBar();
+            renderFilteredTestimoni();
+        }
+
+        function updatePendingTestiBadges() {
+            const pendingCount = testimoniCache.filter(t => String(t.status || "PENDING").toUpperCase() !== "PUBLISH").length;
+            const navBadge = document.getElementById("navBadgePendingTesti");
+            const headerBadge = document.getElementById("badgePendingTesti");
+            if (navBadge) {
+                navBadge.innerText = pendingCount;
+                navBadge.classList.toggle("hidden", pendingCount === 0);
+            }
+            if (headerBadge) {
+                headerBadge.innerText = `${pendingCount} Pending`;
+                headerBadge.classList.toggle("hidden", pendingCount === 0);
+            }
+        }
+
+        function updateBulkTestimoniBar() {
+            const bar = document.getElementById("bulkTestimoniBar");
+            const countEl = document.getElementById("bulkTestimoniCount");
+            if (!bar || !countEl) return;
+            countEl.innerText = selectedTestimoniIds.size;
+            bar.classList.toggle("hidden", !isTestimoniSelectMode || selectedTestimoniIds.size === 0);
+        }
+
+        function toggleSelectTestimoni(id, checked) {
+            if (checked) selectedTestimoniIds.add(id);
+            else selectedTestimoniIds.delete(id);
+            updateBulkTestimoniBar();
+        }
+
+        function toggleSelectAllTestimoni(checked) {
+            const checkboxes = document.querySelectorAll(".chk-testimoni-row");
+            checkboxes.forEach(cb => {
+                cb.checked = checked;
+                const id = cb.getAttribute("data-id");
+                if (checked && id) selectedTestimoniIds.add(id);
+                else if (id) selectedTestimoniIds.delete(id);
+            });
+            updateBulkTestimoniBar();
+        }
+
         async function toggleStatusTestimoniAdmin(id, currentStatus) {
             const nextStatus = String(currentStatus || "PENDING").toUpperCase() === "PUBLISH" ? "PENDING" : "PUBLISH";
             showToast(`Mengubah status testimoni menjadi ${nextStatus}...`);
             try {
-                await fetch(WEB_APP_URL, {
+                const res = await fetch(WEB_APP_URL, {
                     method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
                     body: JSON.stringify({
                         action: "update_status_testimoni",
                         id: id,
                         status: nextStatus
                     })
                 });
-                setTimeout(() => {
-                    loadTestimoniData();
+                const json = await res.json();
+                if (json.status === "success") {
+                    await loadTestimoniData();
                     showToast(`Status testimoni diubah ke ${nextStatus}.`);
-                }, 800);
+                } else {
+                    showToast(json.message || "Gagal mengubah status testimoni.");
+                }
             } catch (e) {
-                showToast("Gagal mengubah status testimoni.");
+                showToast("Gagal terhubung ke server.");
             }
+        }
+
+        async function bulkUpdateStatusTestimoni(targetStatus) {
+            const ids = Array.from(selectedTestimoniIds);
+            if (ids.length === 0) return;
+            showToast(`Memperbarui ${ids.length} testimoni ke ${targetStatus}...`);
+            try {
+                for (const id of ids) {
+                    await fetch(WEB_APP_URL, {
+                        method: "POST",
+                        body: JSON.stringify({
+                            action: "update_status_testimoni",
+                            id: id,
+                            status: targetStatus
+                        })
+                    });
+                }
+                selectedTestimoniIds.clear();
+                toggleTestimoniSelectMode(false);
+                await loadTestimoniData();
+                showToast(`${ids.length} testimoni diperbarui menjadi ${targetStatus}!`);
+            } catch (e) {
+                showToast("Terjadi gangguan jaringan saat pembaruan massal.");
+            }
+        }
+
+        async function bulkDeleteTestimoni() {
+            const ids = Array.from(selectedTestimoniIds);
+            if (ids.length === 0) return;
+            if (!confirm(`Yakin ingin menghapus ${ids.length} testimoni terpilih? Data yang dihapus tidak dapat dikembalikan.`)) return;
+
+            const sortedDesc = ids.sort((a, b) => {
+                const numA = parseInt(String(a).replace("ROW-", ""), 10) || 0;
+                const numB = parseInt(String(b).replace("ROW-", ""), 10) || 0;
+                return numB - numA;
+            });
+
+            showToast(`Menghapus ${sortedDesc.length} testimoni...`);
+            try {
+                for (const id of sortedDesc) {
+                    await fetch(WEB_APP_URL, {
+                        method: "POST",
+                        body: JSON.stringify({
+                            action: "hapus_testimoni",
+                            id: id
+                        })
+                    });
+                }
+                selectedTestimoniIds.clear();
+                toggleTestimoniSelectMode(false);
+                await loadTestimoniData();
+                showToast(`${sortedDesc.length} testimoni berhasil dihapus!`);
+            } catch (e) {
+                showToast("Terjadi gangguan jaringan saat penghapusan massal.");
+            }
+        }
+
+        function renderFilteredTestimoni() {
+            const tbody = document.getElementById("tableTestimoniBody");
+            if (!tbody) return;
+
+            const query = (document.getElementById("searchTestimoni")?.value || "").toLowerCase().trim();
+            const statusFilter = document.getElementById("filterStatusTestimoni")?.value || "ALL";
+            const ratingFilter = document.getElementById("filterRatingTestimoni")?.value || "ALL";
+
+            const filtered = testimoniCache.filter(t => {
+                const statusVal = String(t.status || "PENDING").toUpperCase();
+                const ratingVal = String(Number(t.rating || 5));
+                const textBlob = `${t.nama || ""} ${t.pesan || ""} ${t.saran || ""}`.toLowerCase();
+
+                const matchQuery = !query || textBlob.includes(query);
+                const matchStatus = statusFilter === "ALL" || statusVal === statusFilter;
+                const matchRating = ratingFilter === "ALL" || ratingVal === ratingFilter;
+                return matchQuery && matchStatus && matchRating;
+            });
+
+            const colSpanCount = isTestimoniSelectMode ? 7 : 6;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${colSpanCount}" class="p-6 text-center text-slate-400">Tidak ada testimoni yang cocok dengan filter saat ini.</td></tr>`;
+                const chkAll = document.getElementById("checkAllTestimoni");
+                if (chkAll) chkAll.checked = false;
+                return;
+            }
+
+            let html = "";
+            filtered.forEach(t => {
+                const safeId = String(t.id || "").replace(/'/g, "\\'");
+                const statusVal = String(t.status || "PENDING").toUpperCase();
+                const isPublished = statusVal === "PUBLISH";
+                const safeStatus = statusVal.replace(/'/g, "\\'");
+                const isChecked = selectedTestimoniIds.has(t.id) ? "checked" : "";
+
+                const statusBadge = isPublished
+                    ? `<span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-[11px] font-bold">PUBLISH</span>`
+                    : `<span class="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-[11px] font-bold">PENDING</span>`;
+
+                const toggleBtn = isPublished
+                    ? `<button onclick="toggleStatusTestimoniAdmin('${safeId}', '${safeStatus}')" title="Ubah ke PENDING (sembunyikan dari publik)" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-eye-slash"></i> Pending</button>`
+                    : `<button onclick="toggleStatusTestimoniAdmin('${safeId}', '${safeStatus}')" title="Publish ke halaman publik" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-globe"></i> Publish</button>`;
+
+                const stars = '<i class="fa-solid fa-star text-yellow-400"></i>'.repeat(Math.min(5, Math.max(1, Number(t.rating || 5))));
+                const saranHtml = t.saran
+                    ? `<div class="text-[11px] text-teal bg-teal/5 border border-teal/15 rounded-lg px-2.5 py-1.5 mt-1.5 not-italic"><b>Saran:</b> ${finEsc(t.saran)}</div>`
+                    : "";
+
+                const selectCellHtml = isTestimoniSelectMode
+                    ? `<td class="testi-select-col px-4 py-4 text-center">
+                        <input type="checkbox" data-id="${finEsc(t.id)}" ${isChecked} onchange="toggleSelectTestimoni('${safeId}', this.checked)" class="chk-testimoni-row rounded border-slate-300 text-teal focus:ring-teal cursor-pointer">
+                       </td>`
+                    : ``;
+
+                html += `<tr class="hover:bg-slate-50/80 transition">
+                    ${selectCellHtml}
+                    <td class="px-4 py-4 font-bold text-navy whitespace-nowrap">${finEsc(t.nama)}</td>
+                    <td class="px-4 py-4 text-xs text-slate-500 whitespace-nowrap">${finEsc(t.waktu || "-")}</td>
+                    <td class="px-4 py-4 text-xs whitespace-nowrap">${stars}</td>
+                    <td class="px-4 py-4 text-xs text-slate-600 max-w-md">"${finEsc(t.pesan)}"${saranHtml}</td>
+                    <td class="px-4 py-4 whitespace-nowrap">${statusBadge}</td>
+                    <td class="px-4 py-4 text-center whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            ${toggleBtn}
+                            <button onclick="askDelete('testimoni', '${safeId}')" title="Hapus Testimoni" class="bg-red-50 hover:bg-red-600 hover:text-white text-red-500 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+            tbody.innerHTML = html;
         }
 
         async function loadTestimoniData() {
             const tbody = document.getElementById("tableTestimoniBody");
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Memuat data testimoni...</td></tr>`;
+            }
             try {
                 const res = await fetch(WEB_APP_URL + "?type=testimoni&view=admin");
                 const data = await res.json();
-                let html = "";
-                if (!data || data.length === 0) {
-                    html = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada testimoni. Klik "Tambah Testimoni" untuk memulai.</td></tr>`;
-                } else {
-                    data.forEach(t => {
-                        const safeId = String(t.id || "").replace(/'/g, "\\'");
-                        const statusVal = String(t.status || "PENDING").toUpperCase();
-                        const isPublished = statusVal === "PUBLISH";
-                        const safeStatus = statusVal.replace(/'/g, "\\'");
-                        const statusBadge = isPublished
-                            ? `<span class="bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full text-[11px] font-bold">PUBLISH</span>`
-                            : `<span class="bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full text-[11px] font-bold">PENDING</span>`;
-                        const toggleBtn = isPublished
-                            ? `<button onclick="toggleStatusTestimoniAdmin('${safeId}', '${safeStatus}')" title="Ubah ke PENDING (sembunyikan dari publik)" class="bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-eye-slash"></i> Pending</button>`
-                            : `<button onclick="toggleStatusTestimoniAdmin('${safeId}', '${safeStatus}')" title="Publish ke halaman publik" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1"><i class="fa-solid fa-globe"></i> Publish</button>`;
-                        const stars = '<i class="fa-solid fa-star text-yellow-400"></i>'.repeat(Math.min(5, Math.max(1, Number(t.rating || 5))));
-                        const saranHtml = t.saran
-                            ? `<div class="text-[11px] text-teal bg-teal/5 border border-teal/15 rounded-lg px-2.5 py-1.5 mt-1.5 not-italic"><b>Saran:</b> ${t.saran}</div>`
-                            : "";
-                        html += `<tr class="hover:bg-slate-50/80 transition">
-                            <td class="px-5 py-4 font-bold text-navy whitespace-nowrap">${t.nama}</td>
-                            <td class="px-5 py-4 text-xs text-slate-500 whitespace-nowrap">${t.waktu || "-"}</td>
-                            <td class="px-5 py-4 text-xs whitespace-nowrap">${stars}</td>
-                            <td class="px-5 py-4 text-xs text-slate-600 max-w-md">"${t.pesan}"${saranHtml}</td>
-                            <td class="px-5 py-4 whitespace-nowrap">${statusBadge}</td>
-                            <td class="px-5 py-4 text-center whitespace-nowrap">
-                                <div class="inline-flex items-center gap-1.5">
-                                    ${toggleBtn}
-                                    <button onclick="askDelete('testimoni', '${safeId}')" title="Hapus Testimoni" class="bg-red-50 hover:bg-red-600 hover:text-white text-red-500 w-7 h-7 rounded-lg transition inline-flex items-center justify-center"><i class="fa-solid fa-trash-can text-xs"></i></button>
-                                </div>
-                            </td>
-                        </tr>`;
-                    });
-                }
-                tbody.innerHTML = html;
+                testimoniCache = Array.isArray(data) ? data : [];
+                selectedTestimoniIds.clear();
+                updateBulkTestimoniBar();
+                updatePendingTestiBadges();
+                renderFilteredTestimoni();
             } catch (e) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-red-500">Gagal memuat testimoni.</td></tr>`;
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-red-500">
+                        Gagal memuat testimoni. 
+                        <button type="button" onclick="loadTestimoniData()" class="ml-2 underline font-bold text-navy hover:text-teal">Coba Lagi</button>
+                    </td></tr>`;
+                }
             }
         }
 
