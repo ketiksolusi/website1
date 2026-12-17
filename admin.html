@@ -144,9 +144,9 @@
             <a href="index.html" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy hover:bg-slate-200 flex items-center justify-center transition" title="Kembali ke Beranda">
                 <i class="fa-solid fa-xmark"></i>
             </a>
-            <div class="w-16 h-16 bg-gradient-to-br from-navy to-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-5 text-orange shadow-lg text-2xl rotate-3">
-                <i class="fa-solid fa-user-shield -rotate-3"></i>
-            </div>
+        <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3.5 border border-navy/25 p-2 shadow-[0_10px_22px_-4px_rgba(30,58,95,0.45),0_4px_10px_-2px_rgba(43,180,171,0.28),0_0_0_3px_rgba(30,58,95,0.12)]">
+            <img src="image/logo.png" alt="Logo Ketik Solusi" class="w-full h-full object-contain">
+        </div>
             <h2 class="text-2xl font-extrabold text-navy mb-1">Login Admin Panel</h2>
             <p class="text-xs text-slate-500 mb-6">Masukkan akun tim Ketik Solusi yang terdaftar</p>
             <form id="formLoginAdmin" class="space-y-4 text-left">
@@ -1287,12 +1287,12 @@
                 </div>
             </div>
 
-            <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex gap-2.5">
+             <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex gap-2.5">
                 <a id="btnKirimWaInvoice" href="https://wa.me/" target="_blank" rel="noopener noreferrer"
                     class="px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
                     <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA
                 </a>
-                <button onclick="window.print()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                <button type="button" onclick="printInvoicePdf()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
                     <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
                 </button>
                 <button onclick="closeModal('modalInvoice')" class="px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">
@@ -1891,11 +1891,41 @@
         }
 
         let activeInvoiceTrxId = null;
+let originalDocumentTitle = document.title;
+let activeInvoicePdfTitle = null;
 
-        function openInvoiceModal(idTrx) {
-            const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
-            if (!item) return;
-            activeInvoiceTrxId = idTrx;
+function sanitizePdfFilenamePart(val, fallback) {
+    const cleaned = String(val || "")
+        .trim()
+        .replace(/[\\/:*?"<>|]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    return cleaned || fallback;
+}
+
+function buildInvoicePdfTitle(item) {
+    const idPart = sanitizePdfFilenamePart(item?.id_trx, "ID");
+    const namaPart = sanitizePdfFilenamePart(item?.nama || item?.nama_klien, "Klien");
+    const tugasPart = sanitizePdfFilenamePart(item?.layanan, "Tugas");
+    return `${idPart} - ${namaPart} - ${tugasPart}`;
+}
+
+function printInvoicePdf() {
+    if (activeInvoicePdfTitle) {
+        document.title = activeInvoicePdfTitle;
+    }
+    window.print();
+}
+
+window.addEventListener("afterprint", function() {
+    document.title = originalDocumentTitle;
+});
+
+function openInvoiceModal(idTrx) {
+    const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
+    if (!item) return;
+    activeInvoiceTrxId = idTrx;
+    activeInvoicePdfTitle = buildInvoicePdfTitle(item);
 
             const st = parseOrderStatus(item.status, item.status_pembayaran);
             document.getElementById("invId").innerText = item.id_trx || "-";
