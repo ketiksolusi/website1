@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -144,9 +144,9 @@
             <a href="index.html" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy hover:bg-slate-200 flex items-center justify-center transition" title="Kembali ke Beranda">
                 <i class="fa-solid fa-xmark"></i>
             </a>
-        <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3.5 border border-navy/25 p-2 shadow-[0_10px_22px_-4px_rgba(30,58,95,0.45),0_4px_10px_-2px_rgba(43,180,171,0.28),0_0_0_3px_rgba(30,58,95,0.12)]">
-            <img src="image/logo.png" alt="Logo Ketik Solusi" class="w-full h-full object-contain">
-        </div>
+            <div class="w-16 h-16 bg-gradient-to-br from-navy to-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-5 text-orange shadow-lg text-2xl rotate-3">
+                <i class="fa-solid fa-user-shield -rotate-3"></i>
+            </div>
             <h2 class="text-2xl font-extrabold text-navy mb-1">Login Admin Panel</h2>
             <p class="text-xs text-slate-500 mb-6">Masukkan akun tim Ketik Solusi yang terdaftar</p>
             <form id="formLoginAdmin" class="space-y-4 text-left">
@@ -189,51 +189,51 @@
             <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 mt-1">Menu Utama</p>
             
             <button onclick="switchTab('ringkasan')" id="navRingkasan" class="w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm">
-                <i class="fa-solid fa-chart-pie w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Ringkasan & Log</span>
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> <span class="flex-1 text-left">Ringkasan & Log</span>
             </button>
             <button onclick="switchTab('pesanan')" id="navPesanan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-laptop-code w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Kelola Tugas</span>
+                <i class="fa-solid fa-laptop-code w-5 text-center"></i> <span class="flex-1 text-left">Kelola Tugas</span>
             </button>
             <button onclick="switchTab('produk')" id="navProduk" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-box-open w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Kelola Produk</span>
+                <i class="fa-solid fa-box-open w-5 text-center"></i> <span class="flex-1 text-left">Kelola Produk</span>
             </button>
             <button onclick="switchTab('kupon')" id="navKupon" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-ticket w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Buat Kupon</span>
+                <i class="fa-solid fa-ticket w-5 text-center"></i> <span class="flex-1 text-left">Buat Kupon</span>
             </button>
-            <button onclick="switchTab('testimoni')" id="navTestimoni" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-star w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Kelola Testimoni</span>
-                <span id="navBadgePendingTesti" class="hidden bg-orange text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0">0</span>
+            <button onclick="switchTab('testimoni')" id="navTestimoni" class="w-full flex items-center justify-between text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
+                <span class="flex items-center gap-3"><i class="fa-solid fa-star w-5 text-center"></i> Kelola Testimoni</span>
+                <span id="navBadgePendingTesti" class="hidden bg-orange text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
             </button>
             <button onclick="switchTab('templateChat')" id="navTemplateChat" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-brands fa-whatsapp w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Template Chat WA</span>
+                <i class="fa-brands fa-whatsapp w-5 text-center"></i> <span class="flex-1 text-left">Template Chat WA</span>
             </button>
             <button onclick="switchTab('keuangan')" id="navKeuangan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                <i class="fa-solid fa-wallet w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Laporan Keuangan</span>
+                <i class="fa-solid fa-wallet w-5 text-center"></i> <span class="flex-1 text-left">Laporan Keuangan</span>
             </button>
 
             <div class="pt-4 mt-4 border-t border-white/10">
                 <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sistem</p>
                 <button onclick="switchTab('pengaturan')" id="navPengaturan" class="w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium">
-                    <i class="fa-solid fa-user-gear w-5 text-center shrink-0"></i> <span class="flex-1 truncate">Pengaturan Admin</span>
+                    <i class="fa-solid fa-user-gear w-5 text-center"></i> <span class="flex-1 text-left">Pengaturan Admin</span>
                 </button>
             </div>
         </nav>
 
         <div class="p-4 border-t border-white/10">
             <button onclick="logoutAdmin()" class="w-full flex items-center gap-3 text-slate-300 hover:text-red-300 hover:bg-red-500/10 p-3 rounded-xl transition text-sm text-left font-medium">
-                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Keluar / Lock
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> <span class="flex-1 text-left">Keluar / Lock</span>
             </button>
         </div>
     </aside>
 
     <!-- KONTEN UTAMA -->
     <main class="flex-1 flex flex-col h-full overflow-y-auto relative w-full no-print">
-        <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-3 flex justify-between items-center gap-3 sticky top-0 z-10">
-            <div class="flex items-center gap-3 min-w-0">
-                <button onclick="toggleMobileSidebar()" class="md:hidden text-navy text-xl p-1.5 rounded-lg hover:bg-slate-100 shrink-0"><i class="fa-solid fa-bars"></i></button>
+        <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-3.5 flex justify-between items-center sticky top-0 z-10">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileSidebar()" class="md:hidden text-navy text-xl p-1.5 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-bars"></i></button>
                 <h1 id="pageTitle" class="text-base md:text-xl font-extrabold text-navy truncate">Ringkasan & Log Aktivitas</h1>
             </div>
-            <div class="flex flex-col items-end gap-1.5 shrink-0 ml-auto">
+            <div class="flex flex-col items-end gap-2 shrink-0">
                 <div class="flex items-center gap-3 bg-slate-50 py-1.5 px-3 rounded-full border border-slate-200/70">
                     <div class="text-right hidden sm:block">
                         <span id="displayAdminNama" class="block text-xs font-bold text-navy leading-tight">Admin</span>
@@ -241,8 +241,8 @@
                     </div>
                     <img id="displayAdminFoto" src="https://ui-avatars.com/api/?name=Admin&background=1e3a5f&color=fff&bold=true" alt="Admin" class="w-9 h-9 rounded-full object-cover border-2 border-orange shadow-sm">
                 </div>
-                <button id="btnInstallApp" type="button" onclick="installKetikSolusiApp()" style="display:none;" class="px-3 py-1 rounded-full bg-teal hover:bg-teal-600 text-white text-[11px] font-bold shadow-xs transition items-center gap-1.5">
-                    <i class="fa-solid fa-download text-[10px]"></i> Pasang Aplikasi
+                <button id="btnInstallApp" type="button" style="display:none;" class="px-3 py-1.5 rounded-xl bg-teal text-white text-xs font-bold">
+                    Pasang Aplikasi
                 </button>
             </div>
         </header>
@@ -645,39 +645,31 @@
                             </h2>
                             <p class="text-xs text-slate-500 mt-0.5">Ulasan baru masuk sebagai <b>PENDING</b>. Klik <b>Publish</b> agar tampil di web publik.</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
-                            <div class="relative flex-1 min-w-[165px] sm:w-48">
+                        <div class="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
+                            <div class="relative flex-1 min-w-[160px] sm:w-48">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-                                <input type="text" id="searchTestimoni" oninput="renderFilteredTestimoni()" placeholder="Cari nama, pesan..." class="w-full pl-9 pr-3 py-2 text-xs font-medium text-navy placeholder:text-slate-400 border border-slate-200/90 rounded-xl bg-white shadow-2xs focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none transition">
+                                <input type="text" id="searchTestimoni" oninput="renderFilteredTestimoni()" placeholder="Cari nama, pesan..." class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-teal outline-none transition">
                             </div>
-                            <div class="relative">
-                                <i class="fa-solid fa-filter absolute left-3 top-2.5 text-teal text-[11px] pointer-events-none"></i>
-                                <select id="filterStatusTestimoni" onchange="renderFilteredTestimoni()" class="appearance-none pl-8 pr-7 py-2 text-xs font-bold text-navy border border-slate-200/90 rounded-xl bg-white shadow-2xs hover:border-teal/60 focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none cursor-pointer transition">
-                                    <option value="ALL">Status: Semua</option>
-                                    <option value="PENDING">Pending</option>
-                                    <option value="PUBLISH">Publish</option>
-                                </select>
-                                <i class="fa-solid fa-chevron-down absolute right-2.5 top-3 text-slate-400 text-[10px] pointer-events-none"></i>
-                            </div>
-                            <div class="relative">
-                                <i class="fa-solid fa-star absolute left-3 top-2.5 text-amber-400 text-[11px] pointer-events-none"></i>
-                                <select id="filterRatingTestimoni" onchange="renderFilteredTestimoni()" class="appearance-none pl-8 pr-7 py-2 text-xs font-bold text-navy border border-slate-200/90 rounded-xl bg-white shadow-2xs hover:border-teal/60 focus:border-teal focus:ring-2 focus:ring-teal/15 outline-none cursor-pointer transition">
-                                    <option value="ALL">Rating: Semua</option>
-                                    <option value="5">5 Bintang</option>
-                                    <option value="4">4 Bintang</option>
-                                    <option value="3">3 Bintang</option>
-                                    <option value="2">2 Bintang</option>
-                                    <option value="1">1 Bintang</option>
-                                </select>
-                                <i class="fa-solid fa-chevron-down absolute right-2.5 top-3 text-slate-400 text-[10px] pointer-events-none"></i>
-                            </div>
-                            <button type="button" id="btnToggleSelectTestimoni" onclick="toggleTestimoniSelectMode()" class="bg-white hover:bg-navy hover:text-white text-navy border border-slate-200/90 shadow-2xs font-bold px-3.5 py-2 rounded-xl transition text-xs inline-flex items-center gap-1.5 shrink-0">
-                                <i class="fa-regular fa-square-check text-teal"></i> Pilih
+                            <select id="filterStatusTestimoni" onchange="renderFilteredTestimoni()" class="py-2.5 px-3 text-xs font-bold text-slate-700 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-teal outline-none cursor-pointer">
+                                <option value="ALL">Status: Semua</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="PUBLISH">Publish</option>
+                            </select>
+                            <select id="filterRatingTestimoni" onchange="renderFilteredTestimoni()" class="py-2.5 px-3 text-xs font-bold text-slate-700 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:border-teal outline-none cursor-pointer">
+                                <option value="ALL">Rating: Semua</option>
+                                <option value="5">5 Bintang</option>
+                                <option value="4">4 Bintang</option>
+                                <option value="3">3 Bintang</option>
+                                <option value="2">2 Bintang</option>
+                                <option value="1">1 Bintang</option>
+                            </select>
+                            <button type="button" id="btnToggleSelectTestimoni" onclick="toggleTestimoniSelectMode()" class="bg-slate-100 hover:bg-navy hover:text-white text-slate-700 font-bold px-3.5 py-2.5 rounded-xl transition text-xs flex items-center gap-1.5 shrink-0">
+                                <i class="fa-regular fa-square-check"></i> Pilih
                             </button>
-                            <button type="button" onclick="loadTestimoniData()" title="Muat Ulang" class="bg-white hover:bg-slate-100 text-navy border border-slate-200/90 shadow-2xs font-bold w-9 h-9 rounded-xl transition text-xs inline-flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-rotate text-slate-500"></i>
+                            <button type="button" onclick="loadTestimoniData()" title="Muat Ulang" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-2.5 rounded-xl transition text-xs flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-rotate"></i>
                             </button>
-                            <button onclick="openModal('modalTestimoni')" class="bg-gradient-to-r from-teal to-[#239d95] hover:opacity-95 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm shadow-teal/25 text-xs inline-flex items-center justify-center gap-1.5 shrink-0">
+                            <button onclick="openModal('modalTestimoni')" class="bg-teal hover:bg-teal-600 text-white font-bold px-4 py-2.5 rounded-xl transition shadow-md shadow-teal/20 text-xs flex items-center justify-center gap-1.5 shrink-0">
                                 <i class="fa-solid fa-plus"></i> Tambah Testimoni
                             </button>
                         </div>
@@ -1188,6 +1180,19 @@
                         <span class="text-[11px] font-semibold text-emerald-700">Bukti pembayaran siap/sudah tersimpan</span>
                     </div>
                 </div>
+                                <div class="p-3.5 bg-sky-50/80 border border-sky-200 rounded-2xl space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-xs font-bold text-navy"><i class="fa-solid fa-file-shield text-teal mr-1"></i> File Hasil Pelanggan (Preview-Only • Maks. 2x Kunjungan)</label>
+                        <span id="upFileHasilBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">0/2 dilihat</span>
+                    </div>
+                    <input type="file" id="upFileHasilInput" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-navy file:text-white hover:file:bg-slate-800 cursor-pointer">
+                    <input type="text" id="upFileHasilLink" placeholder="Atau tempel link Google Drive (opsional)" class="w-full border border-sky-200 p-2 rounded-xl text-xs bg-white outline-none focus:border-teal">
+                    <div id="upFileHasilInfo" class="hidden flex items-center justify-between gap-2 text-[11px] bg-white border border-sky-200 rounded-xl px-3 py-2">
+                        <span id="upFileHasilName" class="font-semibold text-navy truncate"></span>
+                        <button type="button" onclick="hapusFileHasilDraft()" class="text-red-500 hover:text-red-700 font-bold shrink-0">Hapus</button>
+                    </div>
+                    <p class="text-[10px] text-slate-500">Pelanggan hanya bisa melihat (tanpa tombol download). Jika kode/ID sudah dikunjungi <b>2 kali</b>, file otomatis hilang &amp; muncul notifikasi di admin.</p>
+                </div>
                 <button type="submit" id="btnUpdateOrder" class="w-full bg-navy hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm mt-2 transition shadow-md">Simpan Perubahan</button>
             </form>
             <p id="msgUpdate" class="text-xs font-semibold mt-3 text-center"></p>
@@ -1287,12 +1292,12 @@
                 </div>
             </div>
 
-             <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex gap-2.5">
+            <div class="no-print bg-slate-50 px-6 py-4 border-t border-slate-200/80 flex gap-2.5">
                 <a id="btnKirimWaInvoice" href="https://wa.me/" target="_blank" rel="noopener noreferrer"
                     class="px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
                     <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA
                 </a>
-                <button type="button" onclick="printInvoicePdf()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                <button onclick="window.print()" class="flex-1 bg-navy hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-sm">
                     <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
                 </button>
                 <button onclick="closeModal('modalInvoice')" class="px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 font-bold py-2.5 rounded-xl text-xs transition">
@@ -1400,6 +1405,79 @@
         let paidDatesMap = JSON.parse(localStorage.getItem(PAID_DATES_STORAGE_KEY) || "{}");
 
         let pendingBuktiBase64 = null;
+        let pendingFileHasilBase64 = null;
+        let pendingFileHasilName = "";
+        let pendingFileHasilMime = "";
+        let pendingFileHasilDelete = false;
+        const FILE_HASIL_STORAGE_KEY = "ketik_solusi_file_hasil_v1";
+        const FILE_VIEWS_STORAGE_KEY = "ketik_solusi_file_views_v1";
+
+        function getFileHasilMap() {
+            try { return JSON.parse(localStorage.getItem(FILE_HASIL_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+        }
+        function saveFileHasilMap(map) {
+            localStorage.setItem(FILE_HASIL_STORAGE_KEY, JSON.stringify(map));
+        }
+        function extractDriveFileId(url) {
+            const s = String(url || "").trim();
+            if (!s) return "";
+            const m1 = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (m1) return m1[1];
+            const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (m2) return m2[1];
+            if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+            return "";
+        }
+        function hapusFileHasilDraft() {
+            pendingFileHasilBase64 = null;
+            pendingFileHasilName = "";
+            pendingFileHasilMime = "";
+            pendingFileHasilDelete = true;
+            const inp = document.getElementById("upFileHasilInput");
+            const lnk = document.getElementById("upFileHasilLink");
+            if (inp) inp.value = "";
+            if (lnk) lnk.value = "";
+            document.getElementById("upFileHasilInfo").classList.add("hidden");
+            document.getElementById("upFileHasilBadge").classList.add("hidden");
+        }
+        function renderFileHasilNotifPanel(data) {
+            const bottomList = document.getElementById("bottomNotifList");
+            if (!bottomList) return;
+            const alerts = [];
+            (data || []).forEach(row => {
+                const id = String(row.id_trx || "").trim();
+                const views = Number(row.file_views ?? 0);
+                const fileId = String(row.file_hasil_id || "").trim();
+                const expired = String(row.file_expired || "").toUpperCase() === "YA" || views >= 2;
+                if (expired && (views >= 2 || row.file_hasil_nama)) {
+                    alerts.push(`<div class="p-3.5 bg-sky-50 border border-sky-200 border-l-4 border-l-sky-600 rounded-xl shadow-xs flex justify-between items-center gap-3">
+                        <div>
+                            <span class="font-bold text-navy">${id} - ${row.nama || "-"}</span>
+                            <p class="text-slate-600 text-[11px] mt-0.5"><i class="fa-solid fa-eye text-sky-600 mr-1"></i>Kode sudah dikunjungi <b>${views}x</b> — file hasil otomatis dihilangkan dari pelanggan.</p>
+                        </div>
+                        <span class="bg-sky-600 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0">2x Dikunjungi</span>
+                    </div>`);
+                } else if (fileId && views === 1) {
+                    alerts.push(`<div class="p-3.5 bg-white border border-slate-200/70 border-l-4 border-l-teal rounded-xl shadow-xs flex justify-between items-center gap-3">
+                        <div>
+                            <span class="font-bold text-navy">${id} - ${row.nama || "-"}</span>
+                            <p class="text-slate-600 text-[11px] mt-0.5"><i class="fa-solid fa-eye text-teal mr-1"></i>File hasil baru dikunjungi <b>1/2 kali</b> (sisa 1x akses).</p>
+                        </div>
+                        <span class="bg-teal/15 text-teal px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0">1/2 Dilihat</span>
+                    </div>`);
+                }
+            });
+            if (alerts.length > 0) {
+                const countBadge = document.getElementById("notifCountBadge");
+                const currentNum = parseInt(countBadge?.innerText || "0", 10) || 0;
+                if (countBadge) countBadge.innerText = (currentNum + alerts.length) + " Perhatian";
+                if (bottomList.innerText.includes("Semua tugas aman")) {
+                    bottomList.innerHTML = alerts.join("");
+                } else {
+                    bottomList.innerHTML = alerts.join("") + bottomList.innerHTML;
+                }
+            }
+        }
         let pendingProfileBase64 = null;
         let pendingDeleteTarget = { type: null, id: null };
         let toastTimer = null;
@@ -1891,41 +1969,11 @@
         }
 
         let activeInvoiceTrxId = null;
-let originalDocumentTitle = document.title;
-let activeInvoicePdfTitle = null;
 
-function sanitizePdfFilenamePart(val, fallback) {
-    const cleaned = String(val || "")
-        .trim()
-        .replace(/[\\/:*?"<>|]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-    return cleaned || fallback;
-}
-
-function buildInvoicePdfTitle(item) {
-    const idPart = sanitizePdfFilenamePart(item?.id_trx, "ID");
-    const namaPart = sanitizePdfFilenamePart(item?.nama || item?.nama_klien, "Klien");
-    const tugasPart = sanitizePdfFilenamePart(item?.layanan, "Tugas");
-    return `${idPart} - ${namaPart} - ${tugasPart}`;
-}
-
-function printInvoicePdf() {
-    if (activeInvoicePdfTitle) {
-        document.title = activeInvoicePdfTitle;
-    }
-    window.print();
-}
-
-window.addEventListener("afterprint", function() {
-    document.title = originalDocumentTitle;
-});
-
-function openInvoiceModal(idTrx) {
-    const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
-    if (!item) return;
-    activeInvoiceTrxId = idTrx;
-    activeInvoicePdfTitle = buildInvoicePdfTitle(item);
+        function openInvoiceModal(idTrx) {
+            const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
+            if (!item) return;
+            activeInvoiceTrxId = idTrx;
 
             const st = parseOrderStatus(item.status, item.status_pembayaran);
             document.getElementById("invId").innerText = item.id_trx || "-";
@@ -2128,6 +2176,28 @@ function openInvoiceModal(idTrx) {
                     });
                 }
             });
+
+            document.getElementById("upFileHasilInput").addEventListener("change", function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (file.size > 15 * 1024 * 1024) {
+                    showToast("Ukuran file maksimal 15 MB.");
+                    e.target.value = "";
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    pendingFileHasilBase64 = ev.target.result;
+                    pendingFileHasilName = file.name;
+                    pendingFileHasilMime = file.type || "application/octet-stream";
+                    pendingFileHasilDelete = false;
+                    document.getElementById("upFileHasilName").innerText = file.name;
+                    document.getElementById("upFileHasilInfo").classList.remove("hidden");
+                    document.getElementById("upFileHasilBadge").innerText = "Siap diunggah (0/2)";
+                    document.getElementById("upFileHasilBadge").classList.remove("hidden");
+                };
+                reader.readAsDataURL(file);
+            });
         });
 
         document.getElementById("formLoginAdmin").addEventListener("submit", async function(e) {
@@ -2186,8 +2256,8 @@ function openInvoiceModal(idTrx) {
                 document.getElementById(id).classList.add("hidden");
             });
 
-            const inactiveClass = "w-full flex items-center gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium";
-            const activeClass = "w-full flex items-center gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm";
+            const inactiveClass = "w-full flex items-center justify-between gap-3 text-slate-300 hover:bg-white/10 hover:text-white p-3 rounded-xl transition text-left text-sm font-medium";
+            const activeClass = "w-full flex items-center justify-between gap-3 bg-teal text-white p-3 rounded-xl font-semibold shadow-md shadow-teal/20 transition text-left text-sm";
 
             ["navRingkasan", "navPesanan", "navProduk", "navKupon", "navTestimoni", "navPengaturan", "navTemplateChat", "navKeuangan"].forEach(id => {
                 document.getElementById(id).className = inactiveClass;
@@ -2404,6 +2474,7 @@ function openInvoiceModal(idTrx) {
                 document.getElementById("statBelumSelesai").innerText = belumSelesaiCount;
                 populateMonthFilter();
                 processBottomDeadlines(dataPesanan);
+                renderFileHasilNotifPanel(dataPesanan);
 
                 const resKlaim = await fetch(WEB_APP_URL);
                 const dataKlaim = await resKlaim.json();
@@ -2669,11 +2740,11 @@ function openInvoiceModal(idTrx) {
 
             if (btn) {
                 if (isTestimoniSelectMode) {
-                    btn.className = "bg-navy text-white border border-navy shadow-2xs font-bold px-3.5 py-2 rounded-xl transition text-xs inline-flex items-center gap-1.5 shrink-0";
-                    btn.innerHTML = `<i class="fa-solid fa-xmark text-orange"></i> Batal Pilih`;
+                    btn.className = "bg-navy text-white font-bold px-3.5 py-2.5 rounded-xl transition text-xs flex items-center gap-1.5 shrink-0";
+                    btn.innerHTML = `<i class="fa-solid fa-xmark"></i> Batal Pilih`;
                 } else {
-                    btn.className = "bg-white hover:bg-navy hover:text-white text-navy border border-slate-200/90 shadow-2xs font-bold px-3.5 py-2 rounded-xl transition text-xs inline-flex items-center gap-1.5 shrink-0";
-                    btn.innerHTML = `<i class="fa-regular fa-square-check text-teal"></i> Pilih`;
+                    btn.className = "bg-slate-100 hover:bg-navy hover:text-white text-slate-700 font-bold px-3.5 py-2.5 rounded-xl transition text-xs flex items-center gap-1.5 shrink-0";
+                    btn.innerHTML = `<i class="fa-regular fa-square-check"></i> Pilih`;
                 }
             }
 
@@ -2954,6 +3025,32 @@ function openInvoiceModal(idTrx) {
                 document.getElementById("upBuktiPreviewWrap").classList.add("hidden");
             }
 
+            pendingFileHasilBase64 = null;
+            pendingFileHasilName = "";
+            pendingFileHasilMime = "";
+            pendingFileHasilDelete = false;
+            const fInput = document.getElementById("upFileHasilInput");
+            const fLink = document.getElementById("upFileHasilLink");
+            const fInfo = document.getElementById("upFileHasilInfo");
+            const fBadge = document.getElementById("upFileHasilBadge");
+            if (fInput) fInput.value = "";
+            if (fLink) fLink.value = (item && item.file_hasil_id) ? `https://drive.google.com/file/d/${item.file_hasil_id}/view` : "";
+            const localMeta = getFileHasilMap()[idTrx] || {};
+            const curFileName = (item && item.file_hasil_nama) || localMeta.nama || "";
+            const curViews = Number((item && item.file_views) ?? localMeta.views ?? 0);
+            if (curFileName && fInfo && fBadge) {
+                document.getElementById("upFileHasilName").innerText = curFileName;
+                fInfo.classList.remove("hidden");
+                fBadge.innerText = curViews >= 2 ? "2/2 (Otomatis Hilang)" : `${curViews}/2 dilihat`;
+                fBadge.className = curViews >= 2
+                    ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700"
+                    : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700";
+                fBadge.classList.remove("hidden");
+            } else {
+                if (fInfo) fInfo.classList.add("hidden");
+                if (fBadge) fBadge.classList.add("hidden");
+            }
+
             openModal("modalUpdate");
         }
 
@@ -3153,7 +3250,12 @@ function openInvoiceModal(idTrx) {
                     final: finalVal,
                     status_final: finalVal,
                     keterangan: document.getElementById("upNote").value || "Update",
-                    bukti_base64: pendingBuktiBase64 || ""
+                    bukti_base64: pendingBuktiBase64 || "",
+                    file_hasil_base64: pendingFileHasilBase64 || "",
+                    file_hasil_nama: pendingFileHasilName || "",
+                    file_hasil_mime: pendingFileHasilMime || "",
+                    file_hasil_id: extractDriveFileId(document.getElementById("upFileHasilLink")?.value || ""),
+                    file_hasil_delete: pendingFileHasilDelete ? "YA" : ""
                 })
             });
             let json = await res.json();
