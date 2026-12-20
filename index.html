@@ -68,6 +68,31 @@
 </head>
 <body class="antialiased pb-20 md:pb-0">
 
+        <!-- Modal Preview-Only File Hasil Pelanggan (Tanpa Download, Maks. 2x Kunjungan) -->
+    <div id="modalFileHasilPreview" class="fixed inset-0 z-[65] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" oncontextmenu="return false;">
+        <div class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+            <div class="px-4 py-3 bg-navy text-white flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h3 id="fhPreviewTitle" class="text-xs sm:text-sm font-extrabold truncate">Preview File Hasil</h3>
+                    <p id="fhPreviewSub" class="text-[10px] sm:text-[11px] text-teal font-semibold">Mode Preview-Only (tanpa download)</p>
+                </div>
+                <button type="button" onclick="closeFileHasilModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div class="relative flex-1 bg-slate-100 overflow-hidden select-none" oncontextmenu="return false;">
+                <iframe id="fhPreviewFrame" src="about:blank" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin"></iframe>
+                <div class="pointer-events-none fixed sm:absolute inset-0 flex items-center justify-center overflow-hidden opacity-15">
+                    <span class="text-navy font-extrabold text-2xl sm:text-4xl tracking-widest uppercase -rotate-25 whitespace-nowrap">KETIK SOLUSI • PREVIEW ONLY</span>
+                </div>
+            </div>
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                <span><i class="fa-solid fa-shield-halved text-teal mr-1"></i> File otomatis dihilangkan setelah kode dikunjungi 2 kali.</span>
+                <button type="button" onclick="closeFileHasilModal()" class="bg-navy hover:bg-slate-800 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notifikasi -->
     <div id="siteToast" class="fixed bottom-24 md:bottom-20 left-1/2 -translate-x-1/2 z-[70] bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] truncate">
         <span id="siteToastText">Tersalin!</span>
@@ -807,6 +832,65 @@
             document.getElementById("trackForm")?.dispatchEvent(new Event("submit", { cancelable: true }));
         }
 
+        function buildFileHasilCustomerCard(foundData) {
+            if (!foundData.file_hasil_id && !foundData.file_expired) return "";
+            if (foundData.file_expired || foundData.file_views >= 2) {
+                return `
+                    <div class="mt-3 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2.5">
+                        <i class="fa-solid fa-eye-slash text-base shrink-0"></i>
+                        <span>File hasil untuk kode <b>${escapeHtml(foundData.id)}</b> sudah mencapai batas <b>2x kunjungan</b> dan telah dihilangkan otomatis. Hubungi admin jika membutuhkan akses ulang.</span>
+                    </div>`;
+            }
+            const safeId = escapeHtml(foundData.id);
+            const safeFileId = escapeHtml(foundData.file_hasil_id);
+            const safeFileName = escapeHtml(foundData.file_hasil_nama || "File Hasil Tugas");
+            const sisa = Math.max(0, 2 - foundData.file_views);
+            return `
+                <div class="mt-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold text-navy truncate"><i class="fa-solid fa-file-shield text-teal mr-1.5"></i> ${safeFileName}</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Mode <b>Preview-Only</b> (tanpa download) • Sisa akses: <b>${sisa}x</b> kunjungan</p>
+                    </div>
+                    <button type="button" onclick="openFileHasilPreview('${safeId}', '${safeFileId}', '${safeFileName}', ${foundData.file_views})" class="bg-navy hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition shrink-0 inline-flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-eye"></i> Lihat File
+                    </button>
+                </div>`;
+        }
+
+        async function openFileHasilPreview(orderId, fileId, fileName, currentViews) {
+            const modal = document.getElementById("modalFileHasilPreview");
+            const frame = document.getElementById("fhPreviewFrame");
+            const title = document.getElementById("fhPreviewTitle");
+            const sub = document.getElementById("fhPreviewSub");
+            if (!modal || !frame) return;
+
+            title.innerText = fileName || "Preview File Hasil";
+            const nextCount = Number(currentViews || 0) + 1;
+            sub.innerText = nextCount >= 2
+                ? "Kunjungan ke-2/2 — Setelah ditutup, file akan otomatis dihilangkan."
+                : `Kunjungan ke-${nextCount}/2 • Mode Preview-Only (tanpa download)`;
+
+            frame.src = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
+            modal.classList.remove("hidden");
+
+            try {
+                await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        action: "visit_file_hasil",
+                        id_trx: orderId
+                    })
+                });
+            } catch (e) {}
+        }
+
+        function closeFileHasilModal() {
+            const modal = document.getElementById("modalFileHasilPreview");
+            const frame = document.getElementById("fhPreviewFrame");
+            if (frame) frame.src = "about:blank";
+            if (modal) modal.classList.add("hidden");
+        }
+
         const trackForm = document.getElementById('trackForm');
         if (trackForm) {
             trackForm.addEventListener('submit', async function(e) {
@@ -839,10 +923,15 @@
                                 }
 
                                 foundData = {
+                                    id: inputId,
                                     layanan: data[i].layanan ? data[i].layanan.trim() : "",
                                     badgesHtml: badgesHtml,
                                     tanggal: data[i].tanggal ? data[i].tanggal.trim() : "Terbaru",
-                                    keterangan: data[i].keterangan ? data[i].keterangan.trim() : "Proses pengerjaan tugas sedang berlangsung."
+                                    keterangan: data[i].keterangan ? data[i].keterangan.trim() : "Proses pengerjaan tugas sedang berlangsung.",
+                                    file_hasil_id: data[i].file_hasil_id ? String(data[i].file_hasil_id).trim() : "",
+                                    file_hasil_nama: data[i].file_hasil_nama ? String(data[i].file_hasil_nama).trim() : "File Hasil Tugas",
+                                    file_views: Number(data[i].file_views || 0),
+                                    file_expired: String(data[i].file_expired || "").toUpperCase() === "YA"
                                 };
                                 break;
                             }
@@ -862,6 +951,7 @@
                                     <p class="text-[11px] sm:text-xs text-slate-500 mb-2"><i class="fa-regular fa-clock text-slate-400 mr-1.5"></i> Deadline / Update: ${foundData.tanggal}</p>
                                     <p class="text-xs sm:text-sm text-slate-700 italic border-l-2 border-orange pl-3">" ${foundData.keterangan} "</p>
                                 </div>
+                                ${buildFileHasilCustomerCard(foundData)}
                             `;
                         } else {
                             trackResult.innerHTML = `
