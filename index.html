@@ -834,7 +834,7 @@
 
         function buildFileHasilCustomerCard(foundData) {
             if (!foundData.file_hasil_id && !foundData.file_expired) return "";
-            if (foundData.file_expired || foundData.file_views >= 2) {
+            if (!foundData.final && (foundData.file_expired || foundData.file_views >= 2)) {
                 return `
                     <div class="mt-3 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2.5">
                         <i class="fa-solid fa-eye-slash text-base shrink-0"></i>
@@ -849,11 +849,14 @@
                 <div class="mt-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="min-w-0">
                         <p class="text-xs font-extrabold text-navy truncate"><i class="fa-solid fa-file-shield text-teal mr-1.5"></i> ${safeFileName}</p>
-                        <p class="text-[11px] text-slate-600 mt-0.5">Mode <b>Preview-Only</b> (tanpa download) • Sisa akses: <b>${sisa}x</b> kunjungan</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">${foundData.final ? 'Status <b>Final</b> • File bisa diunduh' : `Mode <b>Preview-Only</b> (tanpa download) • Sisa akses: <b>${sisa}x</b> kunjungan`}</p>
                     </div>
-                    <button type="button" onclick="openFileHasilPreview('${safeId}', '${safeFileId}', '${safeFileName}', ${foundData.file_views})" class="bg-navy hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition shrink-0 inline-flex items-center justify-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-eye"></i> Lihat File
-                    </button>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        ${foundData.final ? `<a href="https://drive.google.com/uc?export=download&id=${safeFileId}" target="_blank" rel="noopener" class="bg-teal hover:bg-teal/90 text-white font-bold px-4 py-2 rounded-xl text-xs transition inline-flex items-center justify-center gap-1.5 shadow-sm"><i class="fa-solid fa-download"></i> Download</a>` : ""}
+                        <button type="button" onclick="openFileHasilPreview('${safeId}', '${safeFileId}', '${safeFileName}', ${foundData.file_views})" class="bg-navy hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition inline-flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-eye"></i> Lihat File
+                        </button>
+                    </div>
                 </div>`;
         }
 
@@ -931,7 +934,8 @@
                                     file_hasil_id: data[i].file_hasil_id ? String(data[i].file_hasil_id).trim() : "",
                                     file_hasil_nama: data[i].file_hasil_nama ? String(data[i].file_hasil_nama).trim() : "File Hasil Tugas",
                                     file_views: Number(data[i].file_views || 0),
-                                    file_expired: String(data[i].file_expired || "").toUpperCase() === "YA"
+                                    file_expired: String(data[i].file_expired || "").toUpperCase() === "YA",
+                                    final: String(data[i].final || "").trim().toUpperCase() === "YA"
                                 };
                                 break;
                             }
