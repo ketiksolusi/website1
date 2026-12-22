@@ -34,6 +34,23 @@
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
         .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
+        .logo-float {
+    animation: logoFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 10px 8px rgba(30, 58, 95, 0.25)) drop-shadow(0 4px 3px rgba(30, 58, 95, 0.15));
+}
+.logo-float img {
+    transition: transform 0.3s ease;
+}
+.logo-float:hover img {
+    transform: scale(1.08);
+}
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .logo-float { animation: none; }
+}
 
         @media print {
             @page {
@@ -117,6 +134,12 @@
             width: 100%;
             line-height: 1.15;
         }
+        .stamp-ketik-solusi .stamp-main[data-long="1"] {
+            font-size: 7.5px;
+            letter-spacing: 0.2px;
+            line-height: 1.25;
+            word-break: break-word;
+        }
         .stamp-ketik-solusi .stamp-bottom {
             font-size: 7px;
             font-weight: 700;
@@ -144,8 +167,8 @@
             <a href="index.html" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-navy hover:bg-slate-200 flex items-center justify-center transition" title="Kembali ke Beranda">
                 <i class="fa-solid fa-xmark"></i>
             </a>
-            <div class="w-16 h-16 bg-gradient-to-br from-navy to-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-5 text-orange shadow-lg text-2xl rotate-3">
-                <i class="fa-solid fa-user-shield -rotate-3"></i>
+            <div class="w-16 h-16 mx-auto mb-5 logo-float">
+              <img src="image/logo.png" alt="Ketik Solusi" class="w-full h-full object-contain">
             </div>
             <h2 class="text-2xl font-extrabold text-navy mb-1">Login Admin Panel</h2>
             <p class="text-xs text-slate-500 mb-6">Masukkan akun tim Ketik Solusi yang terdaftar</p>
@@ -1286,7 +1309,7 @@
                     </div>
                     <div class="stamp-ketik-solusi shrink-0" aria-label="Stempel Ketik Solusi">
                         <span class="stamp-top">NOTA RESMI</span>
-                        <span class="stamp-main">KETIK SOLUSI</span>
+                        <span id="invStampMain" class="stamp-main">KETIK SOLUSI</span>
                         <span id="invStampStatus" class="stamp-bottom">TERVERIFIKASI</span>
                     </div>
                 </div>
@@ -1970,6 +1993,33 @@
 
         let activeInvoiceTrxId = null;
 
+        const ADMIN_PAGE_TITLE = document.title;
+        window.addEventListener("afterprint", () => { document.title = ADMIN_PAGE_TITLE; });
+
+        function cleanStampText(v) {
+            return String(v || "-").replace(/\s+/g, " ").trim();
+        }
+
+        function safeFileName(v) {
+            return cleanStampText(v).replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "_");
+        }
+
+        // Stempel & nama file cetak mengikuti: ID • NAMA • JENIS JASA
+        function applyInvoiceIdentity(item) {
+            const id = cleanStampText(item.id_trx);
+            const nama = cleanStampText(item.nama);
+            const jasa = cleanStampText(item.layanan);
+            const label = [id, nama, jasa].join(" • ");
+
+            const stampMain = document.getElementById("invStampMain");
+            if (stampMain) {
+                stampMain.innerText = label.toUpperCase();
+                stampMain.dataset.long = label.length > 22 ? "1" : "";
+            }
+
+            document.title = [safeFileName(id), safeFileName(nama), safeFileName(jasa)].join("_");
+        }
+
         function openInvoiceModal(idTrx) {
             const item = pesananCache.find(p => String(p.id_trx) === String(idTrx));
             if (!item) return;
@@ -2002,6 +2052,8 @@
                     stampStatusEl.innerText = "TERCATAT";
                 }
             }
+
+            applyInvoiceIdentity(item);
 
             updateInvoiceWhatsAppLink(item, st);
             openModal("modalInvoice");
